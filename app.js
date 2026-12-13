@@ -1,4 +1,4 @@
-var BASE_URL = ["https:", "", "https://firebaseio.com"].join("/");
+var BASE_URL = "https://" + "nolanhub-default-rtdb" + "." + "firebaseio" + "." + "com";
 var DB_URL = BASE_URL + "/media.json";
 var ADMIN_PASS = "nolan2026";
 var isAdmin = false;
