@@ -1,18 +1,41 @@
+var DB_URL = "https://firebaseio.com";
 var ADMIN_PASS = "nolan2026";
-var mediaList = JSON.parse(localStorage.getItem('nolanHubData')) || [
-    { type: 'movie', title: 'Extraction 2 (Agasobanuye)', creator: 'Rocky Kirabiranya', image: '', link: '#' },
-    { type: 'music', title: 'Katerina (Official Audio)', creator: 'Bruce Melodie', image: '', link: '#' },
-    { type: 'movie', title: 'Fast X (Agasobanuye)', creator: 'Junior Giti', image: '', link: '#' },
-    { type: 'music', title: 'Selebura (New Hit)', creator: 'Chriss Eazy', image: '', link: '#' }
-];
+var isAdmin = false;
+var mediaList = [];
 var currentCategory = 'all';
+
+function loadMediaFromFirebase() {
+    var grid = document.getElementById('mediaGrid');
+    grid.innerHTML = '<p style="color:#9ca3af;">Tegereza gato, turimo gushaka filime n\'indirimbo...</p>';
+
+    fetch(DB_URL)
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            mediaList = [];
+            if (data) {
+                var keys = Object.keys(data);
+                for (var i = keys.length - 1; i >= 0; i--) {
+                    var key = keys[i];
+                    var item = data[key];
+                    item.id = key;
+                    mediaList.push(item);
+                }
+            }
+            renderMedia();
+        })
+        .catch(function(error) {
+            grid.innerHTML = '<p style="color:#ff5252;">Habayemo ikibazo mu gufungura amakuru. Ongera ugerageze.</p>';
+        });
+}
 
 function adminLogin() {
     var pass = prompt("Andika ijambo ry'ibanga rya Admin:");
     if (pass === ADMIN_PASS) {
+        isAdmin = true;
         document.getElementById('uploadBtn').style.display = 'inline-block';
         document.getElementById('adminLoginBtn').style.display = 'none';
-        alert("Ikaze Admin! Ubu ushobora gushyiraho filime n'indirimbo.");
+        alert("Ikaze Admin! Ubu ushobora gushyiraho cyangwa gusiba filime n'indirimbo.");
+        renderMedia();
     } else if (pass !== null) {
         alert("Ijambo ry'ibanga si ryo!");
     }
@@ -22,6 +45,11 @@ function renderMedia() {
     var grid = document.getElementById('mediaGrid');
     var search = document.getElementById('searchInput').value.toLowerCase();
     grid.innerHTML = '';
+
+    if (mediaList.length === 0) {
+        grid.innerHTML = '<p style="color:#9ca3af;">Nta filime cyangwa indirimbo zirashyirwaho. Kanda kuri Admin ushyireho iya mbere!</p>';
+        return;
+    }
 
     for (var i = 0; i < mediaList.length; i++) {
         (function(idx) {
@@ -75,6 +103,18 @@ function renderMedia() {
 
                 actions.appendChild(playBtn);
                 actions.appendChild(dlBtn);
+
+                if (isAdmin && item.id) {
+                    var delBtn = document.createElement('button');
+                    delBtn.className = 'btn-action';
+                    delBtn.style.background = '#991b1b';
+                    delBtn.style.color = 'white';
+                    delBtn.style.maxWidth = '40px';
+                    delBtn.textContent = '🗑️';
+                    delBtn.onclick = function() { deleteMedia(item.id); };
+                    actions.appendChild(delBtn);
+                }
+
                 body.appendChild(badge);
                 body.appendChild(title);
                 body.appendChild(sub);
@@ -104,24 +144,60 @@ function addMedia() {
     var creator = document.getElementById('mediaCreator').value;
     var image = document.getElementById('mediaImage').value;
     var link = document.getElementById('mediaLink').value;
-    if (!title || !creator) { alert("Andika izina n'umusobanuzi cyangwa umuhanzi!"); return; }
-    mediaList.unshift({ type: type, title: title, creator: creator, image: image, link: link || '#' });
-    localStorage.setItem('nolanHubData', JSON.stringify(mediaList));
-    renderMedia();
-    closeModal();
-    document.getElementById('mediaTitle').value = '';
-    document.getElementById('mediaCreator').value = '';
-    document.getElementById('mediaImage').value = '';
-    document.getElementById('mediaLink').value = '';
+
+    if (!title || !creator) {
+        alert("Andika izina n'umusobanuzi cyangwa umuhanzi!");
+        return;
+    }
+
+    var newItem = {
+        type: type,
+        title: title,
+        creator: creator,
+        image: image,
+        link: link || '#',
+        createdAt: Date.now()
+    };
+
+    fetch(DB_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newItem)
+    })
+    .then(function(response) { return response.json(); })
+    .then(function() {
+        closeModal();
+        document.getElementById('mediaTitle').value = '';
+        document.getElementById('mediaCreator').value = '';
+        document.getElementById('mediaImage').value = '';
+        document.getElementById('mediaLink').value = '';
+        loadMediaFromFirebase();
+    })
+    .catch(function() {
+        alert("Habayemo ikibazo mu kubika kuri Firebase!");
+    });
+}
+
+function deleteMedia(id) {
+    if (!confirm("Urashaka koko gusiba iki gihangano?")) return;
+    var deleteUrl = "https://firebaseio.com" + id + ".json";
+    fetch(deleteUrl, { method: 'DELETE' })
+        .then(function() {
+            loadMediaFromFirebase();
+        });
 }
 
 function playIndex(idx) {
     var item = mediaList[idx];
-    if (item.link && item.link !== '#') { window.open(item.link, '_blank'); return; }
+    if (item.link && item.link !== '#') {
+        window.open(item.link, '_blank');
+        return;
+    }
     document.getElementById('nowPlayingTitle').innerText = item.title;
     document.getElementById('nowPlayingSub').innerText = " - " + item.creator;
     document.getElementById('playerBar').style.display = 'flex';
 }
 
 function closePlayer() { document.getElementById('playerBar').style.display = 'none'; }
-renderMedia();
+
+loadMediaFromFirebase();
