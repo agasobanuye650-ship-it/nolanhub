@@ -9,7 +9,10 @@ function loadMediaFromFirebase() {
     grid.innerHTML = '<p style="color:#9ca3af;">Tegereza gato, turimo gushaka filime n\'indirimbo...</p>';
 
     fetch(DB_URL)
-        .then(function(response) { return response.json(); })
+        .then(function(response) {
+            if (!response.ok) { throw new Error("HTTP " + response.status); }
+            return response.json();
+        })
         .then(function(data) {
             mediaList = [];
             if (data) {
@@ -24,7 +27,7 @@ function loadMediaFromFirebase() {
             renderMedia();
         })
         .catch(function(error) {
-            grid.innerHTML = '<p style="color:#ff5252;">Habayemo ikibazo mu gufungura amakuru. Ongera ugerageze.</p>';
+            grid.innerHTML = '<p style="color:#ff5252;">Ikibazo mu gufungura: ' + error.message + '</p>';
         });
 }
 
@@ -34,7 +37,7 @@ function adminLogin() {
         isAdmin = true;
         document.getElementById('uploadBtn').style.display = 'inline-block';
         document.getElementById('adminLoginBtn').style.display = 'none';
-        alert("Ikaze Admin! Ubu ushobora gushyiraho cyangwa gusiba filime n'indirimbo.");
+        alert("Ikaze Admin! Ubu ushobora gushyiraho filime n'indirimbo.");
         renderMedia();
     } else if (pass !== null) {
         alert("Ijambo ry'ibanga si ryo!");
@@ -164,7 +167,10 @@ function addMedia() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newItem)
     })
-    .then(function(response) { return response.json(); })
+    .then(function(response) {
+        if (!response.ok) { throw new Error("Firebase yanze: " + response.status); }
+        return response.json();
+    })
     .then(function() {
         closeModal();
         document.getElementById('mediaTitle').value = '';
@@ -173,8 +179,8 @@ function addMedia() {
         document.getElementById('mediaLink').value = '';
         loadMediaFromFirebase();
     })
-    .catch(function() {
-        alert("Habayemo ikibazo mu kubika kuri Firebase!");
+    .catch(function(err) {
+        alert("Ikibazo mu kubika: " + err.message);
     });
 }
 
