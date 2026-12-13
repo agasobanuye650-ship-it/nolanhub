@@ -33,7 +33,8 @@
         .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
         .card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #262936; transition: transform 0.25s; }
         .card:hover { transform: translateY(-5px); }
-        .card-poster { width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; font-size: 48px; background: linear-gradient(135deg, #1f222e, #2a2d3d); }
+        .card-poster { width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; font-size: 48px; background: linear-gradient(135deg, #1f222e, #2a2d3d); overflow: hidden; }
+        .card-poster img { width: 100%; height: 100%; object-fit: cover; }
         .card-body { padding: 14px; }
         .badge { display: inline-block; padding: 3px 8px; font-size: 11px; border-radius: 4px; font-weight: 700; margin-bottom: 8px; }
         .badge.movie { background: rgba(229, 9, 20, 0.2); color: #ff5252; }
@@ -147,10 +148,11 @@
             var grid = document.getElementById('mediaGrid');
             var search = document.getElementById('searchInput').value.toLowerCase();
             grid.innerHTML = '';
+
             for (var i = 0; i < mediaList.length; i++) {
-                var item = mediaList[i];
-                var matchesCat = (currentCategory === 'all' || item.type === currentCategory);
-                var matchesSearch = (item.title.toLowerCase().indexOf(search) !== -1 || item.creator.toLowerCase().indexOf(search) !== -1);
-                if (matchesCat && matchesSearch) {
-                    var badgeClass = item.type === 'movie' ? 'movie' : 'music';
-                    var badgeText = item.type === 'movie' ? 'FILIME ISOBANUYE' : 'INDIRIMBO';
+                (function(idx) {
+                    var item = mediaList[idx];
+                    var matchesCat = (currentCategory === 'all' || item.type === currentCategory);
+                    var matchesSearch = (item.title.toLowerCase().indexOf(search) !== -1 || item.creator.toLowerCase().indexOf(search) !== -1);
+
+                    if (matchesCat && matchesSearch) {
