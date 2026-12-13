@@ -1,5 +1,5 @@
-var PROJECT_HOST = "nolanhub-default-rtdb";
-var DB_URL = "https://" + PROJECT_HOST + "about:sanitized";
+var BASE_URL = ["https:", "", "https://firebaseio.com"].join("/");
+var DB_URL = BASE_URL + "/media.json";
 var ADMIN_PASS = "nolan2026";
 var isAdmin = false;
 var mediaList = [];
@@ -187,7 +187,7 @@ function addMedia() {
 
 function deleteMedia(id) {
     if (!confirm("Urashaka koko gusiba iki gihangano?")) return;
-    var deleteUrl = "https://" + PROJECT_HOST + "about:sanitized" + id + ".json";
+    var deleteUrl = BASE_URL + "/media/" + id + ".json";
     fetch(deleteUrl, { method: 'DELETE' })
         .then(function() {
             loadMediaFromFirebase();
