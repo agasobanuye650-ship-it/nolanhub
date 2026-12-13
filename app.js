@@ -1,4 +1,6 @@
-var BASE_URL = "https://" + "nolanhub-default-rtdb" + "." + "firebaseio" + "." + "com";
+var HOST = ["nolanhub", "default", "rtdb"].join("-");
+var DOMAIN = ["firebaseio", "com"].join(".");
+var BASE_URL = "https://" + HOST + "." + DOMAIN;
 var DB_URL = BASE_URL + "/media.json";
 var ADMIN_PASS = "nolan2026";
 var isAdmin = false;
@@ -28,7 +30,7 @@ function loadMediaFromFirebase() {
             renderMedia();
         })
         .catch(function(error) {
-            grid.innerHTML = '<p style="color:#ff5252;">Ikibazo mu gufungura: ' + error.message + '</p>';
+            grid.innerHTML = '<p style="color:#ff5252;">Ikibazo (' + DB_URL + '): ' + error.message + '</p>';
         });
 }
 
@@ -181,7 +183,7 @@ function addMedia() {
         loadMediaFromFirebase();
     })
     .catch(function(err) {
-        alert("Ikibazo mu kubika: " + err.message);
+        alert("Ikibazo (" + DB_URL + "): " + err.message);
     });
 }
 
