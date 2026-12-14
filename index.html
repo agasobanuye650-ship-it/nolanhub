@@ -24,18 +24,14 @@
         .tab-btn.active { background: var(--primary); border-color: var(--primary); }
         .container { padding: 0 5%; margin-bottom: 40px; }
         .section-title { font-size: 20px; margin-bottom: 18px; border-left: 4px solid var(--primary); padding-left: 12px; display: flex; align-items: center; justify-content: space-between; }
-        
-        /* Top 10 Horizontal Scroll */
         .top10-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 15px; }
         .top10-card { min-width: 170px; background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.2s; }
         .top10-card:hover { transform: scale(1.03); }
-        .rank-badge { position: absolute; top: 8px; left: 8px; background: var(--primary); color: white; font-weight: 900; font-size: 14px; padding: 4px 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+        .rank-badge { position: absolute; top: 8px; left: 8px; background: var(--primary); color: white; font-weight: 900; font-size: 14px; padding: 4px 10px; border-radius: 6px; }
         .top10-poster { height: 150px; background: #1f222e; display: flex; align-items: center; justify-content: center; font-size: 40px; }
         .top10-poster img { width: 100%; height: 100%; object-fit: cover; }
         .top10-info { padding: 10px; }
         .top10-title { font-size: 14px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        /* Main Media Grid */
         .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
         .card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #262936; transition: transform 0.25s; }
         .card:hover { transform: translateY(-5px); }
@@ -51,29 +47,23 @@
         .btn-action { flex: 1; padding: 8px; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; font-weight: bold; text-align: center; text-decoration: none; }
         .btn-play { background: var(--text-main); color: var(--bg-dark); }
         .btn-download { background: #2a2d3d; color: white; }
-
-        /* News Section */
         .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
         .news-card { background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
         .news-date { font-size: 11px; color: #60a5fa; font-weight: 700; margin-bottom: 6px; }
         .news-title { font-size: 17px; font-weight: bold; margin-bottom: 8px; }
         .news-body { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
-
-        /* Comments Section */
         .comments-box { background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; padding: 20px; max-width: 700px; }
         .comment-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-        .comment-form input, .comment-form textarea { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; }
+        .comment-form input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; }
         .comment-item { border-top: 1px solid #262936; padding: 12px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
         .comment-author { font-weight: bold; font-size: 14px; color: #f3f4f6; }
         .comment-text { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
-
-        /* Modals & Player */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 200; padding: 15px; }
         .modal-content { background: var(--bg-card); padding: 25px; border-radius: 10px; width: 100%; max-width: 440px; border: 1px solid #333; }
         .modal-content h2 { margin-bottom: 15px; font-size: 20px; }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; margin-bottom: 5px; font-size: 13px; color: var(--text-muted); }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; }
         .modal-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; }
         .btn-save { background: var(--primary); color: white; }
         .player-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #14161f; border-top: 1px solid #2a2d3d; padding: 14px 5%; display: none; justify-content: space-between; align-items: center; z-index: 150; }
@@ -88,41 +78,43 @@
             <button class="btn-upload" id="uploadBtn" onclick="openModal('uploadModal')">+ Filime/Indirimbo</button>
             <button class="btn-news" id="newsBtn" onclick="openModal('newsModal')">+ Amakuru</button>
         </div>
-    </header>
-
-    <section class="hero">
+    </header> <section class="hero">
         <h1>Filime Zisobanuye, Indirimbo & Amakuru</h1>
         <p>Reba cyangwa umanure filime zisobanuye mu Kinyarwanda, wumve indirimbo zigezweho kandi usome amakuru y'imyidagaduro.</p>
     </section>
 
-    <!-- Top 10 Section -->
     <div class="container" id="top10Container" style="display:none;">
         <h2 class="section-title">🔥 Top 10 Bikunzwe Cyane</h2>
         <div class="top10-row" id="top10Grid"></div>
     </div>
 
-    <!-- Filter Tabs -->
     <div class="tabs">
         <button class="tab-btn active" onclick="filterCategory('all', this)">Byose</button>
         <button class="tab-btn" onclick="filterCategory('movie', this)">Filime Zisobanuye</button>
         <button class="tab-btn" onclick="filterCategory('music', this)">Indirimbo (Audio/Video)</button>
     </div>
 
-    <!-- Main Media Grid -->
     <div class="container">
         <h2 class="section-title">Ibigezweho kuri NolanHub</h2>
         <div class="media-grid" id="mediaGrid"></div>
     </div>
 
-    <!-- Entertainment News Section -->
     <div class="container">
         <h2 class="section-title" style="border-left-color: #2563eb;">📰 Amakuru y'Imyidagaduro</h2>
         <div class="news-grid" id="newsGrid"></div>
     </div>
 
-    <!-- Comments / Requests Section -->
     <div class="container">
         <h2 class="section-title" style="border-left-color: var(--accent);">💬 Ibitekerezo & Gusaba Filime</h2>
         <div class="comments-box">
             <div class="comment-form">
                 <input type="text" id="commentName" placeholder="Izina ryawe...">
+                <input type="text" id="commentText" placeholder="Andika igitekerezo cyawe cyangwa filime wifuza...">
+                <button class="btn-action" style="background: var(--accent); color: black; max-width: 200px;" onclick="addComment()">Ohereza Igitekerezo</button>
+            </div>
+            <div id="commentsList"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
