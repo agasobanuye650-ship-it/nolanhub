@@ -14,7 +14,6 @@ function el(tag, cls, txt) {
     return e;
 }
 
-/* --- USER SIGN UP & WATCH-TIME TRACKER --- */
 function initUser() {
     if (currentUser) {
         document.getElementById('signupBtn').style.display = 'none';
@@ -29,21 +28,18 @@ function registerUser() {
     var name = document.getElementById('regName').value.trim();
     var contact = document.getElementById('regContact').value.trim();
     if (!name || !contact) return alert("Andika amazina yawe na telefone cyangwa email!");
-
     var newUser = { name: name, contact: contact, minutes: 0, joinedAt: new Date().toLocaleDateString('rw-RW') };
     fetch(BASE_URL + "/users.json", {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newUser)
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(res) {
+    }).then(function(r) { return r.json(); }).then(function(res) {
         newUser.id = res.name;
         currentUser = newUser;
         localStorage.setItem('nolanUser', JSON.stringify(currentUser));
         closeModal('signupModal');
         initUser();
-        alert("Murakaza neza kuri NolanHub, " + name + "! Iminota umara ku rubuga irimo kubarwa.");
+        alert("Murakaza neza kuri NolanHub, " + name + "!");
     });
 }
 
@@ -55,7 +51,6 @@ function logoutUser() {
     }
 }
 
-// Kubara buri munota umuntu amara kuri website
 setInterval(function() {
     if (currentUser && currentUser.id && !document.hidden) {
         currentUser.minutes = (currentUser.minutes || 0) + 1;
@@ -88,7 +83,6 @@ function openUsersModal() {
     });
 }
 
-/* --- ADMIN & DATA --- */
 function adminLogin() {
     var pass = prompt("Andika ijambo ry'ibanga rya Admin:");
     if (pass === ADMIN_PASS) {
@@ -229,3 +223,5 @@ function postData(path, payload, done) {
 function addMedia() {
     var t = document.getElementById('mediaTitle').value, c = document.getElementById('mediaCreator').value;
     if (!t || !c) return alert("Andika izina n'umusobanuzi/umuhanzi!");
+    postData('/media.json', {
+        type: document.getElementById('mediaType').value, title: t, creator: c,
