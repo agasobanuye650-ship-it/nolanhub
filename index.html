@@ -12,10 +12,13 @@
         .logo { font-size: 26px; font-weight: 800; color: var(--primary); }
         .logo span { color: var(--text-main); }
         .nav-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .search-bar { padding: 9px 15px; border-radius: 20px; border: 1px solid #333; background: var(--bg-card); color: white; outline: none; width: 200px; }
-        .btn-admin { background-color: #262936; color: var(--text-muted); border: 1px solid #383c4e; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
-        .btn-upload { background-color: var(--primary); color: white; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; display: none; font-size: 13px; }
-        .btn-news { background-color: #2563eb; color: white; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; display: none; font-size: 13px; }
+        .search-bar { padding: 9px 15px; border-radius: 20px; border: 1px solid #333; background: var(--bg-card); color: white; outline: none; width: 190px; }
+        .btn-signup { background-color: var(--accent); color: #000; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; }
+        .user-badge { background-color: #1f2937; color: #34d399; border: 1px solid #059669; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; display: none; cursor: pointer; }
+        .btn-admin { background-color: #262936; color: var(--text-muted); border: 1px solid #383c4e; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .btn-upload { background-color: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; display: none; font-size: 12px; }
+        .btn-news { background-color: #2563eb; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; display: none; font-size: 12px; }
+        .btn-users { background-color: #d97706; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; display: none; font-size: 12px; }
         .hero { background: linear-gradient(to right, rgba(11,12,16,0.95), rgba(11,12,16,0.6)), #161822; padding: 45px 5%; margin-bottom: 25px; border-bottom: 1px solid #1f222e; }
         .hero h1 { font-size: 28px; margin-bottom: 8px; }
         .hero p { color: var(--text-muted); max-width: 540px; line-height: 1.5; }
@@ -23,18 +26,16 @@
         .tab-btn { background: var(--bg-card); color: var(--text-main); border: 1px solid #2a2d3d; padding: 9px 18px; border-radius: 25px; cursor: pointer; font-weight: 600; white-space: nowrap; }
         .tab-btn.active { background: var(--primary); border-color: var(--primary); }
         .container { padding: 0 5%; margin-bottom: 40px; }
-        .section-title { font-size: 20px; margin-bottom: 18px; border-left: 4px solid var(--primary); padding-left: 12px; display: flex; align-items: center; justify-content: space-between; }
+        .section-title { font-size: 20px; margin-bottom: 18px; border-left: 4px solid var(--primary); padding-left: 12px; }
         .top10-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 15px; }
-        .top10-card { min-width: 170px; background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.2s; }
-        .top10-card:hover { transform: scale(1.03); }
+        .top10-card { min-width: 170px; background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; position: relative; overflow: hidden; cursor: pointer; }
         .rank-badge { position: absolute; top: 8px; left: 8px; background: var(--primary); color: white; font-weight: 900; font-size: 14px; padding: 4px 10px; border-radius: 6px; }
         .top10-poster { height: 150px; background: #1f222e; display: flex; align-items: center; justify-content: center; font-size: 40px; }
         .top10-poster img { width: 100%; height: 100%; object-fit: cover; }
         .top10-info { padding: 10px; }
         .top10-title { font-size: 14px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
-        .card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #262936; transition: transform 0.25s; }
-        .card:hover { transform: translateY(-5px); }
+        .card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #262936; }
         .card-poster { width: 100%; height: 220px; display: flex; align-items: center; justify-content: center; font-size: 48px; background: linear-gradient(135deg, #1f222e, #2a2d3d); overflow: hidden; }
         .card-poster img { width: 100%; height: 100%; object-fit: cover; }
         .card-body { padding: 14px; }
@@ -59,7 +60,7 @@
         .comment-author { font-weight: bold; font-size: 14px; color: #f3f4f6; }
         .comment-text { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 200; padding: 15px; }
-        .modal-content { background: var(--bg-card); padding: 25px; border-radius: 10px; width: 100%; max-width: 440px; border: 1px solid #333; }
+        .modal-content { background: var(--bg-card); padding: 25px; border-radius: 10px; width: 100%; max-width: 440px; border: 1px solid #333; max-height: 85vh; overflow-y: auto; }
         .modal-content h2 { margin-bottom: 15px; font-size: 20px; }
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; margin-bottom: 5px; font-size: 13px; color: var(--text-muted); }
@@ -67,6 +68,7 @@
         .modal-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; }
         .btn-save { background: var(--primary); color: white; }
         .player-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #14161f; border-top: 1px solid #2a2d3d; padding: 14px 5%; display: none; justify-content: space-between; align-items: center; z-index: 150; }
+        .user-row { border-bottom: 1px solid #262936; padding: 10px 0; font-size: 13px; display: flex; justify-content: space-between; }
     </style>
 </head>
 <body>
@@ -74,15 +76,18 @@
         <div class="logo">Nolan<span>Hub</span></div>
         <div class="nav-controls">
             <input type="text" id="searchInput" class="search-bar" placeholder="Shaka filime, umusobanuzi..." onkeyup="renderMedia()">
+            <button class="btn-signup" id="signupBtn" onclick="openModal('signupModal')">👤 Sign Up</button>
+            <div class="user-badge" id="userBadge" onclick="logoutUser()"></div>
             <button class="btn-admin" id="adminLoginBtn" onclick="adminLogin()">Admin</button>
-            <button class="btn-upload" id="uploadBtn" onclick="openModal('uploadModal')">+ Filime/Indirimbo</button>
+            <button class="btn-upload" id="uploadBtn" onclick="openModal('uploadModal')">+ Filime</button>
             <button class="btn-news" id="newsBtn" onclick="openModal('newsModal')">+ Amakuru</button>
+            <button class="btn-users" id="usersBtn" onclick="openUsersModal()">👥 Users</button>
         </div>
     </header>
 
     <section class="hero">
         <h1>Filime Zisobanuye, Indirimbo & Amakuru</h1>
-        <p>Reba cyangwa umanure filime zisobanuye mu Kinyarwanda, wumve indirimbo zigezweho kandi usome amakuru y'imyidagaduro.</p>
+        <p>Iyandikishe (Sign Up) kugira ngo ubarirwe iminota umara kuri NolanHub, urebe filime zisobanuye kandi wumve indirimbo zigezweho.</p>
     </section>
 
     <div class="container" id="top10Container" style="display:none;">
@@ -118,12 +123,37 @@
         </div>
     </div>
 
+    <!-- Sign Up Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <h2>Iyandikishe kuri NolanHub (Sign Up)</h2>
+            <div class="form-group"><label>Amazina yawe</label><input type="text" id="regName" placeholder="Urugero: Jean Paul"></div>
+            <div class="form-group"><label>Telefone cyangwa Email</label><input type="text" id="regContact" placeholder="078... cyangwa email@gmail.com"></div>
+            <div class="modal-btns">
+                <button class="btn-action btn-download" onclick="closeModal('signupModal')">Hagarika</button>
+                <button class="btn-action" style="background:var(--accent); color:black;" onclick="registerUser()">Iyandikishe</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users List Modal (Admin Only) -->
+    <div class="modal" id="usersModal">
+        <div class="modal-content">
+            <h2>Abanyamuryango & Igihe Bamaze</h2>
+            <div id="usersListContainer"></div>
+            <div class="modal-btns">
+                <button class="btn-action btn-save" onclick="closeModal('usersModal')">Funga</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
     <div class="modal" id="uploadModal">
         <div class="modal-content">
             <h2>Shyiraho Filime cyangwa Indirimbo</h2>
             <div class="form-group"><label>Ubwoko</label><select id="mediaType"><option value="movie">Filime Isobanuye</option><option value="music">Indirimbo</option></select></div>
-            <div class="form-group"><label>Izina rya Filime / Indirimbo</label><input type="text" id="mediaTitle" placeholder="Urugero: John Wick 4 (Rocky)"></div>
-            <div class="form-group"><label>Umusobanuzi cyangwa Umuhanzi</label><input type="text" id="mediaCreator" placeholder="Urugero: Rocky Kirabiranya"></div>
+            <div class="form-group"><label>Izina rya Filime / Indirimbo</label><input type="text" id="mediaTitle" placeholder="Urugero: Berlin S01E01"></div>
+            <div class="form-group"><label>Umusobanuzi cyangwa Umuhanzi</label><input type="text" id="mediaCreator" placeholder="Urugero: Junior Giti"></div>
             <div class="form-group"><label>Link y'Ifoto (Poster URL)</label><input type="text" id="mediaImage" placeholder="https://..."></div>
             <div class="form-group"><label>Link yo kureberaho cyangwa gukuraho</label><input type="text" id="mediaLink" placeholder="https://..."></div>
             <div class="modal-btns">
@@ -133,11 +163,12 @@
         </div>
     </div>
 
+    <!-- News Modal -->
     <div class="modal" id="newsModal">
         <div class="modal-content">
             <h2>Andika Inkuru y'Imyidagaduro</h2>
-            <div class="form-group"><label>Umutwe w'inkuru</label><input type="text" id="newsTitle" placeholder="Urugero: Indirimbo nshya ya Bruce Melodie yasohotse"></div>
-            <div class="form-group"><label>Ibisobanuro by'inkuru</label><input type="text" id="newsBody" placeholder="Andika inkuru irambuye hano..."></div>
+            <div class="form-group"><label>Umutwe w'inkuru</label><input type="text" id="newsTitle" placeholder="Andika umutwe w'inkuru..."></div>
+            <div class="form-group"><label>Ibisobanuro by'inkuru</label><input type="text" id="newsBody" placeholder="Andika inkuru mu magambo arambuye..."></div>
             <div class="modal-btns">
                 <button class="btn-action btn-download" onclick="closeModal('newsModal')">Hagarika</button>
                 <button class="btn-action" style="background:#2563eb; color:white;" onclick="addNews()">Tangaza Inkuru</button>
@@ -150,6 +181,6 @@
         <button class="btn-action btn-save" style="max-width: 90px;" onclick="closePlayer()">Funga</button>
     </div>
 
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=5"></script>
 </body>
 </html>
