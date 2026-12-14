@@ -1,9 +1,9 @@
 var BASE_URL = "https://" + ["nolanhub", "default", "rtdb"].join("-") + "." + ["firebaseio", "com"].join(".");
 var ADMIN_PASS = "nolan2026";
 var isAdmin = false;
-var mediaList = [];
-var newsList = [];
-var commentsList = [];
+var mediaList = new Array();
+var newsList = new Array();
+var commentsList = new Array();
 var currentCategory = 'all';
 var currentUser = JSON.parse(localStorage.getItem('nolanUser')) || null;
 
@@ -96,19 +96,18 @@ function adminLogin() {
         alert("Ijambo ry'ibanga si ryo!");
     }
 }
-
 function loadAllData() {
     fetch(BASE_URL + "/media.json").then(function(r) { return r.json(); }).then(function(d) {
-        mediaList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : [];
+        mediaList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : new Array();
         renderTop10();
         renderMedia();
     });
     fetch(BASE_URL + "/news.json").then(function(r) { return r.json(); }).then(function(d) {
-        newsList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : [];
+        newsList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : new Array();
         renderNews();
     });
     fetch(BASE_URL + "/comments.json").then(function(r) { return r.json(); }).then(function(d) {
-        commentsList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : [];
+        commentsList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : new Array();
         renderComments();
     });
 }
@@ -221,7 +220,70 @@ function postData(path, payload, done) {
 }
 
 function addMedia() {
-    var t = document.getElementById('mediaTitle').value, c = document.getElementById('mediaCreator').value;
+    var t = document.getElementById('mediaTitle').value;
+    var c = document.getElementById('mediaCreator').value;
     if (!t || !c) return alert("Andika izina n'umusobanuzi/umuhanzi!");
-    postData('/media.json', {
-        type: document.getElementById('mediaType').value, title: t, creator: c,
+    var payload = {
+        type: document.getElementById('mediaType').value,
+        title: t,
+        creator: c,
+        image: document.getElementById('mediaImage').value,
+        link: document.getElementById('mediaLink').value || '#'
+    };
+    postData('/media.json', payload, function() {
+        closeModal('uploadModal');
+        document.getElementById('mediaTitle').value = '';
+        document.getElementById('mediaCreator').value = '';
+        document.getElementById('mediaImage').value = '';
+        document.getElementById('mediaLink').value = '';
+    });
+}
+
+function addNews() {
+    var t = document.getElementById('newsTitle').value;
+    var b = document.getElementById('newsBody').value;
+    if (!t || !b) return alert("Andika umutwe n'ibisobanuro!");
+    postData('/news.json', { title: t, body: b, date: new Date().toLocaleDateString('rw-RW') }, function() {
+        closeModal('newsModal');
+        document.getElementById('newsTitle').value = '';
+        document.getElementById('newsBody').value = '';
+    });
+}
+
+function addComment() {
+    var n = document.getElementById('commentName').value;
+    var t = document.getElementById('commentText').value;
+    if (!n || !t) return alert("Andika izina ryawe n'igitekerezo!");
+    postData('/comments.json', { name: n, text: t }, function() {
+        document.getElementById('commentText').value = '';
+    });
+}
+
+function delItem(folder, id) {
+    if (confirm("Urashaka koko gusiba iki kintu?")) {
+        fetch(BASE_URL + "/" + folder + "/" + id + ".json", { method: 'DELETE' }).then(loadAllData);
+    }
+}
+
+function filterCategory(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderMedia();
+}
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function playIndex(idx) {
+    var item = mediaList[idx];
+    if (item.link && item.link !== '#') return window.open(item.link, '_blank');
+    document.getElementById('nowPlayingTitle').innerText = item.title;
+    document.getElementById('nowPlayingSub').innerText = " - " + item.creator;
+    document.getElementById('playerBar').style.display = 'flex';
+}
+
+function closePlayer() { document.getElementById('playerBar').style.display = 'none'; }
+
+initUser();
+loadAllData();
