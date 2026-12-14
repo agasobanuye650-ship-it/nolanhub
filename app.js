@@ -182,7 +182,6 @@ function renderMedia() {
         })(i);
     }
 }
-
 function addMedia() {
     var type = document.getElementById('mediaType').value;
     var title = document.getElementById('mediaTitle').value;
@@ -268,3 +267,121 @@ function renderNews() {
 }
 
 function addNews() {
+    var title = document.getElementById('newsTitle').value;
+    var body = document.getElementById('newsBody').value;
+    if (!title || !body) { alert("Andika umutwe n'ibisobanuro by'inkuru!"); return; }
+    var today = new Date().toLocaleDateString('rw-RW');
+
+    fetch(NEWS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: title, body: body, date: today })
+    }).then(function() {
+        closeModal('newsModal');
+        document.getElementById('newsTitle').value = '';
+        document.getElementById('newsBody').value = '';
+        loadNews();
+    });
+}
+
+function loadComments() {
+    fetch(COMMENTS_URL)
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            commentsList = new Array();
+            if (data) {
+                var keys = Object.keys(data);
+                for (var i = keys.length - 1; i >= 0; i--) {
+                    var item = data[keys[i]];
+                    item.id = keys[i];
+                    commentsList.push(item);
+                }
+            }
+            renderComments();
+        });
+}
+
+function renderComments() {
+    var list = document.getElementById('commentsList');
+    list.innerHTML = '';
+    if (commentsList.length === 0) {
+        list.innerHTML = '<p style="color:#9ca3af; font-size:13px;">Ba uwa mbere gutanga igitekerezo cyangwa gusaba filime!</p>';
+        return;
+    }
+    for (var i = 0; i < commentsList.length; i++) {
+        (function(item) {
+            var div = document.createElement('div');
+            div.className = 'comment-item';
+
+            var content = document.createElement('div');
+            var author = document.createElement('div');
+            author.className = 'comment-author';
+            author.textContent = item.name;
+
+            var text = document.createElement('div');
+            text.className = 'comment-text';
+            text.textContent = item.text;
+
+            content.appendChild(author);
+            content.appendChild(text);
+            div.appendChild(content);
+
+            if (isAdmin && item.id) {
+                var delBtn = document.createElement('button');
+                delBtn.className = 'btn-action';
+                delBtn.style.background = '#991b1b';
+                delBtn.style.color = 'white';
+                delBtn.style.maxWidth = '35px';
+                delBtn.textContent = '🗑️';
+                delBtn.onclick = function() { deleteItem('comments', item.id, loadComments); };
+                div.appendChild(delBtn);
+            }
+            list.appendChild(div);
+        })(commentsList[i]);
+    }
+}
+
+function addComment() {
+    var name = document.getElementById('commentName').value;
+    var text = document.getElementById('commentText').value;
+    if (!name || !text) { alert("Andika izina ryawe n'igitekerezo!"); return; }
+
+    fetch(COMMENTS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, text: text })
+    }).then(function() {
+        document.getElementById('commentName').value = '';
+        document.getElementById('commentText').value = '';
+        loadComments();
+    });
+}
+
+function deleteItem(folder, id, callback) {
+    if (!confirm("Urashaka koko gusiba iki kintu?")) return;
+    fetch(BASE_URL + "/" + folder + "/" + id + ".json", { method: 'DELETE' })
+        .then(function() { callback(); });
+}
+
+function filterCategory(cat, btn) {
+    currentCategory = cat;
+    var btns = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
+    btn.classList.add('active');
+    renderMedia();
+}
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function playIndex(idx) {
+    var item = mediaList[idx];
+    if (item.link && item.link !== '#') { window.open(item.link, '_blank'); return; }
+    document.getElementById('nowPlayingTitle').innerText = item.title;
+    document.getElementById('nowPlayingSub').innerText = " - " + item.creator;
+    document.getElementById('playerBar').style.display = 'flex';
+}
+
+function closePlayer() { document.getElementById('playerBar').style.display = 'none'; }
+
+loadAllData();
