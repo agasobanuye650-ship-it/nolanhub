@@ -1,37 +1,21 @@
 var HOST = ["nolanhub", "default", "rtdb"].join("-");
 var DOMAIN = ["firebaseio", "com"].join(".");
 var BASE_URL = "https://" + HOST + "." + DOMAIN;
-var DB_URL = BASE_URL + "/media.json";
+var MEDIA_URL = BASE_URL + "/media.json";
+var NEWS_URL = BASE_URL + "/news.json";
+var COMMENTS_URL = BASE_URL + "/comments.json";
+
 var ADMIN_PASS = "nolan2026";
 var isAdmin = false;
-var mediaList = [];
+var mediaList = new Array();
+var newsList = new Array();
+var commentsList = new Array();
 var currentCategory = 'all';
 
-function loadMediaFromFirebase() {
-    var grid = document.getElementById('mediaGrid');
-    grid.innerHTML = '<p style="color:#9ca3af;">Tegereza gato, turimo gushaka filime n\'indirimbo...</p>';
-
-    fetch(DB_URL)
-        .then(function(response) {
-            if (!response.ok) { throw new Error("HTTP " + response.status); }
-            return response.json();
-        })
-        .then(function(data) {
-            mediaList = [];
-            if (data) {
-                var keys = Object.keys(data);
-                for (var i = keys.length - 1; i >= 0; i--) {
-                    var key = keys[i];
-                    var item = data[key];
-                    item.id = key;
-                    mediaList.push(item);
-                }
-            }
-            renderMedia();
-        })
-        .catch(function(error) {
-            grid.innerHTML = '<p style="color:#ff5252;">Ikibazo (' + DB_URL + '): ' + error.message + '</p>';
-        });
+function loadAllData() {
+    loadMedia();
+    loadNews();
+    loadComments();
 }
 
 function adminLogin() {
@@ -39,11 +23,78 @@ function adminLogin() {
     if (pass === ADMIN_PASS) {
         isAdmin = true;
         document.getElementById('uploadBtn').style.display = 'inline-block';
+        document.getElementById('newsBtn').style.display = 'inline-block';
         document.getElementById('adminLoginBtn').style.display = 'none';
-        alert("Ikaze Admin! Ubu ushobora gushyiraho filime n'indirimbo.");
+        alert("Ikaze Admin! Ubu ushobora gushyiraho filime, amakuru, cyangwa gusiba ibitekerezo.");
         renderMedia();
+        renderNews();
+        renderComments();
     } else if (pass !== null) {
         alert("Ijambo ry'ibanga si ryo!");
+    }
+}
+
+function loadMedia() {
+    var grid = document.getElementById('mediaGrid');
+    grid.innerHTML = '<p style="color:#9ca3af;">Tegereza gato...</p>';
+    fetch(MEDIA_URL)
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            mediaList = new Array();
+            if (data) {
+                var keys = Object.keys(data);
+                for (var i = keys.length - 1; i >= 0; i--) {
+                    var item = data[keys[i]];
+                    item.id = keys[i];
+                    mediaList.push(item);
+                }
+            }
+            renderTop10();
+            renderMedia();
+        });
+}
+
+function renderTop10() {
+    var container = document.getElementById('top10Container');
+    var row = document.getElementById('top10Grid');
+    if (mediaList.length === 0) { container.style.display = 'none'; return; }
+    container.style.display = 'block';
+    row.innerHTML = '';
+
+    var limit = mediaList.length > 10 ? 10 : mediaList.length;
+    for (var i = 0; i < limit; i++) {
+        (function(idx) {
+            var item = mediaList[idx];
+            var card = document.createElement('div');
+            card.className = 'top10-card';
+            card.onclick = function() { playIndex(idx); };
+
+            var rank = document.createElement('div');
+            rank.className = 'rank-badge';
+            rank.textContent = '#' + (idx + 1);
+
+            var poster = document.createElement('div');
+            poster.className = 'top10-poster';
+            if (item.image) {
+                var img = document.createElement('img');
+                img.src = item.image;
+                poster.appendChild(img);
+            } else {
+                poster.textContent = item.type === 'movie' ? '🎬' : '🎵';
+            }
+
+            var info = document.createElement('div');
+            info.className = 'top10-info';
+            var title = document.createElement('div');
+            title.className = 'top10-title';
+            title.textContent = item.title;
+            info.appendChild(title);
+
+            card.appendChild(rank);
+            card.appendChild(poster);
+            card.appendChild(info);
+            row.appendChild(card);
+        })(i);
     }
 }
 
@@ -53,7 +104,7 @@ function renderMedia() {
     grid.innerHTML = '';
 
     if (mediaList.length === 0) {
-        grid.innerHTML = '<p style="color:#9ca3af;">Nta filime cyangwa indirimbo zirashyirwaho. Kanda kuri Admin ushyireho iya mbere!</p>';
+        grid.innerHTML = '<p style="color:#9ca3af;">Nta filime cyangwa indirimbo zirashyirwaho.</p>';
         return;
     }
 
@@ -72,7 +123,6 @@ function renderMedia() {
                 if (item.image) {
                     var img = document.createElement('img');
                     img.src = item.image;
-                    img.alt = item.title;
                     poster.appendChild(img);
                 } else {
                     poster.textContent = item.type === 'movie' ? '🎬' : '🎵';
@@ -117,7 +167,7 @@ function renderMedia() {
                     delBtn.style.color = 'white';
                     delBtn.style.maxWidth = '40px';
                     delBtn.textContent = '🗑️';
-                    delBtn.onclick = function() { deleteMedia(item.id); };
+                    delBtn.onclick = function() { deleteItem('media', item.id, loadMedia); };
                     actions.appendChild(delBtn);
                 }
 
@@ -133,80 +183,88 @@ function renderMedia() {
     }
 }
 
-function filterCategory(cat, btn) {
-    currentCategory = cat;
-    var btns = document.querySelectorAll('.tab-btn');
-    for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
-    btn.classList.add('active');
-    renderMedia();
-}
-
-function openModal() { document.getElementById('uploadModal').style.display = 'flex'; }
-function closeModal() { document.getElementById('uploadModal').style.display = 'none'; }
-
 function addMedia() {
     var type = document.getElementById('mediaType').value;
     var title = document.getElementById('mediaTitle').value;
     var creator = document.getElementById('mediaCreator').value;
     var image = document.getElementById('mediaImage').value;
     var link = document.getElementById('mediaLink').value;
+    if (!title || !creator) { alert("Andika izina n'umusobanuzi cyangwa umuhanzi!"); return; }
 
-    if (!title || !creator) {
-        alert("Andika izina n'umusobanuzi cyangwa umuhanzi!");
-        return;
-    }
-
-    var newItem = {
-        type: type,
-        title: title,
-        creator: creator,
-        image: image,
-        link: link || '#',
-        createdAt: Date.now()
-    };
-
-    fetch(DB_URL, {
+    fetch(MEDIA_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newItem)
-    })
-    .then(function(response) {
-        if (!response.ok) { throw new Error("Firebase yanze: " + response.status); }
-        return response.json();
-    })
-    .then(function() {
-        closeModal();
+        body: JSON.stringify({ type: type, title: title, creator: creator, image: image, link: link || '#', createdAt: Date.now() })
+    }).then(function() {
+        closeModal('uploadModal');
         document.getElementById('mediaTitle').value = '';
         document.getElementById('mediaCreator').value = '';
         document.getElementById('mediaImage').value = '';
         document.getElementById('mediaLink').value = '';
-        loadMediaFromFirebase();
-    })
-    .catch(function(err) {
-        alert("Ikibazo (" + DB_URL + "): " + err.message);
+        loadMedia();
     });
 }
 
-function deleteMedia(id) {
-    if (!confirm("Urashaka koko gusiba iki gihangano?")) return;
-    var deleteUrl = BASE_URL + "/media/" + id + ".json";
-    fetch(deleteUrl, { method: 'DELETE' })
-        .then(function() {
-            loadMediaFromFirebase();
+function loadNews() {
+    fetch(NEWS_URL)
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            newsList = new Array();
+            if (data) {
+                var keys = Object.keys(data);
+                for (var i = keys.length - 1; i >= 0; i--) {
+                    var item = data[keys[i]];
+                    item.id = keys[i];
+                    newsList.push(item);
+                }
+            }
+            renderNews();
         });
 }
 
-function playIndex(idx) {
-    var item = mediaList[idx];
-    if (item.link && item.link !== '#') {
-        window.open(item.link, '_blank');
+function renderNews() {
+    var grid = document.getElementById('newsGrid');
+    grid.innerHTML = '';
+    if (newsList.length === 0) {
+        grid.innerHTML = '<p style="color:#9ca3af;">Nta makuru mashya y\'imyidagaduro aratangazwa.</p>';
         return;
     }
-    document.getElementById('nowPlayingTitle').innerText = item.title;
-    document.getElementById('nowPlayingSub').innerText = " - " + item.creator;
-    document.getElementById('playerBar').style.display = 'flex';
+    for (var i = 0; i < newsList.length; i++) {
+        (function(item) {
+            var card = document.createElement('div');
+            card.className = 'news-card';
+
+            var top = document.createElement('div');
+            var date = document.createElement('div');
+            date.className = 'news-date';
+            date.textContent = item.date || 'Amakuru Mashya';
+
+            var title = document.createElement('div');
+            title.className = 'news-title';
+            title.textContent = item.title;
+
+            var body = document.createElement('div');
+            body.className = 'news-body';
+            body.textContent = item.body;
+
+            top.appendChild(date);
+            top.appendChild(title);
+            top.appendChild(body);
+            card.appendChild(top);
+
+            if (isAdmin && item.id) {
+                var delBtn = document.createElement('button');
+                delBtn.className = 'btn-action';
+                delBtn.style.background = '#991b1b';
+                delBtn.style.color = 'white';
+                delBtn.style.maxWidth = '100px';
+                delBtn.textContent = 'Siba Inkuru';
+                delBtn.onclick = function() { deleteItem('news', item.id, loadNews); };
+                card.appendChild(delBtn);
+            }
+            grid.appendChild(card);
+        })(newsList[i]);
+    }
 }
 
-function closePlayer() { document.getElementById('playerBar').style.display = 'none'; }
-
-loadMediaFromFirebase();
+function addNews() {
