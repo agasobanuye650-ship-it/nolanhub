@@ -78,7 +78,9 @@
             <button class="btn-upload" id="uploadBtn" onclick="openModal('uploadModal')">+ Filime/Indirimbo</button>
             <button class="btn-news" id="newsBtn" onclick="openModal('newsModal')">+ Amakuru</button>
         </div>
-    </header> <section class="hero">
+    </header>
+
+    <section class="hero">
         <h1>Filime Zisobanuye, Indirimbo & Amakuru</h1>
         <p>Reba cyangwa umanure filime zisobanuye mu Kinyarwanda, wumve indirimbo zigezweho kandi usome amakuru y'imyidagaduro.</p>
     </section>
@@ -118,3 +120,36 @@
 
     <div class="modal" id="uploadModal">
         <div class="modal-content">
+            <h2>Shyiraho Filime cyangwa Indirimbo</h2>
+            <div class="form-group"><label>Ubwoko</label><select id="mediaType"><option value="movie">Filime Isobanuye</option><option value="music">Indirimbo</option></select></div>
+            <div class="form-group"><label>Izina rya Filime / Indirimbo</label><input type="text" id="mediaTitle" placeholder="Urugero: John Wick 4 (Rocky)"></div>
+            <div class="form-group"><label>Umusobanuzi cyangwa Umuhanzi</label><input type="text" id="mediaCreator" placeholder="Urugero: Rocky Kirabiranya"></div>
+            <div class="form-group"><label>Link y'Ifoto (Poster URL)</label><input type="text" id="mediaImage" placeholder="https://..."></div>
+            <div class="form-group"><label>Link yo kureberaho cyangwa gukuraho</label><input type="text" id="mediaLink" placeholder="https://..."></div>
+            <div class="modal-btns">
+                <button class="btn-action btn-download" onclick="closeModal('uploadModal')">Hagarika</button>
+                <button class="btn-action btn-save" onclick="addMedia()">Bika</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="newsModal">
+        <div class="modal-content">
+            <h2>Andika Inkuru y'Imyidagaduro</h2>
+            <div class="form-group"><label>Umutwe w'inkuru</label><input type="text" id="newsTitle" placeholder="Urugero: Indirimbo nshya ya Bruce Melodie yasohotse"></div>
+            <div class="form-group"><label>Ibisobanuro by'inkuru</label><input type="text" id="newsBody" placeholder="Andika inkuru irambuye hano..."></div>
+            <div class="modal-btns">
+                <button class="btn-action btn-download" onclick="closeModal('newsModal')">Hagarika</button>
+                <button class="btn-action" style="background:#2563eb; color:white;" onclick="addNews()">Tangaza Inkuru</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="player-bar" id="playerBar">
+        <div><strong id="nowPlayingTitle">Izina</strong><span id="nowPlayingSub" style="color: #9ca3af; font-size: 13px; margin-left: 8px;"></span></div>
+        <button class="btn-action btn-save" style="max-width: 90px;" onclick="closePlayer()">Funga</button>
+    </div>
+
+    <script src="app.js?v=4"></script>
+</body>
+</html>
