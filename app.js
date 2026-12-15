@@ -239,10 +239,6 @@ function renderMedia() {
         const matchInterp = currentInterpreter === "all" || (m.creator || "NolanHub").trim() === currentInterpreter;
         return matchSearch && matchInterp;
     });
-
-    };
-
-    const rawMovies = allMedia.filter(function(m) { return !isMusicItem(m) && (m.title || "").toLowerCase().includes(search); });
     const filteredMovies = currentCategory === "all"
         ? rawMovies
         : rawMovies.filter(function(m) { return m.type === currentCategory; });
