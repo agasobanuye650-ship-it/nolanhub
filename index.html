@@ -3,192 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NolanHub - Filime Zisobanuye, Indirimbo & Amakuru</title>
+    <title>NolanHub - Injira cyangwa Iyandikishe</title>
     <style>
-        :root { --bg-dark: #0b0c10; --bg-card: #161822; --primary: #e50914; --accent: #1db954; --text-main: #ffffff; --text-muted: #9ca3af; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg-dark); color: var(--text-main); padding-bottom: 90px; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background-color: rgba(11, 12, 16, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #262936; flex-wrap: wrap; gap: 8px; }
-        .logo { font-size: 24px; font-weight: 800; color: var(--primary); }
-        .logo span { color: var(--text-main); }
-        .nav-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-        .search-bar { padding: 8px 12px; border-radius: 20px; border: 1px solid #333; background: var(--bg-card); color: white; outline: none; width: 160px; font-size: 13px; }
-        .btn-signup { background-color: var(--accent); color: #000; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; }
-        .user-badge { background-color: #1f2937; color: #34d399; border: 1px solid #059669; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; display: none; cursor: pointer; }
-        .btn-admin { background-color: #262936; color: var(--text-muted); border: 1px solid #383c4e; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
-        .btn-upload, .btn-news, .btn-users { color: white; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; display: none; font-size: 12px; }
-        .btn-upload { background-color: var(--primary); }
-        .btn-news { background-color: #2563eb; }
-        .btn-users { background-color: #d97706; }
-        .hero { background: linear-gradient(to right, rgba(11,12,16,0.95), rgba(11,12,16,0.6)), #161822; padding: 40px 5%; margin-bottom: 20px; border-bottom: 1px solid #1f222e; }
-        .hero h1 { font-size: 26px; margin-bottom: 8px; }
-        .hero p { color: var(--text-muted); max-width: 540px; line-height: 1.5; font-size: 14px; }
-        .tabs { display: flex; gap: 8px; padding: 0 5%; margin-bottom: 20px; overflow-x: auto; }
-        .tab-btn { background: var(--bg-card); color: var(--text-main); border: 1px solid #2a2d3d; padding: 8px 16px; border-radius: 25px; cursor: pointer; font-weight: 600; white-space: nowrap; font-size: 13px; }
-        .tab-btn.active { background: var(--primary); border-color: var(--primary); }
-        .container { padding: 0 5%; margin-bottom: 35px; }
-        .section-title { font-size: 19px; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 10px; }
-        .top10-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; }
-        .top10-card { min-width: 155px; background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; position: relative; overflow: hidden; cursor: pointer; }
-        .rank-badge { position: absolute; top: 8px; left: 8px; background: var(--primary); color: white; font-weight: 900; font-size: 13px; padding: 3px 8px; border-radius: 6px; }
-        .top10-poster { height: 140px; background: #1f222e; display: flex; align-items: center; justify-content: center; font-size: 36px; }
-        .top10-poster img { width: 100%; height: 100%; object-fit: cover; }
-        .top10-info { padding: 8px; }
-        .top10-title { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
-        .card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #262936; }
-        .card-poster { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 44px; background: linear-gradient(135deg, #1f222e, #2a2d3d); overflow: hidden; }
-        .card-poster img { width: 100%; height: 100%; object-fit: cover; }
-        .card-body { padding: 12px; }
-        .badge { display: inline-block; padding: 3px 7px; font-size: 10px; border-radius: 4px; font-weight: 700; margin-bottom: 6px; }
-        .badge.movie { background: rgba(229, 9, 20, 0.2); color: #ff5252; }
-        .badge.music { background: rgba(29, 185, 84, 0.2); color: #1db954; }
-        .card-title { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
-        .card-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
-        .card-actions { display: flex; gap: 6px; }
-        .btn-action { flex: 1; padding: 8px; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; text-align: center; text-decoration: none; }
-        .btn-play { background: var(--text-main); color: var(--bg-dark); }
-        .btn-download { background: #2a2d3d; color: white; }
-        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-        .news-card { background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
-        .news-date { font-size: 11px; color: #60a5fa; font-weight: 700; margin-bottom: 5px; }
-        .news-title { font-size: 16px; font-weight: bold; margin-bottom: 6px; }
-        .news-body { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; }
-        .comments-box { background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; padding: 16px; max-width: 700px; }
-        .comment-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-        .comment-form input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; }
-        .comment-item { border-top: 1px solid #262936; padding: 10px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .comment-author { font-weight: bold; font-size: 13px; color: #f3f4f6; }
-        .comment-text { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 200; padding: 15px; }
-        .modal-content { background: var(--bg-card); padding: 20px; border-radius: 10px; width: 100%; max-width: 420px; border: 1px solid #333; max-height: 85vh; overflow-y: auto; }
-        .modal-content h2 { margin-bottom: 14px; font-size: 18px; }
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; margin-bottom: 4px; font-size: 12px; color: var(--text-muted); }
-        .form-group input, .form-group select { width: 100%; padding: 9px; border-radius: 5px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; }
-        .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-        .btn-save { background: var(--primary); color: white; }
-        .player-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #14161f; border-top: 1px solid #2a2d3d; padding: 12px 5%; display: none; justify-content: space-between; align-items: center; z-index: 150; }
-        .user-row { border-bottom: 1px solid #262936; padding: 9px 0; font-size: 13px; display: flex; justify-content: space-between; }
+        body { font-family: Arial, sans-serif; background-color: #121212; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: #1e1e1e; padding: 30px; border-radius: 10px; width: 100%; max-width: 350px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        h2 { text-align: center; color: #e50914; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: none; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #e50914; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background: #b20710; }
+        .toggle-link { text-align: center; margin-top: 15px; font-size: 14px; color: #bbb; cursor: pointer; }
+        .toggle-link span { color: #e50914; text-decoration: underline; }
+        #main-website { display: none; text-align: center; }
+        .error { color: #ff4d4d; font-size: 13px; text-align: center; }
     </style>
-</head><body>
-    <header>
-        <div class="logo">Nolan<span>Hub</span></div>
-        <div class="nav-controls">
-            <input type="text" id="searchInput" class="search-bar" placeholder="Shaka filime..." onkeyup="renderMedia()">
-            <button class="btn-signup" id="signupBtn" onclick="openModal('signupModal')">👤 Sign Up</button>
-            <div class="user-badge" id="userBadge" onclick="logoutUser()"></div>
-            <button class="btn-admin" id="adminLoginBtn" onclick="adminLogin()">Admin</button>
-            <button class="btn-upload" id="uploadBtn" onclick="openModal('uploadModal')">+ Filime</button>
-            <button class="btn-news" id="newsBtn" onclick="openModal('newsModal')">+ Amakuru</button>
-            <button class="btn-users" id="usersBtn" onclick="openUsersModal()">👥 Users</button>
-        </div>
-    </header>
-    <section class="hero">
-        <h1>Filime Zisobanuye, Indirimbo & Amakuru</h1>
-        <p>Iyandikishe (Sign Up) kugira ngo ubarirwe iminota umara kuri NolanHub, urebe filime zisobanuye kandi wumve indirimbo zigezweho.</p>
-    </section>
-    <div class="container" id="top10Container" style="display:none;">
-        <h2 class="section-title">🔥 Top 10 Bikunzwe Cyane</h2>
-        <div class="top10-row" id="top10Grid"></div>
-    </div>
-    <div class="tabs">
-        <button class="tab-btn active" onclick="filterCategory('all', this)">Byose</button>
-        <button class="tab-btn" onclick="filterCategory('movie', this)">Filime Zisobanuye</button>
-        <button class="tab-btn" onclick="filterCategory('music', this)">Indirimbo (Audio/Video)</button>
-    </div>
-    <div class="container">
-        <h2 class="section-title">Ibigezweho kuri NolanHub</h2>
-        <div class="media-grid" id="mediaGrid"></div>
-    </div>
-    <div class="container">
-        <h2 class="section-title" style="border-left-color: #2563eb;">📰 Amakuru y'Imyidagaduro</h2>
-            <div style="text-align: center; margin: 20px auto;">
-        <script>
-          atOptions = {
-            'key' : '61e3d329df2df83367636135576054a4',
-            'format' : 'iframe',
-            'height' : 250,
-            'width' : 300,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bancadeltempoidea.org"></script>
-    </div>
+</head>
+<body>
 
-        <div class="news-grid" id="newsGrid"></div>
-    </div>
-    <div class="container">
-        <h2 class="section-title" style="border-left-color: var(--accent);">💬 Ibitekerezo & Gusaba Filime</h2>
-        <div class="comments-box">
-            <div class="comment-form">
-                <input type="text" id="commentName" placeholder="Izina ryawe...">
-                <input type="text" id="commentText" placeholder="Andika igitekerezo cyangwa filime wifuza...">
-                <button class="btn-action" style="background:var(--accent);color:black;max-width:190px;" onclick="addComment()">Ohereza Igitekerezo</button>
-            </div>
-            <div id="commentsList"></div>
-        </div>
-    </div>
-
-    <div class="modal" id="signupModal">
-        <div class="modal-content">
+    <!-- IGICE CYA SIGN UP & LOGIN -->
+    <div class="container" id="auth-box">
+        <!-- Form ya Sign Up -->
+        <div id="signup-form">
             <h2>Iyandikishe kuri NolanHub</h2>
-            <div class="form-group"><label>Amazina yawe</label><input type="text" id="regName" placeholder="Urugero: Jean Paul"></div>
-            <div class="form-group"><label>Telefone cyangwa Email</label><input type="text" id="regContact" placeholder="078... cyangwa email"></div>
-            <div class="modal-btns">
-                <button class="btn-action btn-download" onclick="closeModal('signupModal')">Hagarika</button>
-                <button class="btn-action" style="background:var(--accent);color:black;" onclick="registerUser()">Iyandikishe</button>
-            </div>
+            <p class="error" id="signup-error"></p>
+            <input type="text" id="reg-name" placeholder="Amazina yawe yose" required>
+            <input type="text" id="reg-contact" placeholder="Email cyangwa Numero ya Telefoni" required>
+            <input type="password" id="reg-pass" placeholder="Kora Password (ijambo ry'ibanga)" required>
+            <button onclick="registerUser()">Iyandikishe (Sign Up)</button>
+            <div class="toggle-link" onclick="showLogin()">Usanzwe ufite konti? <span>Injira (Login)</span></div>
+        </div>
+
+        <!-- Form ya Login -->
+        <div id="login-form" style="display: none;">
+            <h2>Injira kuri NolanHub</h2>
+            <p class="error" id="login-error"></p>
+            <input type="text" id="login-contact" placeholder="Email cyangwa Telefoni" required>
+            <input type="password" id="login-pass" placeholder="Password yawe" required>
+            <button onclick="loginUser()">Injira (Login)</button>
+            <div class="toggle-link" onclick="showSignup()">Nta konti ufite? <span>Iyandikishe</span></div>
         </div>
     </div>
 
-    <div class="modal" id="usersModal">
-        <div class="modal-content">
-            <h2>Abanyamuryango & Igihe Bamaze</h2>
-            <div id="usersListContainer"></div>
-            <div class="modal-btns"><button class="btn-action btn-save" onclick="closeModal('usersModal')">Funga</button></div>
-        </div>
+    <!-- IGICE CYA WEBSITE NYIRIZINA (Kigaragara ari uko yinjiye) -->
+    <div id="main-website">
+        <h1>Murakaza neza kuri NolanHub, <span id="user-display-name" style="color: #e50914;"></span>!</h1>
+        <p>Ubu ufite uburenganzira bwo kureba filime zose ziri hano.</p>
+        <!-- Hano ni ho ushyira kode ya website yawe ya NolanHub -->
+        <br>
+        <button onclick="logoutUser()" style="max-width: 150px; background: #444;">Sohoka (Logout)</button>
     </div>
 
-    <div class="modal" id="uploadModal">
-        <div class="modal-content">
-            <h2>Shyiraho Filime cyangwa Indirimbo</h2>
-            <div class="form-group"><label>Ubwoko</label><select id="mediaType"><option value="movie">Filime Isobanuye</option><option value="music">Indirimbo</option></select></div>
-            <div class="form-group"><label>Izina rya Filime / Indirimbo</label><input type="text" id="mediaTitle" placeholder="Izina..."></div>
-            <div class="form-group"><label>Umusobanuzi cyangwa Umuhanzi</label><input type="text" id="mediaCreator" placeholder="Umusobanuzi/Umuhanzi..."></div>
-            <div class="form-group"><label>Link y'Ifoto</label><input type="text" id="mediaImage" placeholder="https://..."></div>
-            <div class="form-group"><label>Link yo kureberaho/gukuraho</label><input type="text" id="mediaLink" placeholder="https://..."></div>
-            <div class="modal-btns">
-                <button class="btn-action btn-download" onclick="closeModal('uploadModal')">Hagarika</button>
-                <button class="btn-action btn-save" onclick="addMedia()">Bika</button>
-            </div>
-        </div>
-    </div>
+    <script>
+        // Igenzura niba umuntu asanzwe yarinjiye igihe afunguye website
+        window.onload = function() {
+            const loggedInUser = JSON.parse(localStorage.getItem("nolanCurrentUser"));
+            if (loggedInUser) {
+                showWebsite(loggedInUser.name);
+            }
+        };
 
-    <div class="modal" id="newsModal">
-        <div class="modal-content">
-            <h2>Andika Inkuru y'Imyidagaduro</h2>
-            <div class="form-group"><label>Umutwe w'inkuru</label><input type="text" id="newsTitle" placeholder="Umutwe w'inkuru..."></div>
-            <div class="form-group"><label>Ibisobanuro</label><input type="text" id="newsBody" placeholder="Inkuru irambuye..."></div>
-            <div class="modal-btns">
-                <button class="btn-action btn-download" onclick="closeModal('newsModal')">Hagarika</button>
-                <button class="btn-action" style="background:#2563eb;color:white;" onclick="addNews()">Tangaza</button>
-            </div>
-        </div>
-    </div>
+        function showLogin() {
+            document.getElementById("signup-form").style.display = "none";
+            document.getElementById("login-form").style.display = "block";
+        }
 
-    <div class="player-bar" id="playerBar">
-        <div><strong id="nowPlayingTitle">Izina</strong><span id="nowPlayingSub" style="color:#9ca3af;font-size:13px;margin-left:8px;"></span></div>
-        <button class="btn-action btn-save" style="max-width:90px;" onclick="closePlayer()">Funga</button>
-    </div>
+        function showSignup() {
+            document.getElementById("login-form").style.display = "none";
+            document.getElementById("signup-form").style.display = "block";
+        }
 
-    <script src="app.js?v=7"></script>
-        <script>
-      var sScript = document.createElement('script');
-      sScript.setAttribute('data-cfasync', 'false');
-      sScript.src = 'https://bancadeltempoidea.org' + '/14/c984eb0e7f2fc0dbe3287b1ebf812d86';
-      document.body.appendChild(sScript);
+        // Kubika amakuru ya Sign Up
+        function registerUser() {
+            const name = document.getElementById("reg-name").value.trim();
+            const contact = document.getElementById("reg-contact").value.trim();
+            const pass = document.getElementById("reg-pass").value.trim();
+            const errorEl = document.getElementById("signup-error");
+
+            if (!name || !contact || !pass) {
+                errorEl.innerText = "Nyamuneka uzuza imyanya yose!";
+                return;
+            }
+
+            // Kubika urutonde rw'abiyandikishije
+            let users = JSON.parse(localStorage.getItem("nolanUsers")) || [];
+            
+            // Kureba niba email/telefoni itarakoreshwa
+            const userExists = users.some(u => u.contact === contact);
+            if (userExists) {
+                errorEl.innerText = "Iyi Email cyangwa Telefoni isanzwe ikoreshwa!";
+                return;
+            }
+
+            const newUser = { name, contact, pass };
+            users.push(newUser);
+            localStorage.setItem("nolanUsers", JSON.stringify(users));
+            
+            // Guhita umwinjiza muri website
+            localStorage.setItem("nolanCurrentUser", JSON.stringify(newUser));
+            showWebsite(name);
+        }
+
+        // Kwinjira (Login)
+        function loginUser() {
+            const contact = document.getElementById("login-contact").value.trim();
+            const pass = document.getElementById("login-pass").value.trim();
+            const errorEl = document.getElementById("login-error");
+
+            let users = JSON.parse(localStorage.getItem("nolanUsers")) || [];
+            const validUser = users.find(u => u.contact === contact && u.pass === pass);
+
+            if (validUser) {
+                localStorage.setItem("nolanCurrentUser", JSON.stringify(validUser));
+                showWebsite(validUser.name);
+            } else {
+                errorEl.innerText = "Email/Telefoni cyangwa Password sibyo!";
+            }
+        }
+
+        // Kwerekana website nyirizina
+        function showWebsite(name) {
+            document.getElementById("auth-box").style.display = "none";
+            document.getElementById("main-website").style.display = "block";
+            document.getElementById("user-display-name").innerText = name;
+        }
+
+        // Gusohoka (Logout)
+        function logoutUser() {
+            localStorage.removeItem("nolanCurrentUser");
+            document.getElementById("main-website").style.display = "none";
+            document.getElementById("auth-box").style.display = "block";
+            showLogin();
+        }
     </script>
-
 </body>
 </html>
