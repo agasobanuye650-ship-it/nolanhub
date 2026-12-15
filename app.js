@@ -6,6 +6,7 @@ let allNews = [];
 let allComments = [];
 let currentCategory = "all";
 let currentMusicCategory = "all";
+let currentInterpreter = "all";
 let isAdmin = false;
 let currentUser = JSON.parse(localStorage.getItem("nolanUser")) || null;
 
