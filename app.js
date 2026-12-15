@@ -189,7 +189,10 @@ function getMusicLabel(type) {
     };
     return labels[type] || "🎵 INDIRIMBO";
 }
-
+function selectInterpreter(name) {
+    currentInterpreter = name;
+    renderMedia();
+}
 function renderMedia() {
     const search = (document.getElementById("searchInput") ? document.getElementById("searchInput").value : "").toLowerCase();
     const moviesGrid = document.getElementById("moviesGrid");
