@@ -330,13 +330,28 @@
             </div>
         </div>
 
-        <div class="modal" id="newsModal">
+             <div class="modal" id="newsModal">
             <div class="modal-content">
                 <h2>Andika Inkuru y'Imyidagaduro</h2>
-                <div class="form-group"><label>Umutwe w'inkuru</label><input type="text" id="newsTitle" placeholder="Umutwe w'inkuru..."></div>
-                <div class="form-group"><label>Ibisobanuro</label><input type="text" id="newsBody" placeholder="Inkuru irambuye..."></div>
+                <div class="form-group">
+                    <label>Icyiciro cy'Inkuru</label>
+                    <select id="newsCategory">
+                        <option value="showbiz_rw">🇷🇼 Showbiz Nyarwanda (Ibirori, Indirimbo...)</option>
+                        <option value="foreign_ent">🌍 Imyidagaduro yo Hanze (Filime nshya...)</option>
+                        <option value="events">🎤 Events & Concerts</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Umutwe w'Inkuru (Catchy Headline)</label><input type="text" id="newsTitle" placeholder="Andika umutwe ukomeye..."></div>
+                <div class="form-group"><label>Link y'Ifoto y'Inkuru (Thumbnail)</label><input type="text" id="newsImage" placeholder="https://..."></div>
+                <div class="form-group"><label>Link ya Video / Trailer (Optional - niba ihari)</label><input type="text" id="newsVideo" placeholder="https://youtube.com... cyangwa MP4"></div>
+                <div class="form-group"><label>Inkuru irambuye (Genda ushyiramo ibika bigufi)</label><textarea id="newsBody" rows="5" placeholder="Andika inkuru hano..."></textarea></div>
                 <div class="modal-btns">
                     <button class="btn-action btn-download" onclick="closeModal('newsModal')">Hagarika</button>
+                    <button class="btn-action btn-save" onclick="addNews()">Tangaza Inkuru</button>
+                </div>
+            </div>
+        </div>
+
                            <div class="modal" id="singleSongModal">
             <div class="modal-content" style="text-align: center; max-width: 400px;">
                 <img id="ssCover" class="single-song-cover" src="" alt="">
