@@ -116,7 +116,7 @@ function addMedia() {
         item.season = season;
         item.episode = episode;
     }
-
+    if (videoLink) item.videoLink = videoLink;
     fetch(BASE_URL + "/media.json", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
