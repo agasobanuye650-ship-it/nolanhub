@@ -150,6 +150,17 @@
         <!-- IGICE CY'INDIRIMBO UKWACYO -->
         <div class="container">
             <h2 class="section-title" style="border-left-color: var(--accent);">🎵 Indirimbo (Audio & Video)</h2>
+                        <div class="tabs" style="padding: 0; margin-bottom: 16px;">
+                <button class="tab-btn music-tab active" onclick="filterMusic('all', this)">🎵 Zose</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('top10', this)">🔥 Top 10</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('hiphop', this)">🎤 Hip Hop / Trap</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('rnb', this)">💜 R&B</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('afrobeat', this)">🌍 Afrobeat / Amapiano</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('gospel', this)">🙌 Gospel</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('dancehall', this)">💃 Dancehall / Reggae</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('gakondo', this)">🇷🇼 Gakondo</button>
+            </div>
+
             <div class="media-grid" id="musicGrid"></div>
         </div>
 
@@ -192,7 +203,13 @@
                         <option value="horror">👻 Filime - Horror</option>
                         <option value="romance">❤️ Filime - Romance / Drama</option>
                         <option value="animation">🎨 Filime - Animation</option>
-                        <option value="music">🎵 Indirimbo (Audio/Video)</option>
+                                              <option value="music_hiphop">🎵 Indirimbo - Hip Hop / Trap</option>
+                        <option value="music_rnb">🎵 Indirimbo - R&B</option>
+                        <option value="music_afrobeat">🎵 Indirimbo - Afrobeat / Amapiano</option>
+                        <option value="music_gospel">🎵 Indirimbo - Gospel</option>
+                        <option value="music_dancehall">🎵 Indirimbo - Dancehall / Reggae</option>
+                        <option value="music_gakondo">🎵 Indirimbo - Gakondo</option>
+
                     </select>
                 </div>
                 <div class="form-group">
