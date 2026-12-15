@@ -199,7 +199,46 @@ function renderMedia() {
     const musicGrid = document.getElementById("musicGrid");
 
     const isMusicItem = function(m) {
-        return m.type === "music" || (m.type && m.type.indexOf("music_") === 0);
+       const allMoviesOnly = allMedia.filter(function(m) { return !isMusicItem(m); });
+    const interpCounts = {};
+    allMoviesOnly.forEach(function(m) {
+        const cName = (m.creator || "NolanHub").trim();
+        interpCounts[cName] = (interpCounts[cName] || 0) + 1;
+    });
+
+    const interpGrid = document.getElementById("interpretersGrid");
+    if (interpGrid) {
+        const names = Object.keys(interpCounts);
+        let html = '<div class="interp-card ' + (currentInterpreter === "all" ? "active" : "") + '" onclick="selectInterpreter(\'all\')">' +
+            '<div class="interp-avatar">🎙️</div>' +
+            '<div class="interp-name">Bose</div>' +
+            '<div class="interp-count">' + allMoviesOnly.length + ' Films</div>' +
+        '</div>';
+        names.forEach(function(name) {
+            const safeN = name.replace(/'/g, "\\'");
+            const initial = name.charAt(0).toUpperCase();
+            html += '<div class="interp-card ' + (currentInterpreter === name ? "active" : "") + '" onclick="selectInterpreter(\'' + safeN + '\')">' +
+                '<div class="interp-avatar">' + initial + '</div>' +
+                '<div class="interp-name">' + name + '</div>' +
+                '<div class="interp-count">' + interpCounts[name] + ' Films</div>' +
+            '</div>';
+        });
+        interpGrid.innerHTML = html;
+    }
+
+    const secTitle = document.getElementById("moviesSectionTitle");
+    if (secTitle) {
+        secTitle.innerHTML = currentInterpreter === "all"
+            ? '🎬 Filime Zisobanuye'
+            : '🎬 Filime za ' + currentInterpreter + ' <button onclick="selectInterpreter(\'all\')" style="margin-left:8px;padding:3px 8px;border-radius:12px;border:1px solid #444;background:#262936;color:white;font-size:11px;cursor:pointer;">Bose ✕</button>';
+    }
+
+    const rawMovies = allMoviesOnly.filter(function(m) {
+        const matchSearch = (m.title || "").toLowerCase().includes(search);
+        const matchInterp = currentInterpreter === "all" || (m.creator || "NolanHub").trim() === currentInterpreter;
+        return matchSearch && matchInterp;
+    });
+
     };
 
     const rawMovies = allMedia.filter(function(m) { return !isMusicItem(m) && (m.title || "").toLowerCase().includes(search); });
