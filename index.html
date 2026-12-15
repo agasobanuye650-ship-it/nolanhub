@@ -8,22 +8,17 @@
         :root { --bg-dark: #0b0c10; --bg-card: #161822; --primary: #e50914; --accent: #1db954; --text-main: #ffffff; --text-muted: #9ca3af; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background-color: var(--bg-dark); color: var(--text-main); padding-bottom: 90px; }
-        
-        /* AUTH GATE (SIGN UP & LOGIN OVERLAY) */
         #authGate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0b0c10; z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 15px; }
         .auth-box { background: var(--bg-card); padding: 28px; border-radius: 12px; width: 100%; max-width: 380px; border: 1px solid #262936; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
         .auth-logo { text-align: center; font-size: 28px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
         .auth-logo span { color: var(--text-main); }
-        .auth-sub { text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
+        .auth-sub { text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
         .auth-error { color: #ff5252; font-size: 13px; text-align: center; margin-bottom: 10px; min-height: 18px; }
         .auth-input { width: 100%; padding: 11px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; font-size: 14px; }
         .auth-input:focus { border-color: var(--primary); }
         .auth-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; }
-        .auth-btn:hover { background: #b20710; }
         .auth-switch { text-align: center; margin-top: 16px; font-size: 13px; color: var(--text-muted); cursor: pointer; }
         .auth-switch span { color: var(--accent); font-weight: bold; text-decoration: underline; }
-
-        /* WEBSITE NYIRIZINA */
         #mainApp { display: none; }
         header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background-color: rgba(11, 12, 16, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #262936; flex-wrap: wrap; gap: 8px; }
         .logo { font-size: 24px; font-weight: 800; color: var(--primary); }
@@ -89,14 +84,151 @@
     </style>
 </head>
 <body>
-
-    <!-- IGICE CYA SIGN UP & LOGIN (Kibanza kugaragara mbere yo kwinjira) -->
     <div id="authGate">
         <div class="auth-box">
             <div class="auth-logo">Nolan<span>Hub</span></div>
-            
-            <!-- FORM YA SIGN UP -->
             <div id="signupBox">
                 <p class="auth-sub">Iyandikishe kugira ngo ubashe kureba filime n'indirimbo</p>
                 <div class="auth-error" id="signupErr"></div>
-                <input type="text" id="authRegName" class="auth-input" placeholder="Amazina yawe yose (Urugero: Jean Paul)">
+                <input type="text" id="authRegName" class="auth-input" placeholder="Username / Amazina yawe">
+                <input type="text" id="authRegContact" class="auth-input" placeholder="Email cyangwa Telefoni (078...)">
+                <input type="password" id="authRegPass" class="auth-input" placeholder="Kora Password (ijambo ry'ibanga)">
+                <button class="auth-btn" onclick="handleSignUp()">Iyandikishe (Sign Up)</button>
+                <div class="auth-switch" onclick="toggleAuthMode('login')">Usanzwe ufite konti? <span>Injira (Login)</span></div>
+            </div>
+            <div id="loginBox" style="display: none;">
+                <p class="auth-sub">Injira muri konti yawe ya NolanHub</p>
+                <div class="auth-error" id="loginErr"></div>
+                <input type="text" id="authLoginContact" class="auth-input" placeholder="Email cyangwa Telefoni">
+                <input type="password" id="authLoginPass" class="auth-input" placeholder="Password yawe">
+                <button class="auth-btn" onclick="handleLogin()">Injira (Login)</button>
+                <div class="auth-switch" onclick="toggleAuthMode('signup')">Nta konti ufite? <span>Iyandikishe</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainApp">
+        <header>
+            <div class="logo">Nolan<span>Hub</span></div>
+            <div class="nav-controls">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Shaka filime..." onkeyup="renderMedia()">
+                <div class="user-badge" id="userBadge"></div>
+                <button class="btn-admin" id="adminLoginBtn" onclick="adminLogin()">Admin</button>
+                <button class="btn-upload" id="uploadBtn" onclick="openModal('uploadModal')">+ Filime</button>
+                <button class="btn-news" id="newsBtn" onclick="openModal('newsModal')">+ Amakuru</button>
+                <button class="btn-users" id="usersBtn" onclick="openUsersModal()">👥 Users</button>
+            </div>
+        </header>
+        <section class="hero">
+            <h1>Filime Zisobanuye, Indirimbo & Amakuru</h1>
+            <p>Murakaza neza kuri NolanHub, reba filime zisobanuye kandi wumve indirimbo zigezweho.</p>
+        </section>
+        <div class="container" id="top10Container" style="display:none;">
+            <h2 class="section-title">🔥 Top 10 Bikunzwe Cyane</h2>
+            <div class="top10-row" id="top10Grid"></div>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="filterCategory('all', this)">Byose</button>
+            <button class="tab-btn" onclick="filterCategory('movie', this)">Filime Zisobanuye</button>
+            <button class="tab-btn" onclick="filterCategory('music', this)">Indirimbo (Audio/Video)</button>
+        </div>
+        <div class="container">
+            <h2 class="section-title">Ibigezweho kuri NolanHub</h2>
+            <div class="media-grid" id="mediaGrid"></div>
+        </div>
+        <div class="container">
+            <h2 class="section-title" style="border-left-color: #2563eb;">📰 Amakuru y'Imyidagaduro</h2>
+            <div style="text-align: center; margin: 20px auto;">
+                <script>atOptions = { 'key' : '61e3d329df2df83367636135576054a4', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script>
+                <script data-cfasync="false" src="https://bancadeltempoidea.org"></script>
+            </div>
+            <div class="news-grid" id="newsGrid"></div>
+        </div>
+        <div class="container">
+            <h2 class="section-title" style="border-left-color: var(--accent);">💬 Ibitekerezo & Gusaba Filime</h2>
+            <div class="comments-box">
+                <div class="comment-form">
+                    <input type="text" id="commentName" placeholder="Izina ryawe...">
+                    <input type="text" id="commentText" placeholder="Andika igitekerezo cyangwa filime wifuza...">
+                    <button class="btn-action" style="background:var(--accent);color:black;max-width:190px;" onclick="addComment()">Ohereza Igitekerezo</button>
+                </div>
+                <div id="commentsList"></div>
+            </div>
+        </div>
+        <div class="modal" id="usersModal">
+            <div class="modal-content">
+                <h2>Abanyamuryango & Igihe Bamaze</h2>
+                <div id="usersListContainer"></div>
+                <div class="modal-btns"><button class="btn-action btn-save" onclick="closeModal('usersModal')">Funga</button></div>
+            </div>
+        </div>
+        <div class="modal" id="uploadModal">
+            <div class="modal-content">
+                <h2>Shyiraho Filime cyangwa Indirimbo</h2>
+                <div class="form-group"><label>Ubwoko</label><select id="mediaType"><option value="movie">Filime Isobanuye</option><option value="music">Indirimbo</option></select></div>
+                <div class="form-group"><label>Izina rya Filime / Indirimbo</label><input type="text" id="mediaTitle" placeholder="Izina..."></div>
+                <div class="form-group"><label>Umusobanuzi cyangwa Umuhanzi</label><input type="text" id="mediaCreator" placeholder="Umusobanuzi..."></div>
+                <div class="form-group"><label>Link y'Ifoto</label><input type="text" id="mediaImage" placeholder="https://..."></div>
+                <div class="form-group"><label>Link yo kureberaho/gukuraho</label><input type="text" id="mediaLink" placeholder="https://..."></div>
+                <div class="modal-btns">
+                    <button class="btn-action btn-download" onclick="closeModal('uploadModal')">Hagarika</button>
+                    <button class="btn-action btn-save" onclick="addMedia()">Bika</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="newsModal">
+            <div class="modal-content">
+                <h2>Andika Inkuru y'Imyidagaduro</h2>
+                <div class="form-group"><label>Umutwe w'inkuru</label><input type="text" id="newsTitle" placeholder="Umutwe w'inkuru..."></div>
+                <div class="form-group"><label>Ibisobanuro</label><input type="text" id="newsBody" placeholder="Inkuru irambuye..."></div>
+                <div class="modal-btns">
+                    <button class="btn-action btn-download" onclick="closeModal('newsModal')">Hagarika</button>
+                    <button class="btn-action" style="background:#2563eb;color:white;" onclick="addNews()">Tangaza</button>
+                </div>
+            </div>
+        </div>
+        <div class="player-bar" id="playerBar">
+            <div><strong id="nowPlayingTitle">Izina</strong><span id="nowPlayingSub" style="color:#9ca3af;font-size:13px;margin-left:8px;"></span></div>
+            <button class="btn-action btn-save" style="max-width:90px;" onclick="closePlayer()">Funga</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleAuthMode(mode) {
+            document.getElementById('signupErr').innerText = '';
+            document.getElementById('loginErr').innerText = '';
+            document.getElementById('signupBox').style.display = mode === 'login' ? 'none' : 'block';
+            document.getElementById('loginBox').style.display = mode === 'login' ? 'block' : 'none';
+        }
+        function enterNolanHub(user) {
+            document.getElementById('authGate').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            document.getElementById('userBadge').innerText = '👤 ' + user.name;
+            const cName = document.getElementById('commentName');
+            if (cName && !cName.value) cName.value = user.name;
+        }
+        function handleSignUp() {
+            const name = document.getElementById('authRegName').value.trim();
+            const contact = document.getElementById('authRegContact').value.trim();
+            const pass = document.getElementById('authRegPass').value.trim();
+            if (!name || !contact || !pass) { document.getElementById('signupErr').innerText = 'Uzuza imyanya yose!'; return; }
+            let users = JSON.parse(localStorage.getItem('nolanUsers')) || [];
+            if (users.some(u => u.contact.toLowerCase() === contact.toLowerCase())) { document.getElementById('signupErr').innerText = 'Iyi Email/Telefoni isanzwe ikoreshwa!'; return; }
+            const newUser = { name, contact, pass, minutes: 0, joinedAt: new Date().toLocaleDateString() };
+            users.push(newUser);
+            localStorage.setItem('nolanUsers', JSON.stringify(users));
+            localStorage.setItem('nolanCurrentUser', JSON.stringify(newUser));
+            enterNolanHub(newUser);
+        }
+        function handleLogin() {
+            const contact = document.getElementById('authLoginContact').value.trim();
+            const pass = document.getElementById('authLoginPass').value.trim();
+            let users = JSON.parse(localStorage.getItem('nolanUsers')) || [];
+            const validUser = users.find(u => u.contact.toLowerCase() === contact.toLowerCase() && u.pass === pass);
+            if (validUser) { localStorage.setItem('nolanCurrentUser', JSON.stringify(validUser)); enterNolanHub(validUser); }
+            else { document.getElementById('loginErr').innerText = 'Email/Telefoni cyangwa Password sibyo!'; }
+        }
+        (function() { const saved = JSON.parse(localStorage.getItem('nolanCurrentUser')); if (saved) enterNolanHub(saved); })();
+    </script>
+    <script src="app.js?v=7"></script>
+    <script>
