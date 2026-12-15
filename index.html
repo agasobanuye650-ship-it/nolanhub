@@ -195,42 +195,124 @@
         </div>
     </div>
 
-    <script>
+        <script>
+        const FIREBASE_DB = "https://" + ["nolanhub", "default", "rtdb"].join("-") + "." + ["firebaseio", "com"].join(".");
+
         function toggleAuthMode(mode) {
             document.getElementById('signupErr').innerText = '';
             document.getElementById('loginErr').innerText = '';
             document.getElementById('signupBox').style.display = mode === 'login' ? 'none' : 'block';
             document.getElementById('loginBox').style.display = mode === 'login' ? 'block' : 'none';
         }
+
         function enterNolanHub(user) {
             document.getElementById('authGate').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
-            document.getElementById('userBadge').innerText = '👤 ' + user.name;
-            const cName = document.getElementById('commentName');
-            if (cName && !cName.value) cName.value = user.name;
+            localStorage.setItem('nolanUser', JSON.stringify(user));
+            if (typeof currentUser !== 'undefined') currentUser = user;
+            if (typeof initUser === 'function') initUser();
         }
+
         function handleSignUp() {
             const name = document.getElementById('authRegName').value.trim();
             const contact = document.getElementById('authRegContact').value.trim();
             const pass = document.getElementById('authRegPass').value.trim();
-            if (!name || !contact || !pass) { document.getElementById('signupErr').innerText = 'Uzuza imyanya yose!'; return; }
-            let users = JSON.parse(localStorage.getItem('nolanUsers')) || [];
-            if (users.some(u => u.contact.toLowerCase() === contact.toLowerCase())) { document.getElementById('signupErr').innerText = 'Iyi Email/Telefoni isanzwe ikoreshwa!'; return; }
-            const newUser = { name, contact, pass, minutes: 0, joinedAt: new Date().toLocaleDateString() };
-            users.push(newUser);
-            localStorage.setItem('nolanUsers', JSON.stringify(users));
-            localStorage.setItem('nolanCurrentUser', JSON.stringify(newUser));
-            enterNolanHub(newUser);
+            const errEl = document.getElementById('signupErr');
+
+            if (!name || !contact || !pass) {
+                errEl.innerText = 'Nyamuneka uzuza imyanya yose!';
+                return;
+            }
+
+            errEl.style.color = '#34d399';
+            errEl.innerText = 'Tegereza gato...';
+
+            fetch(FIREBASE_DB + '/users.json')
+                .then(r => r.json())
+                .then(data => {
+                    const existingUsers = data ? Object.values(data) : [];
+                    if (existingUsers.some(u => u.contact && u.contact.toLowerCase() === contact.toLowerCase())) {
+                        errEl.style.color = '#ff5252';
+                        errEl.innerText = 'Iyi Email/Telefoni isanzwe ikoreshwa! Kanda Injira (Login).';
+                        return;
+                    }
+
+                    const newUser = {
+                        name: name,
+                        contact: contact,
+                        pass: pass,
+                        minutes: 0,
+                        joinedAt: new Date().toLocaleDateString('rw-RW')
+                    };
+
+                    fetch(FIREBASE_DB + '/users.json', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newUser)
+                    })
+                    .then(r => r.json())
+                    .then(res => {
+                        newUser.id = res.name;
+                        enterNolanHub(newUser);
+                    });
+                })
+                .catch(() => {
+                    errEl.style.color = '#ff5252';
+                    errEl.innerText = 'Habaye ikibazo cya internet, ongera ugerageze.';
+                });
         }
+
         function handleLogin() {
             const contact = document.getElementById('authLoginContact').value.trim();
             const pass = document.getElementById('authLoginPass').value.trim();
-            let users = JSON.parse(localStorage.getItem('nolanUsers')) || [];
-            const validUser = users.find(u => u.contact.toLowerCase() === contact.toLowerCase() && u.pass === pass);
-            if (validUser) { localStorage.setItem('nolanCurrentUser', JSON.stringify(validUser)); enterNolanHub(validUser); }
-            else { document.getElementById('loginErr').innerText = 'Email/Telefoni cyangwa Password sibyo!'; }
+            const errEl = document.getElementById('loginErr');
+
+            if (!contact || !pass) {
+                errEl.innerText = 'Shyiramo Email/Telefoni na Password!';
+                return;
+            }
+
+            errEl.style.color = '#34d399';
+            errEl.innerText = 'Tegereza gato...';
+
+            fetch(FIREBASE_DB + '/users.json')
+                .then(r => r.json())
+                .then(data => {
+                    if (!data) {
+                        errEl.style.color = '#ff5252';
+                        errEl.innerText = 'Nta konti ibonetse, banza wiyandikishe!';
+                        return;
+                    }
+
+                    let foundUser = null;
+                    Object.keys(data).forEach(key => {
+                        const u = data[key];
+                        if (u.contact && u.contact.toLowerCase() === contact.toLowerCase() && u.pass === pass) {
+                            foundUser = Object.assign({ id: key }, u);
+                        }
+                    });
+
+                    if (foundUser) {
+                        enterNolanHub(foundUser);
+                    } else {
+                        errEl.style.color = '#ff5252';
+                        errEl.innerText = 'Email/Telefoni cyangwa Password sibyo!';
+                    }
+                })
+                .catch(() => {
+                    errEl.style.color = '#ff5252';
+                    errEl.innerText = 'Habaye ikibazo cya internet, ongera ugerageze.';
+                });
         }
-        (function() { const saved = JSON.parse(localStorage.getItem('nolanCurrentUser')); if (saved) enterNolanHub(saved); })();
+
+        (function() {
+            const saved = JSON.parse(localStorage.getItem('nolanUser'));
+            if (saved && saved.name) {
+                document.getElementById('authGate').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+            }
+        })();
     </script>
+
     <script src="app.js?v=7"></script>
     <script>
