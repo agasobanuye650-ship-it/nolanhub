@@ -420,8 +420,29 @@ function openSingleSong(id) {
     const song = allMedia.find(function(m) { return m.id === id; });
     if (!song) return;
 
-    const coverEl = document.getElementById("ssCover");
-    coverEl.src = song.image || "https://placeholder.com";
+    let modal = document.getElementById("singleSongModal");
+    if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "singleSongModal";
+        modal.className = "modal";
+        modal.innerHTML = '<div class="modal-content" style="text-align:center;max-width:400px;">' +
+            '<img id="ssCover" class="single-song-cover" src="" alt="" style="width:160px;height:160px;border-radius:12px;object-fit:cover;margin:0 auto 12px;display:block;border:2px solid #1db954;">' +
+            '<h2 id="ssTitle" style="margin-bottom:4px;"></h2>' +
+            '<p id="ssArtist" style="color:#9ca3af;font-size:13px;margin-bottom:6px;"></p>' +
+            '<span id="ssGenre" class="badge music"></span>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">' +
+                '<button class="btn-action" style="background:#1db954;color:black;" id="ssPlayAudioBtn">▶ Play Audio</button>' +
+                '<a href="#" target="_blank" class="btn-action btn-download" id="ssDownloadMp3Btn">⬇ Download MP3</a>' +
+                '<button class="btn-action btn-play" id="ssWatchVideoBtn">🎬 Watch Video</button>' +
+                '<a href="#" target="_blank" class="btn-action" style="background:#2563eb;color:white;" id="ssDownloadMp4Btn">⬇ Download MP4</a>' +
+            '</div>' +
+            '<div class="modal-btns" style="justify-content:center;margin-top:16px;">' +
+                '<button class="btn-action btn-save" style="max-width:120px;" onclick="closeModal(\'singleSongModal\')">Funga</button>' +
+            '</div></div>';
+        document.body.appendChild(modal);
+    }
+
+    document.getElementById("ssCover").src = song.image || "https://placeholder.com";
     document.getElementById("ssTitle").innerText = song.title;
     document.getElementById("ssArtist").innerText = song.creator;
     document.getElementById("ssGenre").innerText = getMusicLabel(song.type);
@@ -433,19 +454,17 @@ function openSingleSong(id) {
     document.getElementById("ssDownloadMp3Btn").href = song.link || "#";
     document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
 
-    const watchVidBtn = document.getElementById("ssWatchVideoBtn");
-    const dlMp4Btn = document.getElementById("ssDownloadMp4Btn");
     const vidUrl = song.videoLink || song.link;
-
-    watchVidBtn.onclick = function() {
+    document.getElementById("ssWatchVideoBtn").onclick = function() {
         incrementView(song.id);
         window.open(vidUrl, "_blank");
     };
-    dlMp4Btn.href = vidUrl || "#";
-    dlMp4Btn.onclick = function() { incrementView(song.id); };
+    document.getElementById("ssDownloadMp4Btn").href = vidUrl || "#";
+    document.getElementById("ssDownloadMp4Btn").onclick = function() { incrementView(song.id); };
 
-    openModal("singleSongModal");
+    modal.style.display = "flex";
 }
+
 
 let currentBoomSongId = null;
 
