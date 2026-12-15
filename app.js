@@ -309,15 +309,25 @@ function renderMedia() {
     }
 
     const allMusic = allMedia.filter(function(m) { return isMusicItem(m) && (m.title || "").toLowerCase().includes(search); });
+    window.currentMusicPlaylist = allMusic;
     let filteredMusic = [];
 
     if (currentMusicCategory === "all") {
         filteredMusic = allMusic;
-    } else if (currentMusicCategory === "top10") {
-        filteredMusic = allMusic.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 10);
+    } else if (currentMusicCategory === "trending" || currentMusicCategory === "popular" || currentMusicCategory === "top10") {
+        const limit = currentMusicCategory === "top10" ? 10 : 15;
+        filteredMusic = allMusic.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, limit);
+    } else if (currentMusicCategory === "new") {
+        filteredMusic = allMusic.slice(0, 15);
+    } else if (currentMusicCategory === "audio_only") {
+        filteredMusic = allMusic.filter(function(m) { return m.link && !m.videoLink; });
+    } else if (currentMusicCategory === "video_only") {
+        filteredMusic = allMusic.filter(function(m) { return !!m.videoLink; });
     } else {
         filteredMusic = allMusic.filter(function(m) { return m.type === "music_" + currentMusicCategory; });
     }
+
+    window.currentMusicPlaylist = filteredMusic;
 
     if (musicGrid) {
         if (filteredMusic.length === 0) {
@@ -326,21 +336,22 @@ function renderMedia() {
             musicGrid.innerHTML = filteredMusic.map(function(m, idx) {
                 const poster = m.image ? '<img src="' + m.image + '" alt="">' : '🎵';
                 const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia(\'' + m.id + '\')">🗑</button>' : '';
-                const rankTag = currentMusicCategory === "top10" ? '#' + (idx + 1) + ' • ' : '';
+                const rankTag = (currentMusicCategory === "top10" || currentMusicCategory === "trending") ? '#' + (idx + 1) + ' • ' : '';
                 return '<div class="card">' +
-                    '<div class="card-poster">' + poster + '</div>' +
+                    '<div class="card-poster" onclick="openSingleSong(\'' + m.id + '\')" style="cursor:pointer;">' + poster + '</div>' +
                     '<div class="card-body">' +
                         '<span class="badge music">' + rankTag + getMusicLabel(m.type) + '</span>' +
-                        '<div class="card-title">' + m.title + '</div>' +
+                        '<div class="card-title" onclick="openSingleSong(\'' + m.id + '\')" style="cursor:pointer;">' + m.title + '</div>' +
                         '<div class="card-sub">' + m.creator + ' • 🎧 ' + (m.views || 0) + '</div>' +
                         '<div class="card-actions">' +
-                            '<button class="btn-action btn-play" onclick="playItem(\'' + m.id + '\')">▶ Umva</button>' +
-                            '<a href="' + m.link + '" target="_blank" class="btn-action btn-download" onclick="incrementView(\'' + m.id + '\')">⬇ Download</a>' +
+                            '<button class="btn-action btn-play" onclick="playBoomSong(\'' + m.id + '\')">▶ Umva</button>' +
+                            '<button class="btn-action btn-download" onclick="openSingleSong(\'' + m.id + '\')">📄 Options</button>' +
                             delBtn +
                         '</div></div></div>';
             }).join("");
         }
     }
+
 }
 
           
@@ -387,22 +398,131 @@ function selectSeriesSeason(seasonName) {
     openSeriesModal(activeSeriesTitle);
 }
 
-function incrementView(id) {
-    const item = allMedia.find(function(m) { return m.id === id; });
-    if (!item) return;
-    item.views = (item.views || 0) + 1;
-    fetch(BASE_URL + "/media/" + id + ".json", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ views: item.views })
-    }).catch(function() {});
-}
-
 function playItem(id) {
     const item = allMedia.find(function(m) { return m.id === id; });
     if (!item) return;
     incrementView(id);
-        let recentIds = JSON.parse(localStorage.getItem("nolanRecentWatched")) || [];
+
+    let recentIds = JSON.parse(localStorage.getItem("nolanRecentWatched")) || [];
+    recentIds = [id].concat(recentIds.filter(function(x) { return x !== id; })).slice(0, 15);
+    localStorage.setItem("nolanRecentWatched", JSON.stringify(recentIds));
+
+    window.open(item.link, "_blank");
+}
+
+function openSingleSong(id) {
+    const song = allMedia.find(function(m) { return m.id === id; });
+    if (!song) return;
+
+    const coverEl = document.getElementById("ssCover");
+    coverEl.src = song.image || "https://placeholder.com";
+    document.getElementById("ssTitle").innerText = song.title;
+    document.getElementById("ssArtist").innerText = song.creator;
+    document.getElementById("ssGenre").innerText = getMusicLabel(song.type);
+
+    document.getElementById("ssPlayAudioBtn").onclick = function() {
+        closeModal("singleSongModal");
+        playBoomSong(song.id);
+    };
+    document.getElementById("ssDownloadMp3Btn").href = song.link || "#";
+    document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
+
+    const watchVidBtn = document.getElementById("ssWatchVideoBtn");
+    const dlMp4Btn = document.getElementById("ssDownloadMp4Btn");
+    const vidUrl = song.videoLink || song.link;
+
+    watchVidBtn.onclick = function() {
+        incrementView(song.id);
+        window.open(vidUrl, "_blank");
+    };
+    dlMp4Btn.href = vidUrl || "#";
+    dlMp4Btn.onclick = function() { incrementView(song.id); };
+
+    openModal("singleSongModal");
+}
+
+let currentBoomSongId = null;
+
+function playBoomSong(id) {
+    const song = allMedia.find(function(m) { return m.id === id; });
+    if (!song) return;
+
+    currentBoomSongId = id;
+    incrementView(id);
+
+    document.getElementById("boomThumb").src = song.image || "https://placeholder.com🎵";
+    document.getElementById("boomTitle").innerText = song.title;
+    document.getElementById("boomArtist").innerText = song.creator;
+    document.getElementById("boomPlayer").style.display = "flex";
+
+    const audio = document.getElementById("mainAudioElement");
+    audio.src = song.link;
+    audio.play().then(function() {
+        document.getElementById("boomPlayPauseBtn").innerText = "⏸";
+    }).catch(function() {
+        window.open(song.link, "_blank");
+    });
+}
+
+function toggleBoomPlay() {
+    const audio = document.getElementById("mainAudioElement");
+    const btn = document.getElementById("boomPlayPauseBtn");
+    if (audio.paused) {
+        audio.play();
+        btn.innerText = "⏸";
+    } else {
+        audio.pause();
+        btn.innerText = "▶";
+    }
+}
+
+function playNextSong() {
+    const list = window.currentMusicPlaylist || [];
+    if (list.length === 0) return;
+    const idx = list.findIndex(function(s) { return s.id === currentBoomSongId; });
+    const nextIdx = (idx + 1) % list.length;
+    playBoomSong(list[nextIdx].id);
+}
+
+function playPrevSong() {
+    const list = window.currentMusicPlaylist || [];
+    if (list.length === 0) return;
+    const idx = list.findIndex(function(s) { return s.id === currentBoomSongId; });
+    const prevIdx = (idx - 1 + list.length) % list.length;
+    playBoomSong(list[prevIdx].id);
+}
+
+function formatTime(sec) {
+    if (!sec || isNaN(sec)) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function updateBoomProgress() {
+    const audio = document.getElementById("mainAudioElement");
+    const bar = document.getElementById("boomProgressBar");
+    if (!audio || !bar) return;
+    if (audio.duration) {
+        bar.value = (audio.currentTime / audio.duration) * 100;
+        document.getElementById("boomCurrentTime").innerText = formatTime(audio.currentTime);
+        document.getElementById("boomDuration").innerText = formatTime(audio.duration);
+    }
+}
+
+function seekBoomAudio(val) {
+    const audio = document.getElementById("mainAudioElement");
+    if (audio && audio.duration) {
+        audio.currentTime = (val / 100) * audio.duration;
+    }
+}
+
+function closeBoomPlayer() {
+    const audio = document.getElementById("mainAudioElement");
+    if (audio) audio.pause();
+    document.getElementById("boomPlayer").style.display = "none";
+}
+
     recentIds = [id].concat(recentIds.filter(function(x) { return x !== id; })).slice(0, 15);
     localStorage.setItem("nolanRecentWatched", JSON.stringify(recentIds));
     document.getElementById("nowPlayingTitle").innerText = item.type === "series" ? item.title + " (" + (item.season || "") + " - " + (item.episode || "") + ")" : item.title;
