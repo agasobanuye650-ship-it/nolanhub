@@ -54,6 +54,17 @@
         .interp-card.active .interp-avatar { border-color: var(--primary); color: white; background: var(--primary); }
         .interp-name { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .interp-count { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+                .boom-player { position: fixed; bottom: 0; left: 0; width: 100%; background: #14161f; border-top: 2px solid var(--accent); padding: 10px 5%; display: none; flex-direction: column; gap: 6px; z-index: 180; box-shadow: 0 -4px 15px rgba(0,0,0,0.7); }
+        .boom-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .boom-info { display: flex; align-items: center; gap: 10px; overflow: hidden; }
+        .boom-thumb { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; background: #262936; }
+        .boom-controls { display: flex; align-items: center; gap: 10px; }
+        .boom-btn { background: #262936; color: white; border: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+        .boom-btn.play-main { background: var(--accent); color: black; width: 40px; height: 40px; font-size: 16px; font-weight: bold; }
+        .boom-progress-wrap { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
+        .boom-progress { flex: 1; accent-color: var(--accent); cursor: pointer; height: 4px; }
+        .single-song-cover { width: 180px; height: 180px; border-radius: 14px; object-fit: cover; margin: 0 auto 14px; display: block; border: 2px solid var(--accent); box-shadow: 0 8px 25px rgba(29,185,84,0.25); }
+        .song-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
         .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
         .card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #262936; }
         .card-poster { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 44px; background: linear-gradient(135deg, #1f222e, #2a2d3d); overflow: hidden; }
