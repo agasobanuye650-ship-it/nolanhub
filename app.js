@@ -373,5 +373,233 @@ function openSeriesModal(seriesTitle) {
 
     const container = document.getElementById("episodesListContainer");
     const seasonEps = episodes.filter(function(e) { return (e.season || "Season 1") === activeSeason; }).reverse();
-
     container.innerHTML = seasonEps.map(function(ep) {
+        const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;padding:6px 10px;" onclick="closeModal(\'seriesModal\'); deleteMedia(\'' + ep.id + '\')">🗑</button>' : '';
+        return '<div style="background:#0b0c10; border:1px solid #262936; padding:10px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+            '<div><div style="font-weight:bold; font-size:14px;">' + (ep.episode || 'Episode') + '</div>' +
+            '<div style="font-size:11px; color:#9ca3af;">' + ep.creator + ' • 👁️ ' + (ep.views || 0) + '</div></div>' +
+            '<div style="display:flex; gap:6px;">' +
+                '<button class="btn-action btn-play" style="padding:6px 12px;" onclick="closeModal(\'seriesModal\'); playItem(\'' + ep.id + '\')">▶ Reba</button>' +
+                '<a href="' + ep.link + '" target="_blank" class="btn-action btn-download" style="padding:6px 10px;" onclick="incrementView(\'' + ep.id + '\')">⬇</a>' +
+                delBtn +
+            '</div></div>';
+    }).join("");
+
+    openModal("seriesModal");
+}
+
+function selectSeriesSeason(seasonName) {
+    activeSeason = seasonName;
+    openSeriesModal(activeSeriesTitle);
+}
+
+function incrementView(id) {
+    const item = allMedia.find(function(m) { return m.id === id; });
+    if (!item) return;
+    item.views = (item.views || 0) + 1;
+    fetch(BASE_URL + "/media/" + id + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ views: item.views })
+    }).catch(function() {});
+}
+
+function playItem(id) {
+    const item = allMedia.find(function(m) { return m.id === id; });
+    if (!item) return;
+    incrementView(id);
+
+    let recentIds = JSON.parse(localStorage.getItem("nolanRecentWatched")) || new Array();
+    recentIds = [id].concat(recentIds.filter(function(x) { return x !== id; })).slice(0, 15);
+    localStorage.setItem("nolanRecentWatched", JSON.stringify(recentIds));
+
+    window.open(item.link, "_blank");
+}
+
+function openSingleSong(id) {
+    const song = allMedia.find(function(m) { return m.id === id; });
+    if (!song) return;
+
+    const coverEl = document.getElementById("ssCover");
+    coverEl.src = song.image || "https://placeholder.com";
+    document.getElementById("ssTitle").innerText = song.title;
+    document.getElementById("ssArtist").innerText = song.creator;
+    document.getElementById("ssGenre").innerText = getMusicLabel(song.type);
+
+    document.getElementById("ssPlayAudioBtn").onclick = function() {
+        closeModal("singleSongModal");
+        playBoomSong(song.id);
+    };
+    document.getElementById("ssDownloadMp3Btn").href = song.link || "#";
+    document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
+
+    const watchVidBtn = document.getElementById("ssWatchVideoBtn");
+    const dlMp4Btn = document.getElementById("ssDownloadMp4Btn");
+    const vidUrl = song.videoLink || song.link;
+
+    watchVidBtn.onclick = function() {
+        incrementView(song.id);
+        window.open(vidUrl, "_blank");
+    };
+    dlMp4Btn.href = vidUrl || "#";
+    dlMp4Btn.onclick = function() { incrementView(song.id); };
+
+    openModal("singleSongModal");
+}
+
+let currentBoomSongId = null;
+
+function playBoomSong(id) {
+    const song = allMedia.find(function(m) { return m.id === id; });
+    if (!song) return;
+
+    currentBoomSongId = id;
+    incrementView(id);
+
+    document.getElementById("boomThumb").src = song.image || "https://placeholder.com";
+    document.getElementById("boomTitle").innerText = song.title;
+    document.getElementById("boomArtist").innerText = song.creator;
+    document.getElementById("boomPlayer").style.display = "flex";
+
+    const audio = document.getElementById("mainAudioElement");
+    audio.src = song.link;
+    audio.play().then(function() {
+        document.getElementById("boomPlayPauseBtn").innerText = "⏸";
+    }).catch(function() {
+        window.open(song.link, "_blank");
+    });
+}
+
+function toggleBoomPlay() {
+    const audio = document.getElementById("mainAudioElement");
+    const btn = document.getElementById("boomPlayPauseBtn");
+    if (audio.paused) {
+        audio.play();
+        btn.innerText = "⏸";
+    } else {
+        audio.pause();
+        btn.innerText = "▶";
+    }
+}
+
+function playNextSong() {
+    const list = window.currentMusicPlaylist || new Array();
+    if (list.length === 0) return;
+    const idx = list.findIndex(function(s) { return s.id === currentBoomSongId; });
+    const nextIdx = (idx + 1) % list.length;
+    playBoomSong(list[nextIdx].id);
+}
+
+function playPrevSong() {
+    const list = window.currentMusicPlaylist || new Array();
+    if (list.length === 0) return;
+    const idx = list.findIndex(function(s) { return s.id === currentBoomSongId; });
+    const prevIdx = (idx - 1 + list.length) % list.length;
+    playBoomSong(list[prevIdx].id);
+}
+
+function formatTime(sec) {
+    if (!sec || isNaN(sec)) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function updateBoomProgress() {
+    const audio = document.getElementById("mainAudioElement");
+    const bar = document.getElementById("boomProgressBar");
+    if (!audio || !bar) return;
+    if (audio.duration) {
+        bar.value = (audio.currentTime / audio.duration) * 100;
+        document.getElementById("boomCurrentTime").innerText = formatTime(audio.currentTime);
+        document.getElementById("boomDuration").innerText = formatTime(audio.duration);
+    }
+}
+
+function seekBoomAudio(val) {
+    const audio = document.getElementById("mainAudioElement");
+    if (audio && audio.duration) {
+        audio.currentTime = (val / 100) * audio.duration;
+    }
+}
+
+function closeBoomPlayer() {
+    const audio = document.getElementById("mainAudioElement");
+    if (audio) audio.pause();
+    document.getElementById("boomPlayer").style.display = "none";
+}
+
+function addNews() {
+    const title = document.getElementById("newsTitle").value.trim();
+    const body = document.getElementById("newsBody").value.trim();
+    if (!title || !body) return alert("Uzuza umutwe n'inkuru!");
+    fetch(BASE_URL + "/news.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: title, body: body, date: new Date().toLocaleDateString("rw-RW") })
+    }).then(function() {
+        closeModal("newsModal");
+        document.getElementById("newsTitle").value = "";
+        document.getElementById("newsBody").value = "";
+        loadAllData();
+    });
+}
+
+function deleteNews(id) {
+    if (!confirm("Usibe iyi nkuru?")) return;
+    fetch(BASE_URL + "/news/" + id + ".json", { method: "DELETE" }).then(function() { loadAllData(); });
+}
+
+function renderNews() {
+    const grid = document.getElementById("newsGrid");
+    if (!grid) return;
+    grid.innerHTML = allNews.map(function(n) {
+        const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:70px;" onclick="deleteNews(\'' + n.id + '\')">Siba</button>' : '';
+        return '<div class="news-card"><div><div class="news-date">' + (n.date || "") + '</div><div class="news-title">' + n.title + '</div><div class="news-body">' + n.body + '</div></div>' + delBtn + '</div>';
+    }).join("");
+}
+
+function addComment() {
+    const name = document.getElementById("commentName").value.trim();
+    const text = document.getElementById("commentText").value.trim();
+    if (!name || !text) return alert("Andika izina n'igitekerezo!");
+    fetch(BASE_URL + "/comments.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, text: text, createdAt: Date.now() })
+    }).then(function() {
+        document.getElementById("commentText").value = "";
+        loadAllData();
+    });
+}
+
+function deleteComment(id) {
+    fetch(BASE_URL + "/comments/" + id + ".json", { method: "DELETE" }).then(function() { loadAllData(); });
+}
+
+function renderComments() {
+    const list = document.getElementById("commentsList");
+    if (!list) return;
+    list.innerHTML = allComments.map(function(c) {
+        const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:60px;" onclick="deleteComment(\'' + c.id + '\')">Siba</button>' : '';
+        return '<div class="comment-item"><div><div class="comment-author">' + c.name + '</div><div class="comment-text">' + c.text + '</div></div>' + delBtn + '</div>';
+    }).join("");
+}
+
+function openUsersModal() {
+    const container = document.getElementById("usersListContainer");
+    container.innerHTML = "Tegereza...";
+    openModal("usersModal");
+    fetch(BASE_URL + "/users.json")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (!data) { container.innerHTML = "Nta banyamuryango baraboneka."; return; }
+            const users = Object.values(data).sort(function(a, b) { return (b.minutes || 0) - (a.minutes || 0); });
+            container.innerHTML = users.map(function(u) {
+                return '<div class="user-row"><div><strong>' + u.name + '</strong><br><span style="color:#9ca3af;font-size:11px;">' + (u.contact || "") + '</span></div><div style="color:#34d399;font-weight:bold;">' + (u.minutes || 0) + ' min</div></div>';
+            }).join("");
+        });
+}
+
+initUser();
+loadAllData();
