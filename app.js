@@ -44,15 +44,17 @@ function closeModal(id) {
     const el = document.getElementById(id);
     if (el) el.style.display = "none";
 }
-
 function toggleSeriesFields() {
     const type = document.getElementById("mediaType").value;
     const seriesBox = document.getElementById("seriesFields");
     if (seriesBox) {
         seriesBox.style.display = type === "series" ? "block" : "none";
     }
+    const videoBox = document.getElementById("musicVideoField");
+    if (videoBox) {
+        videoBox.style.display = type.indexOf("music") === 0 ? "block" : "none";
+    }
 }
-
 function adminLogin() {
     if (isAdmin) return;
     const pass = prompt("Shyiramo ijambo ry'ibanga rya Admin:");
