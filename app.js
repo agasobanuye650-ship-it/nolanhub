@@ -292,24 +292,39 @@ function renderMedia() {
                             '<div class="card-actions"><button class="btn-action btn-play" onclick="openSeriesModal(\'' + safeTitle + '\')">📂 Fungura Seasons</button></div>' +
                         '</div></div>';
                 }
-                const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia(\'' + m.id + '\')">🗑</button>' : '';
-                return '<div class="card">' +
-                    '<div class="card-poster">' + poster + '</div>' +
-                    '<div class="card-body">' +
-                        '<span class="badge movie">' + getCategoryLabel(m.type) + '</span>' +
-                        '<div class="card-title">' + m.title + '</div>' +
-                        '<div class="card-sub">' + m.creator + ' • 👁️ ' + (m.views || 0) + '</div>' +
-                        '<div class="card-actions">' +
-                            '<button class="btn-action btn-play" onclick="playItem(\'' + m.id + '\')">▶ Reba</button>' +
-                            '<a href="' + m.link + '" target="_blank" class="btn-action btn-download" onclick="incrementView(\'' + m.id + '\')">⬇ Download</a>' +
-                            delBtn +
-                        '</div></div></div>';
+                if (moviesGrid) {
+        if (displayMovies.length === 0) {
+            moviesGrid.innerHTML = '<p style="color:#9ca3af; font-size:14px;">Nta filime zibonetse muri iki cyiciro.</p>';
+        } else {
+            moviesGrid.innerHTML = displayMovies.map(function(m) {
+                const poster = m.image ? '<img src="' + m.image + '" alt="">' : (m.isGroupedSeries ? '📺' : '🎬');
+                if (m.isGroupedSeries) {
+                    return `<div class="card">
+                        <div class="card-poster" onclick="openSeriesModal('${(m.title || "").replace(/'/g, "\\'")}')" style="cursor:pointer;">${poster}</div>
+                        <div class="card-body">
+                            <span class="badge movie">📺 SERIES (${m.episodesCount} Eps)</span>
+                            <div class="card-title">${m.title}</div>
+                            <div class="card-sub">Umusobanuzi: ${m.creator}</div>
+                            <div class="card-actions"><button class="btn-action btn-play" onclick="openSeriesModal('${(m.title || "").replace(/'/g, "\\'")}')">📂 Fungura Seasons</button></div>
+                        </div></div>`;
+                }
+                const delBtn = isAdmin ? `<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia('${m.id}')">🗑</button>` : '';
+                return `<div class="card">
+                    <div class="card-poster">${poster}</div>
+                    <div class="card-body">
+                        <span class="badge movie">${getCategoryLabel(m.type)}</span>
+                        <div class="card-title">${m.title}</div>
+                        <div class="card-sub">${m.creator} • 👁️ ${m.views || 0}</div>
+                        <div class="card-actions">
+                            <button class="btn-action btn-play" onclick="playItem('${m.id}')">▶ Reba</button>
+                            <a href="${m.link}" target="_blank" class="btn-action btn-download" onclick="incrementView('${m.id}')">⬇ Download</a>
+                            ${delBtn}
+                        </div></div></div>`;
             }).join("");
         }
     }
 
     const allMusic = allMedia.filter(function(m) { return isMusicItem(m) && (m.title || "").toLowerCase().includes(search); });
-    window.currentMusicPlaylist = allMusic;
     let filteredMusic = [];
 
     if (currentMusicCategory === "all") {
@@ -335,22 +350,23 @@ function renderMedia() {
         } else {
             musicGrid.innerHTML = filteredMusic.map(function(m, idx) {
                 const poster = m.image ? '<img src="' + m.image + '" alt="">' : '🎵';
-                const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia(\'' + m.id + '\')">🗑</button>' : '';
+                const delBtn = isAdmin ? `<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia('${m.id}')">🗑</button>` : '';
                 const rankTag = (currentMusicCategory === "top10" || currentMusicCategory === "trending") ? '#' + (idx + 1) + ' • ' : '';
-                return '<div class="card">' +
-                    '<div class="card-poster" onclick="openSingleSong(\'' + m.id + '\')" style="cursor:pointer;">' + poster + '</div>' +
-                    '<div class="card-body">' +
-                        '<span class="badge music">' + rankTag + getMusicLabel(m.type) + '</span>' +
-                        '<div class="card-title" onclick="openSingleSong(\'' + m.id + '\')" style="cursor:pointer;">' + m.title + '</div>' +
-                        '<div class="card-sub">' + m.creator + ' • 🎧 ' + (m.views || 0) + '</div>' +
-                        '<div class="card-actions">' +
-                            '<button class="btn-action btn-play" onclick="playBoomSong(\'' + m.id + '\')">▶ Umva</button>' +
-                            '<button class="btn-action btn-download" onclick="openSingleSong(\'' + m.id + '\')">📄 Options</button>' +
-                            delBtn +
-                        '</div></div></div>';
+                return `<div class="card">
+                    <div class="card-poster" onclick="openSingleSong('${m.id}')" style="cursor:pointer;">${poster}</div>
+                    <div class="card-body">
+                        <span class="badge music">${rankTag}${getMusicLabel(m.type)}</span>
+                        <div class="card-title" onclick="openSingleSong('${m.id}')" style="cursor:pointer;">${m.title}</div>
+                        <div class="card-sub">${m.creator} • 🎧 ${m.views || 0}</div>
+                        <div class="card-actions">
+                            <button class="btn-action btn-play" onclick="playBoomSong('${m.id}')">▶ Umva</button>
+                            <button class="btn-action btn-download" onclick="openSingleSong('${m.id}')">📄 Options</button>
+                            ${delBtn}
+                        </div></div></div>`;
             }).join("");
         }
     }
+
 
 
 
