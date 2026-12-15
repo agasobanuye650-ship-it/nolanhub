@@ -45,11 +45,13 @@
 
     <!-- IGICE CYA WEBSITE NYIRIZINA (Kigaragara ari uko yinjiye) -->
     <div id="main-website">
-        <h1>Murakaza neza kuri NolanHub, <span id="user-display-name" style="color: #e50914;"></span>!</h1>
-        <p>Ubu ufite uburenganzira bwo kureba filime zose ziri hano.</p>
-        <!-- Hano ni ho ushyira kode ya website yawe ya NolanHub -->
-        <br>
-        <button onclick="logoutUser()" style="max-width: 150px; background: #444;">Sohoka (Logout)</button>
+      46   <!-- IGICE CYA WEBSITE YAWE NYIRIZINA -->
+47   <div id="main-website">
+48       
+49       <!-- KOPORA (PASTE) HANO KODE YA WEBSITE YAWE YA NOLANHUB -->
+50       
+51   </div>
+
     </div>
 
     <script>
@@ -123,7 +125,9 @@
         function showWebsite(name) {
             document.getElementById("auth-box").style.display = "none";
             document.getElementById("main-website").style.display = "block";
-            document.getElementById("user-display-name").innerText = name;
+            document.body.style.display = "block";
+document.body.style.height = "auto";
+
         }
 
         // Gusohoka (Logout)
