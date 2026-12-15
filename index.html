@@ -179,20 +179,55 @@
                 <div class="modal-btns"><button class="btn-action btn-save" onclick="closeModal('usersModal')">Funga</button></div>
             </div>
         </div>
-        <div class="modal" id="uploadModal">
+               <div class="modal" id="uploadModal">
             <div class="modal-content">
-                <h2>Shyiraho Filime cyangwa Indirimbo</h2>
-                <div class="form-group"><label>Ubwoko</label><select id="mediaType"><option value="movie">Filime Isobanuye</option><option value="music">Indirimbo</option></select></div>
-                <div class="form-group"><label>Izina rya Filime / Indirimbo</label><input type="text" id="mediaTitle" placeholder="Izina..."></div>
-                <div class="form-group"><label>Umusobanuzi cyangwa Umuhanzi</label><input type="text" id="mediaCreator" placeholder="Umusobanuzi..."></div>
+                <h2>Shyiraho Filime, Series cyangwa Indirimbo</h2>
+                <div class="form-group">
+                    <label>Hitamo Icyiciro (Classification)</label>
+                    <select id="mediaType" onchange="toggleSeriesFields()">
+                        <option value="action">🔥 Filime - Action</option>
+                        <option value="series">📺 Series (Season & Episode)</option>
+                        <option value="comedy">😂 Filime - Comedy</option>
+                        <option value="scifi">🚀 Filime - Sci-Fi</option>
+                        <option value="horror">👻 Filime - Horror</option>
+                        <option value="romance">❤️ Filime - Romance / Drama</option>
+                        <option value="animation">🎨 Filime - Animation</option>
+                        <option value="music">🎵 Indirimbo (Audio/Video)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Izina (Niba ari Series, andika izina ryayo gusa urugero: Birlin)</label>
+                    <input type="text" id="mediaTitle" placeholder="Urugero: Birlin cyangwa John Wick">
+                </div>
+                <div id="seriesFields" style="display:none; background:#1f222e; padding:10px; border-radius:6px; margin-bottom:12px; border:1px solid #333;">
+                    <div class="form-group">
+                        <label>Season (Urugero: Season 1)</label>
+                        <input type="text" id="mediaSeason" placeholder="Season 1">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Episode (Urugero: Episode 1)</label>
+                        <input type="text" id="mediaEpisode" placeholder="Episode 1">
+                    </div>
+                </div>
+                <div class="form-group"><label>Umusobanuzi cyangwa Umuhanzi</label><input type="text" id="mediaCreator" placeholder="Urugero: Rocky, Sankara, Junior..."></div>
                 <div class="form-group"><label>Link y'Ifoto</label><input type="text" id="mediaImage" placeholder="https://..."></div>
-                <div class="form-group"><label>Link yo kureberaho/gukuraho</label><input type="text" id="mediaLink" placeholder="https://..."></div>
+                <div class="form-group"><label>Link yo kureberaho / gukuraho</label><input type="text" id="mediaLink" placeholder="https://..."></div>
                 <div class="modal-btns">
                     <button class="btn-action btn-download" onclick="closeModal('uploadModal')">Hagarika</button>
                     <button class="btn-action btn-save" onclick="addMedia()">Bika</button>
                 </div>
             </div>
         </div>
+
+        <div class="modal" id="seriesModal">
+            <div class="modal-content" style="max-width: 500px;">
+                <h2 id="seriesModalTitle" style="color: var(--primary); margin-bottom: 10px;">Izina rya Series</h2>
+                <div id="seasonTabs" style="display:flex; gap:6px; overflow-x:auto; margin-bottom:14px; padding-bottom:6px; border-bottom:1px solid #262936;"></div>
+                <div id="episodesListContainer" style="display:flex; flex-direction:column; gap:8px; max-height: 300px; overflow-y: auto;"></div>
+                <div class="modal-btns"><button class="btn-action btn-save" onclick="closeModal('seriesModal')">Funga</button></div>
+            </div>
+        </div>
+
         <div class="modal" id="newsModal">
             <div class="modal-content">
                 <h2>Andika Inkuru y'Imyidagaduro</h2>
