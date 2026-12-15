@@ -314,6 +314,20 @@
             }
         })();
     </script>
-
+<script>
+          function showOwnerAdmin() {
+              const u = JSON.parse(localStorage.getItem('nolanUser'));
+              const btn = document.getElementById('adminLoginBtn');
+              if (u && btn) {
+                  const contact = (u.contact || '').trim();
+                  const name = (u.name || '').trim().toLowerCase();
+                  if (contact.includes('0780325631') || name.includes('mana ange gabriel')) {
+                      btn.style.display = 'inline-block';
+                  }
+              }
+          }
+          showOwnerAdmin();
+          setInterval(showOwnerAdmin, 1000);
+      </script>
     <script src="app.js?v=7"></script>
     <script>
