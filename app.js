@@ -101,7 +101,8 @@ function addMedia() {
     const title = document.getElementById("mediaTitle").value.trim();
     const creator = document.getElementById("mediaCreator").value.trim() || "NolanHub";
     const image = document.getElementById("mediaImage").value.trim();
-    const link = document.getElementById("mediaLink").value.trim();
+    const link = document.getElementById("mediaLink").value.trim(); 
+    const videoLink = document.getElementById("mediaVideoLink") ? document.getElementById("mediaVideoLink").value.trim() : "";
     const season = document.getElementById("mediaSeason") ? document.getElementById("mediaSeason").value.trim() || "Season 1" : "Season 1";
     const episode = document.getElementById("mediaEpisode") ? document.getElementById("mediaEpisode").value.trim() || "Episode 1" : "Episode 1";
 
