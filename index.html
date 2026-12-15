@@ -47,6 +47,13 @@
         .top10-poster img { width: 100%; height: 100%; object-fit: cover; }
         .top10-info { padding: 8px; }
         .top10-title { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+                .interp-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; }
+        .interp-card { min-width: 115px; background: var(--bg-card); border: 1px solid #262936; border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .interp-card.active { border-color: var(--primary); background: rgba(229, 9, 20, 0.12); }
+        .interp-avatar { width: 52px; height: 52px; border-radius: 50%; background: #262936; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #f59e0b; border: 2px solid #383c4e; }
+        .interp-card.active .interp-avatar { border-color: var(--primary); color: white; background: var(--primary); }
+        .interp-name { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .interp-count { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
         .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
         .card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #262936; }
         .card-poster { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 44px; background: linear-gradient(135deg, #1f222e, #2a2d3d); overflow: hidden; }
