@@ -239,9 +239,22 @@ function renderMedia() {
         const matchInterp = currentInterpreter === "all" || (m.creator || "NolanHub").trim() === currentInterpreter;
         return matchSearch && matchInterp;
     });
-    const filteredMovies = currentCategory === "all"
-        ? rawMovies
-        : rawMovies.filter(function(m) { return m.type === currentCategory; });
+      let filteredMovies = [];
+    if (currentCategory === "all") {
+        filteredMovies = rawMovies;
+    } else if (currentCategory === "new") {
+        filteredMovies = rawMovies.slice(0, 12);
+    } else if (currentCategory === "popular") {
+        filteredMovies = rawMovies.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 12);
+    } else if (currentCategory === "recent") {
+        const recentIds = JSON.parse(localStorage.getItem("nolanRecentWatched")) || [];
+        filteredMovies = recentIds.map(function(rid) {
+            return rawMovies.find(function(m) { return m.id === rid; });
+        }).filter(Boolean);
+    } else {
+        filteredMovies = rawMovies.filter(function(m) { return m.type === currentCategory; });
+    }
+
 
     const displayMovies = [];
     const seenSeries = {};
