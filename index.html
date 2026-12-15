@@ -288,8 +288,45 @@
                 <div class="form-group"><label>Ibisobanuro</label><input type="text" id="newsBody" placeholder="Inkuru irambuye..."></div>
                 <div class="modal-btns">
                     <button class="btn-action btn-download" onclick="closeModal('newsModal')">Hagarika</button>
-                    <button class="btn-action" style="background:#2563eb;color:white;" onclick="addNews()">Tangaza</button>
+                           <div class="modal" id="singleSongModal">
+            <div class="modal-content" style="text-align: center; max-width: 400px;">
+                <img id="ssCover" class="single-song-cover" src="" alt="">
+                <h2 id="ssTitle" style="margin-bottom: 4px;">Izina ry'indirimbo</h2>
+                <p id="ssArtist" style="color: var(--text-muted); font-size: 13px; margin-bottom: 6px;">Umuhanzi</p>
+                <span id="ssGenre" class="badge music">🎵 INDIRIMBO</span>
+                <div class="song-action-grid">
+                    <button class="btn-action" style="background:var(--accent);color:black;" id="ssPlayAudioBtn">▶ Play Audio</button>
+                    <a href="#" target="_blank" class="btn-action btn-download" id="ssDownloadMp3Btn">⬇ Download MP3</a>
+                    <button class="btn-action btn-play" id="ssWatchVideoBtn">🎬 Watch Video</button>
+                    <a href="#" target="_blank" class="btn-action" style="background:#2563eb;color:white;" id="ssDownloadMp4Btn">⬇ Download MP4</a>
                 </div>
+                <div class="modal-btns" style="justify-content: center; margin-top: 16px;">
+                    <button class="btn-action btn-save" style="max-width: 120px;" onclick="closeModal('singleSongModal')">Funga</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="boom-player" id="boomPlayer">
+            <audio id="mainAudioElement" ontimeupdate="updateBoomProgress()" onended="playNextSong()"></audio>
+            <div class="boom-top">
+                <div class="boom-info">
+                    <img id="boomThumb" class="boom-thumb" src="" alt="">
+                    <div style="overflow:hidden;">
+                        <div id="boomTitle" style="font-weight:bold; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Izina</div>
+                        <div id="boomArtist" style="font-size:11px; color:var(--text-muted);">Umuhanzi</div>
+                    </div>
+                </div>
+                <div class="boom-controls">
+                    <button class="boom-btn" onclick="playPrevSong()" title="Ibanza">⏮</button>
+                    <button class="boom-btn play-main" id="boomPlayPauseBtn" onclick="toggleBoomPlay()">⏸</button>
+                    <button class="boom-btn" onclick="playNextSong()" title="Ikurikira">⏭</button>
+                    <button class="boom-btn" style="background:transparent; color:#9ca3af;" onclick="closeBoomPlayer()">✕</button>
+                </div>
+            </div>
+            <div class="boom-progress-wrap">
+                <span id="boomCurrentTime">0:00</span>
+                <input type="range" id="boomProgressBar" class="boom-progress" value="0" min="0" max="100" oninput="seekBoomAudio(this.value)">
+                <span id="boomDuration">0:00</span>
             </div>
         </div>
         <div class="player-bar" id="playerBar">
