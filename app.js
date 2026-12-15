@@ -1,289 +1,254 @@
-var BASE_URL = "https://" + ["nolanhub", "default", "rtdb"].join("-") + "." + ["firebaseio", "com"].join(".");
-var ADMIN_PASS = "nolan2026";
-var isAdmin = false;
-var mediaList = new Array();
-var newsList = new Array();
-var commentsList = new Array();
-var currentCategory = 'all';
-var currentUser = JSON.parse(localStorage.getItem('nolanUser')) || null;
+const BASE_URL = "https://" + ["nolanhub", "default", "rtdb"].join("-") + "." + ["firebaseio", "com"].join(".");
+const ADMIN_PASS = "nolan2026";
 
-function el(tag, cls, txt) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (txt) e.textContent = txt;
-    return e;
-}
+let allMedia = [];
+let allNews = [];
+let allComments = [];
+let currentCategory = "all";
+let isAdmin = false;
+let currentUser = JSON.parse(localStorage.getItem("nolanUser")) || null;
 
 function initUser() {
-    if (currentUser) {
-        document.getElementById('signupBtn').style.display = 'none';
-        var badge = document.getElementById('userBadge');
-        badge.style.display = 'inline-block';
-        badge.textContent = "👤 " + currentUser.name + " (" + (currentUser.minutes || 0) + " min)";
-        document.getElementById('commentName').value = currentUser.name;
+    currentUser = JSON.parse(localStorage.getItem("nolanUser")) || null;
+    const badge = document.getElementById("userBadge");
+    if (badge && currentUser) {
+        badge.style.display = "inline-block";
+        badge.innerText = `👤 ${currentUser.name} (${currentUser.minutes || 0} min)`;
+    }
+    const cName = document.getElementById("commentName");
+    if (cName && currentUser && !cName.value) {
+        cName.value = currentUser.name;
     }
 }
 
-function registerUser() {
-    var name = document.getElementById('regName').value.trim();
-    var contact = document.getElementById('regContact').value.trim();
-    if (!name || !contact) return alert("Andika amazina yawe na telefone cyangwa email!");
-    var newUser = { name: name, contact: contact, minutes: 0, joinedAt: new Date().toLocaleDateString('rw-RW') };
-    fetch(BASE_URL + "/users.json", {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newUser)
-    }).then(function(r) { return r.json(); }).then(function(res) {
-        newUser.id = res.name;
-        currentUser = newUser;
-        localStorage.setItem('nolanUser', JSON.stringify(currentUser));
-        closeModal('signupModal');
-        initUser();
-        alert("Murakaza neza kuri NolanHub, " + name + "!");
-    });
-}
-
-function logoutUser() {
-    if (confirm("Urashaka gusohoka muri konti yawe ya " + currentUser.name + "?")) {
-        localStorage.removeItem('nolanUser');
-        currentUser = null;
-        location.reload();
-    }
-}
-
-setInterval(function() {
-    if (currentUser && currentUser.id && !document.hidden) {
-        currentUser.minutes = (currentUser.minutes || 0) + 1;
-        localStorage.setItem('nolanUser', JSON.stringify(currentUser));
-        document.getElementById('userBadge').textContent = "👤 " + currentUser.name + " (" + currentUser.minutes + " min)";
-        fetch(BASE_URL + "/users/" + currentUser.id + ".json", {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ minutes: currentUser.minutes })
-        });
-    }
+// Kubara iminota umukoresha amara kuri website
+setInterval(() => {
+    if (!currentUser || !currentUser.id) return;
+    currentUser.minutes = (currentUser.minutes || 0) + 1;
+    localStorage.setItem("nolanUser", JSON.stringify(currentUser));
+    initUser();
+    fetch(`${BASE_URL}/users/${currentUser.id}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ minutes: currentUser.minutes })
+    }).catch(() => {});
 }, 60000);
 
-function openUsersModal() {
-    var box = document.getElementById('usersListContainer');
-    box.innerHTML = '<p style="color:#9ca3af;">Tegereza...</p>';
-    openModal('usersModal');
-    fetch(BASE_URL + "/users.json").then(function(r) { return r.json(); }).then(function(data) {
-        box.innerHTML = '';
-        if (!data) { box.innerHTML = '<p style="color:#9ca3af;">Nta munyamuryango uriyandikisha.</p>'; return; }
-        var keys = Object.keys(data);
-        box.appendChild(el('p', '', 'Abanyamuryango bose: ' + keys.length));
-        keys.reverse().forEach(function(k) {
-            var u = data[k];
-            var row = el('div', 'user-row');
-            row.appendChild(el('span', '', u.name + " (" + u.contact + ")"));
-            row.appendChild(el('strong', '', (u.minutes || 0) + " min"));
-            box.appendChild(row);
-        });
-    });
+function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "flex";
+}
+
+function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
+}
+
+function toggleSeriesFields() {
+    const type = document.getElementById("mediaType").value;
+    const seriesBox = document.getElementById("seriesFields");
+    if (seriesBox) {
+        seriesBox.style.display = type === "series" ? "block" : "none";
+    }
 }
 
 function adminLogin() {
-    var pass = prompt("Andika ijambo ry'ibanga rya Admin:");
+    if (isAdmin) return;
+    const pass = prompt("Shyiramo ijambo ry'ibanga rya Admin:");
     if (pass === ADMIN_PASS) {
         isAdmin = true;
-        document.getElementById('uploadBtn').style.display = 'inline-block';
-        document.getElementById('newsBtn').style.display = 'inline-block';
-        document.getElementById('usersBtn').style.display = 'inline-block';
-        document.getElementById('adminLoginBtn').style.display = 'none';
-        renderAll();
+        document.getElementById("adminLoginBtn").style.display = "none";
+        document.getElementById("uploadBtn").style.display = "inline-block";
+        document.getElementById("newsBtn").style.display = "inline-block";
+        document.getElementById("usersBtn").style.display = "inline-block";
+        renderMedia();
+        renderNews();
+        renderComments();
     } else if (pass !== null) {
-        alert("Ijambo ry'ibanga si ryo!");
+        alert("Ijambo ry'ibanga sibyo!");
     }
 }
+
 function loadAllData() {
-    fetch(BASE_URL + "/media.json").then(function(r) { return r.json(); }).then(function(d) {
-        mediaList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : new Array();
-        renderTop10();
-        renderMedia();
-    });
-    fetch(BASE_URL + "/news.json").then(function(r) { return r.json(); }).then(function(d) {
-        newsList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : new Array();
-        renderNews();
-    });
-    fetch(BASE_URL + "/comments.json").then(function(r) { return r.json(); }).then(function(d) {
-        commentsList = d ? Object.keys(d).reverse().map(function(k) { d[k].id = k; return d[k]; }) : new Array();
-        renderComments();
-    });
-}
+    fetch(`${BASE_URL}/media.json`)
+        .then(r => r.json())
+        .then(data => {
+            allMedia = data ? Object.keys(data).map(k => ({ id: k, ...data[k] })).reverse() : [];
+            renderTop10();
+            renderMedia();
+        });
 
-function renderAll() { renderTop10(); renderMedia(); renderNews(); renderComments(); }
+    fetch(`${BASE_URL}/news.json`)
+        .then(r => r.json())
+        .then(data => {
+            allNews = data ? Object.keys(data).map(k => ({ id: k, ...data[k] })).reverse() : [];
+            renderNews();
+        });
 
-function renderTop10() {
-    var c = document.getElementById('top10Container');
-    var row = document.getElementById('top10Grid');
-    if (!mediaList.length) { c.style.display = 'none'; return; }
-    c.style.display = 'block';
-    row.innerHTML = '';
-    mediaList.slice(0, 10).forEach(function(item, idx) {
-        var card = el('div', 'top10-card');
-        card.onclick = function() { playIndex(idx); };
-        card.appendChild(el('div', 'rank-badge', '#' + (idx + 1)));
-        var poster = el('div', 'top10-poster');
-        if (item.image) { var img = el('img'); img.src = item.image; poster.appendChild(img); }
-        else { poster.textContent = item.type === 'movie' ? '🎬' : '🎵'; }
-        card.appendChild(poster);
-        var info = el('div', 'top10-info');
-        info.appendChild(el('div', 'top10-title', item.title));
-        card.appendChild(info);
-        row.appendChild(card);
-    });
-}
-
-function renderMedia() {
-    var grid = document.getElementById('mediaGrid');
-    var q = document.getElementById('searchInput').value.toLowerCase();
-    grid.innerHTML = '';
-    mediaList.forEach(function(item, idx) {
-        if ((currentCategory === 'all' || item.type === currentCategory) &&
-            (item.title.toLowerCase().indexOf(q) !== -1 || item.creator.toLowerCase().indexOf(q) !== -1)) {
-            var card = el('div', 'card');
-            var poster = el('div', 'card-poster');
-            if (item.image) { var img = el('img'); img.src = item.image; poster.appendChild(img); }
-            else { poster.textContent = item.type === 'movie' ? '🎬' : '🎵'; }
-            card.appendChild(poster);
-
-            var body = el('div', 'card-body');
-            body.appendChild(el('span', 'badge ' + (item.type === 'movie' ? 'movie' : 'music'), item.type === 'movie' ? 'FILIME ISOBANUYE' : 'INDIRIMBO'));
-            body.appendChild(el('div', 'card-title', item.title));
-            body.appendChild(el('div', 'card-sub', item.creator));
-
-            var actions = el('div', 'card-actions');
-            var playBtn = el('button', 'btn-action btn-play', item.type === 'movie' ? '▶ Reba' : '▶ Umva');
-            playBtn.onclick = function() { playIndex(idx); };
-            var dlBtn = el('a', 'btn-action btn-download', '⬇ Download');
-            dlBtn.href = item.link || '#';
-            dlBtn.target = '_blank';
-            actions.appendChild(playBtn);
-            actions.appendChild(dlBtn);
-
-            if (isAdmin && item.id) {
-                var del = el('button', 'btn-action', '🗑️');
-                del.style.cssText = 'background:#991b1b;color:white;max-width:40px;';
-                del.onclick = function() { delItem('media', item.id); };
-                actions.appendChild(del);
-            }
-            body.appendChild(actions);
-            card.appendChild(body);
-            grid.appendChild(card);
-        }
-    });
-}
-
-function renderNews() {
-    var grid = document.getElementById('newsGrid');
-    grid.innerHTML = newsList.length ? '' : '<p style="color:#9ca3af;">Nta makuru mashya y\'imyidagaduro aratangazwa.</p>';
-    newsList.forEach(function(item) {
-        var card = el('div', 'news-card');
-        var top = el('div');
-        top.appendChild(el('div', 'news-date', item.date || 'Amakuru Mashya'));
-        top.appendChild(el('div', 'news-title', item.title));
-        top.appendChild(el('div', 'news-body', item.body));
-        card.appendChild(top);
-        if (isAdmin && item.id) {
-            var del = el('button', 'btn-action', 'Siba Inkuru');
-            del.style.cssText = 'background:#991b1b;color:white;max-width:100px;';
-            del.onclick = function() { delItem('news', item.id); };
-            card.appendChild(del);
-        }
-        grid.appendChild(card);
-    });
-}
-
-function renderComments() {
-    var list = document.getElementById('commentsList');
-    list.innerHTML = commentsList.length ? '' : '<p style="color:#9ca3af;font-size:13px;">Ba uwa mbere gutanga igitekerezo cyangwa gusaba filime!</p>';
-    commentsList.forEach(function(item) {
-        var div = el('div', 'comment-item');
-        var box = el('div');
-        box.appendChild(el('div', 'comment-author', item.name));
-        box.appendChild(el('div', 'comment-text', item.text));
-        div.appendChild(box);
-        if (isAdmin && item.id) {
-            var del = el('button', 'btn-action', '🗑️');
-            del.style.cssText = 'background:#991b1b;color:white;max-width:35px;';
-            del.onclick = function() { delItem('comments', item.id); };
-            div.appendChild(del);
-        }
-        list.appendChild(div);
-    });
-}
-
-function postData(path, payload, done) {
-    fetch(BASE_URL + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function() { done(); loadAllData(); });
+    fetch(`${BASE_URL}/comments.json`)
+        .then(r => r.json())
+        .then(data => {
+            allComments = data ? Object.keys(data).map(k => ({ id: k, ...data[k] })).reverse() : [];
+            renderComments();
+        });
 }
 
 function addMedia() {
-    var t = document.getElementById('mediaTitle').value;
-    var c = document.getElementById('mediaCreator').value;
-    if (!t || !c) return alert("Andika izina n'umusobanuzi/umuhanzi!");
-    var payload = {
-        type: document.getElementById('mediaType').value,
-        title: t,
-        creator: c,
-        image: document.getElementById('mediaImage').value,
-        link: document.getElementById('mediaLink').value || '#'
-    };
-    postData('/media.json', payload, function() {
-        closeModal('uploadModal');
-        document.getElementById('mediaTitle').value = '';
-        document.getElementById('mediaCreator').value = '';
-        document.getElementById('mediaImage').value = '';
-        document.getElementById('mediaLink').value = '';
-    });
-}
+    const type = document.getElementById("mediaType").value;
+    const title = document.getElementById("mediaTitle").value.trim();
+    const creator = document.getElementById("mediaCreator").value.trim() || "NolanHub";
+    const image = document.getElementById("mediaImage").value.trim();
+    const link = document.getElementById("mediaLink").value.trim();
+    const season = document.getElementById("mediaSeason") ? document.getElementById("mediaSeason").value.trim() || "Season 1" : "Season 1";
+    const episode = document.getElementById("mediaEpisode") ? document.getElementById("mediaEpisode").value.trim() || "Episode 1" : "Episode 1";
 
-function addNews() {
-    var t = document.getElementById('newsTitle').value;
-    var b = document.getElementById('newsBody').value;
-    if (!t || !b) return alert("Andika umutwe n'ibisobanuro!");
-    postData('/news.json', { title: t, body: b, date: new Date().toLocaleDateString('rw-RW') }, function() {
-        closeModal('newsModal');
-        document.getElementById('newsTitle').value = '';
-        document.getElementById('newsBody').value = '';
-    });
-}
-
-function addComment() {
-    var n = document.getElementById('commentName').value;
-    var t = document.getElementById('commentText').value;
-    if (!n || !t) return alert("Andika izina ryawe n'igitekerezo!");
-    postData('/comments.json', { name: n, text: t }, function() {
-        document.getElementById('commentText').value = '';
-    });
-}
-
-function delItem(folder, id) {
-    if (confirm("Urashaka koko gusiba iki kintu?")) {
-        fetch(BASE_URL + "/" + folder + "/" + id + ".json", { method: 'DELETE' }).then(loadAllData);
+    if (!title || !link) {
+        alert("Uzuza izina na link!");
+        return;
     }
+
+    const item = {
+        type,
+        title,
+        creator,
+        image,
+        link,
+        views: 0,
+        createdAt: Date.now()
+    };
+
+    if (type === "series") {
+        item.season = season;
+        item.episode = episode;
+    }
+
+    fetch(`${BASE_URL}/media.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(item)
+    }).then(() => {
+        closeModal("uploadModal");
+        document.getElementById("mediaTitle").value = "";
+        document.getElementById("mediaLink").value = "";
+        loadAllData();
+    });
+}
+
+function deleteMedia(id) {
+    if (!confirm("Uremeza gusiba iki gihangano?")) return;
+    fetch(`${BASE_URL}/media/${id}.json`, { method: "DELETE" }).then(() => loadAllData());
 }
 
 function filterCategory(cat, btn) {
     currentCategory = cat;
-    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
-    btn.classList.add('active');
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
     renderMedia();
 }
 
-function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-function playIndex(idx) {
-    var item = mediaList[idx];
-    if (item.link && item.link !== '#') return window.open(item.link, '_blank');
-    document.getElementById('nowPlayingTitle').innerText = item.title;
-    document.getElementById('nowPlayingSub').innerText = " - " + item.creator;
-    document.getElementById('playerBar').style.display = 'flex';
+function getCategoryLabel(type) {
+    const labels = {
+        action: "🔥 ACTION",
+        series: "📺 SERIES",
+        comedy: "😂 COMEDY",
+        scifi: "🚀 SCI-FI",
+        horror: "👻 HORROR",
+        romance: "❤️ ROMANCE",
+        animation: "🎨 ANIMATION",
+        movie: "🎬 FILIME",
+        music: "🎵 INDIRIMBO"
+    };
+    return labels[type] || "🎬 FILIME";
 }
 
-function closePlayer() { document.getElementById('playerBar').style.display = 'none'; }
+function renderTop10() {
+    const container = document.getElementById("top10Container");
+    const grid = document.getElementById("top10Grid");
+    if (!container || !grid) return;
 
-initUser();
-loadAllData();
+    const sorted = [...allMedia].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10);
+    if (sorted.length === 0) {
+        container.style.display = "none";
+        return;
+    }
+    container.style.display = "block";
+    grid.innerHTML = sorted.map((m, i) => `
+        <div class="top10-card" onclick="${m.type === 'series' ? `openSeriesModal('${m.title.replace(/'/g, "\\'")}')` : `playItem('${m.id}')`}">
+            <div class="rank-badge">#${i + 1}</div>
+            <div class="top10-poster">${m.image ? `<img src="${m.image}" alt="${m.title}">` : (m.type === 'music' ? '🎵' : '🎬')}</div>
+            <div class="top10-info">
+                <div class="top10-title">${m.title}</div>
+            </div>
+        </div>
+    `).join("");
+}
+
+function renderMedia() {
+    const search = (document.getElementById("searchInput")?.value || "").toLowerCase();
+    const moviesGrid = document.getElementById("moviesGrid");
+    const musicGrid = document.getElementById("musicGrid");
+
+    // 1. Gutunganya Filime (harimo n'iza kera zari zanditse 'movie')
+    const rawMovies = allMedia.filter(m => m.type !== "music" && m.title.toLowerCase().includes(search));
+    const filteredMovies = currentCategory === "all"
+        ? rawMovies
+        : rawMovies.filter(m => m.type === currentCategory);
+
+    // Gukusanya Series zifite izina rimwe mu ikarita imwe
+    const displayMovies = [];
+    const seenSeries = new Set();
+
+    filteredMovies.forEach(m => {
+        if (m.type === "series") {
+            const key = m.title.trim().toLowerCase();
+            if (!seenSeries.has(key)) {
+                seenSeries.add(key);
+                const epsCount = allMedia.filter(x => x.type === "series" && x.title.trim().toLowerCase() === key).length;
+                displayMovies.push({ ...m, isGroupedSeries: true, episodesCount: epsCount });
+            }
+        } else {
+            displayMovies.push(m);
+        }
+    });
+
+    if (moviesGrid) {
+        moviesGrid.innerHTML = displayMovies.length === 0
+            ? `<p style="color:var(--text-muted); font-size:14px;">Nta filime zibonetse muri iki cyiciro.</p>`
+            : displayMovies.map(m => {
+                if (m.isGroupedSeries) {
+                    return `
+                    <div class="card">
+                        <div class="card-poster" onclick="openSeriesModal('${m.title.replace(/'/g, "\\'")}')" style="cursor:pointer;">
+                            ${m.image ? `<img src="${m.image}" alt="${m.title}">` : '📺'}
+                        </div>
+                        <div class="card-body">
+                            <span class="badge movie">📺 SERIES (${m.episodesCount} Eps)</span>
+                            <div class="card-title">${m.title}</div>
+                            <div class="card-sub">Umusobanuzi: ${m.creator}</div>
+                            <div class="card-actions">
+                                <button class="btn-action btn-play" onclick="openSeriesModal('${m.title.replace(/'/g, "\\'")}')">📂 Fungura Seasons</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+                return `
+                <div class="card">
+                    <div class="card-poster">${m.image ? `<img src="${m.image}" alt="${m.title}">` : '🎬'}</div>
+                    <div class="card-body">
+                        <span class="badge movie">${getCategoryLabel(m.type)}</span>
+                        <div class="card-title">${m.title}</div>
+                        <div class="card-sub">${m.creator} • 👁️ ${m.views || 0}</div>
+                        <div class="card-actions">
+                            <button class="btn-action btn-play" onclick="playItem('${m.id}')">▶ Reba</button>
+                            <a href="${m.link}" target="_blank" class="btn-action btn-download" onclick="incrementView('${m.id}')">⬇ Download</a>
+                            ${isAdmin ? `<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia('${m.id}')">🗑</button>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+    }
+
+    // 2. Gutunganya Indirimbo ukwazo
+    const musicList = allMedia.filter(m => m.type === "music" && m.title.toLowerCase().includes(search));
+    if (musicGrid) {
+        musicGrid.innerHTML = musicList.length === 0
