@@ -275,24 +275,7 @@ function renderMedia() {
         }
     });
 
-    if (moviesGrid) {
-        if (displayMovies.length === 0) {
-            moviesGrid.innerHTML = '<p style="color:#9ca3af; font-size:14px;">Nta filime zibonetse muri iki cyiciro.</p>';
-        } else {
-            moviesGrid.innerHTML = displayMovies.map(function(m) {
-                const safeTitle = (m.title || "").replace(/'/g, "\\'");
-                const poster = m.image ? '<img src="' + m.image + '" alt="">' : (m.isGroupedSeries ? '📺' : '🎬');
-                if (m.isGroupedSeries) {
-                    return '<div class="card">' +
-                        '<div class="card-poster" onclick="openSeriesModal(\'' + safeTitle + '\')" style="cursor:pointer;">' + poster + '</div>' +
-                        '<div class="card-body">' +
-                            '<span class="badge movie">📺 SERIES (' + m.episodesCount + ' Eps)</span>' +
-                            '<div class="card-title">' + m.title + '</div>' +
-                            '<div class="card-sub">Umusobanuzi: ' + m.creator + '</div>' +
-                            '<div class="card-actions"><button class="btn-action btn-play" onclick="openSeriesModal(\'' + safeTitle + '\')">📂 Fungura Seasons</button></div>' +
-                        '</div></div>';
-                }
-                if (moviesGrid) {
+   
         if (displayMovies.length === 0) {
             moviesGrid.innerHTML = '<p style="color:#9ca3af; font-size:14px;">Nta filime zibonetse muri iki cyiciro.</p>';
         } else {
