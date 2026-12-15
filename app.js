@@ -198,7 +198,8 @@ function renderMedia() {
     const moviesGrid = document.getElementById("moviesGrid");
     const musicGrid = document.getElementById("musicGrid");
 
-    const isMusicItem = function(m) {
+        const isMusicItem = function(m) { return m.type === "music" || (m.type && m.type.indexOf("music_") === 0); };
+
        const allMoviesOnly = allMedia.filter(function(m) { return !isMusicItem(m); });
     const interpCounts = {};
     allMoviesOnly.forEach(function(m) {
