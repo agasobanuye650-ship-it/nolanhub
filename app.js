@@ -548,7 +548,300 @@ function closeBoomPlayer() {
     document.getElementById("boomPlayer").style.display = "none";
 }
 
+let currentNewsCategory = "all";
+
+function filterNews(cat, btn) {
+    currentNewsCategory = cat;
+    document.querySelectorAll(".news-tab").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    renderNews();
+}
+
+function getNewsCatLabel(cat) {
+    const map = {
+        showbiz_rw: "🇷🇼 SHOWBIZ NYARWANDA",
+        foreign_ent: "🌍 IMYIDAGADURO YO HANZE",
+        events: "🎤 EVENTS & CONCERTS"
+    };
+    return map[cat] || "📰 IMYIDAGADURO";
+}
+
 function addNews() {
+    const category = document.getElementById("newsCategory") ? document.getElementById("newsCategory").value : "showbiz_rw";
+    const title = document.getElementById("newsTitle").value.trim();
+    const image = document.getElementById("newsImage") ? document.getElementById("newsImage").value.trim() : "";
+    const video = document.getElementById("newsVideo") ? document.getElementById("newsVideo").value.trim() : "";
+    const body = document.getElementById("newsBody").value.trim();
+
+    if (!title || !body) return alert("Uzuza umutwe n'inkuru!");
+
+    const item = {
+        category: category,
+        title: title,
+        image: image,
+        video: video,
+        body: body,
+        views: 0,
+        date: new Date().toLocaleDateString("rw-RW"),
+        createdAt: Date.now()
+    };
+
+    fetch(BASE_URL + "/news.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(item)
+    }).then(function() {
+        closeModal("newsModal");
+        document.getElementById("newsTitle").value = "";
+        if (document.getElementById("newsImage")) document.getElementById("newsImage").value = "";
+        if (document.getElementById("newsVideo")) document.getElementById("newsVideo").value = "";
+        document.getElementById("newsBody").value = "";
+        loadAllData();
+    });
+}
+
+function deleteNews(id) {
+    if (!confirm("Usibe iyi nkuru?")) return;
+    fetch(BASE_URL + "/news/" + id + ".json", { method: "DELETE" }).then(function() { loadAllData(); });
+}
+
+function renderNews() {
+    const heroGrid = document.getElementById("newsHeroGrid");
+    const grid = document.getElementById("newsGrid");
+    const popList = document.getElementById("popularNewsList");
+
+    if (heroGrid) {
+        if (allNews.length === 0) {
+            heroGrid.innerHTML = "";
+        } else {
+            const mainN = allNews[0];
+            const side1 = allNews[1];
+            const side2 = allNews[2];
+            const mainImg = mainN.image ? '<img src="' + mainN.image + '" alt="">' : '';
+
+            let sideHtml = "";
+            if (side1 || side2) {
+                sideHtml = '<div class="hero-side-col">';
+                [side1, side2].forEach(function(sn) {
+                    if (!sn) return;
+                    const sImg = sn.image ? '<img src="' + sn.image + '" alt="">' : '';
+                    sideHtml += '<div class="hero-side-card" onclick="openArticle(\'' + sn.id + '\')">' + sImg +
+                        '<div class="hero-overlay" style="padding:12px;">' +
+                            '<span class="badge" style="background:#e50914;color:white;">🔥 HOT</span>' +
+                            '<div style="font-weight:bold;font-size:14px;line-height:1.3;">' + sn.title + '</div>' +
+                            '<div style="font-size:11px;color:#d1d5db;margin-top:4px;">' + (sn.date || "") + '</div>' +
+                        '</div></div>';
+                });
+                sideHtml += '</div>';
+            }
+
+            heroGrid.innerHTML = '<div class="hero-main-card" onclick="openArticle(\'' + mainN.id + '\')">' + mainImg +
+                '<div class="hero-overlay">' +
+                    '<span class="badge" style="background:#f59e0b;color:black;">⚡ BREAKING NEWS</span>' +
+                    '<h2 style="font-size:20px;line-height:1.3;margin:4px 0;">' + mainN.title + '</h2>' +
+                    '<div style="font-size:12px;color:#d1d5db;">' + getNewsCatLabel(mainN.category) + ' • ' + (mainN.date || "") + ' • 👁️ ' + (mainN.views || 0) + '</div>' +
+                '</div></div>' + sideHtml;
+        }
+    }
+
+    const filteredNews = currentNewsCategory === "all"
+        ? allNews
+        : allNews.filter(function(n) { return n.category === currentNewsCategory; });
+
+    if (grid) {
+        if (filteredNews.length === 0) {
+            grid.innerHTML = '<p style="color:#9ca3af;font-size:14px;">Nta nkuru zibonetse muri iki cyiciro.</p>';
+        } else {
+            grid.innerHTML = filteredNews.map(function(n) {
+                const thumb = n.image
+                    ? '<img src="' + n.image + '" class="latest-thumb" alt="">'
+                    : '<div class="latest-thumb" style="display:flex;align-items:center;justify-content:center;font-size:28px;">📰</div>';
+                const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:60px;margin-top:6px;" onclick="event.stopPropagation(); deleteNews(\'' + n.id + '\')">Siba</button>' : '';
+                return '<div class="latest-news-item" onclick="openArticle(\'' + n.id + '\')">' +
+                    thumb +
+                    '<div style="flex:1;">' +
+                        '<span class="badge" style="background:rgba(245,158,11,0.15);color:#f59e0b;margin-bottom:4px;">' + getNewsCatLabel(n.category) + '</span>' +
+                        '<div style="font-weight:bold;font-size:15px;margin-bottom:4px;line-height:1.3;">' + n.title + '</div>' +
+                        '<div style="font-size:11px;color:#9ca3af;">🕒 ' + (n.date || "") + ' • 👁️ ' + (n.views || 0) + ' views</div>' +
+                        delBtn +
+                    '</div></div>';
+            }).join("");
+        }
+    }
+
+    if (popList) {
+        const top5 = allNews.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 5);
+        popList.innerHTML = top5.length === 0
+            ? '<p style="color:#9ca3af;font-size:12px;">Nta nkuru ziraboneka.</p>'
+            : top5.map(function(n, i) {
+                return '<div class="pop-item" onclick="openArticle(\'' + n.id + '\')">' +
+                    '<div class="pop-rank">#' + (i + 1) + '</div>' +
+                    '<div>' +
+                        '<div style="font-weight:bold;font-size:13px;line-height:1.3;">' + n.title + '</div>' +
+                        '<div style="font-size:11px;color:#9ca3af;">👁️ ' + (n.views || 0) + ' views</div>' +
+                    '</div></div>';
+            }).join("");
+    }
+}
+function getYoutubeEmbed(url) {
+    if (!url) return "";
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+    const match = url.match(regExp);
+    if (match && match[2].length === 11) {
+        return "https://youtube.com" + match[2];
+    }
+    return "";
+}
+
+function openArticle(id) {
+    const art = allNews.find(function(n) { return n.id === id; });
+    if (!art) return;
+
+    art.views = (art.views || 0) + 1;
+    fetch(BASE_URL + "/news/" + id + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ views: art.views })
+    }).catch(function() {});
+
+    let oldModal = document.getElementById("singleArticleModal");
+    if (oldModal) oldModal.remove();
+
+    const paragraphs = (art.body || "").split("\n").filter(function(p) { return p.trim() !== ""; }).map(function(p) {
+        return '<p style="margin-bottom:12px;line-height:1.6;color:#e5e7eb;font-size:14px;">' + p + '</p>';
+    }).join("");
+
+    let mediaHtml = "";
+    if (art.video) {
+        const yt = getYoutubeEmbed(art.video);
+        if (yt) {
+            mediaHtml = '<div style="margin:14px 0;border-radius:10px;overflow:hidden;"><iframe width="100%" height="230" src="' + yt + '" frameborder="0" allowfullscreen></iframe></div>';
+        } else {
+            mediaHtml = '<div style="margin:14px 0;"><video controls style="width:100%;border-radius:10px;max-height:260px;" src="' + art.video + '"></video></div>';
+        }
+    }
+
+    const shareText = encodeURIComponent(art.title + " - Soma inkuru yose kuri NolanHub: " + window.location.href);
+    const shareUrl = encodeURIComponent(window.location.href);
+
+    const modal = document.createElement("div");
+    modal.id = "singleArticleModal";
+    modal.className = "modal";
+    modal.style.zIndex = "9999";
+    modal.innerHTML = '<div class="modal-content" style="max-width:560px;max-height:88vh;overflow-y:auto;">' +
+        '<span class="badge" style="background:#f59e0b;color:black;">' + getNewsCatLabel(art.category) + '</span>' +
+        '<h2 style="font-size:20px;line-height:1.35;margin:8px 0;">' + art.title + '</h2>' +
+        '<div style="font-size:12px;color:#9ca3af;margin-bottom:12px;">🕒 ' + (art.date || "") + ' • 👁️ ' + art.views + ' views</div>' +
+        (art.image ? '<img src="' + art.image + '" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:14px;" alt="">' : '') +
+        '<div>' + paragraphs + '</div>' +
+        mediaHtml +
+        '<div style="border-top:1px solid #262936;padding-top:12px;margin-top:14px;">' +
+            '<div style="font-size:12px;font-weight:bold;color:#9ca3af;">📲 Share on:</div>' +
+            '<div class="share-row">' +
+                '<a href="https://whatsapp.com' + shareText + '" target="_blank" class="share-btn" style="background:#25D366;">WhatsApp</a>' +
+                '<a href="https://facebook.com' + shareUrl + '" target="_blank" class="share-btn" style="background:#1877F2;">Facebook</a>' +
+                '<button class="share-btn" style="background:#374151;" onclick="navigator.clipboard.writeText(window.location.href); alert(\'Link yakoporowe!\');">🔗 Copy Link</button>' +
+            '</div>' +
+        '</div>' +
+        '<div style="border-top:1px solid #262936;padding-top:12px;margin-top:10px;">' +
+            '<h4 style="font-size:14px;margin-bottom:8px;">💬 Ibitekerezo kuri iyi nkuru</h4>' +
+            '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
+                '<input type="text" id="artCommentInput" placeholder="Andika igitekerezo cyawe..." style="flex:1;padding:8px;border-radius:6px;border:1px solid #333;background:#0b0c10;color:white;">' +
+                '<button class="btn-action" style="background:var(--accent);color:black;max-width:90px;" onclick="addArticleComment(\'' + art.id + '\')">Ohereza</button>' +
+            '</div>' +
+            '<div id="artCommentsBox" style="display:flex;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto;"></div>' +
+        '</div>' +
+        '<div class="modal-btns" style="margin-top:14px;">' +
+            '<button class="btn-action btn-save" onclick="closeModal(\'singleArticleModal\')">Funga Inkuru</button>' +
+        '</div></div>';
+
+    document.body.appendChild(modal);
+    modal.style.display = "flex";
+    loadArticleComments(art.id);
+}
+
+function addArticleComment(artId) {
+    const input = document.getElementById("artCommentInput");
+    const text = input ? input.value.trim() : "";
+    if (!text) return alert("Andika igitekerezo!");
+    const author = (currentUser && currentUser.name) ? currentUser.name : "Umukunzi wa NolanHub";
+
+    fetch(BASE_URL + "/newsComments/" + artId + ".json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: author, text: text, createdAt: Date.now() })
+    }).then(function() {
+        input.value = "";
+        loadArticleComments(artId);
+    });
+}
+
+function loadArticleComments(artId) {
+    const box = document.getElementById("artCommentsBox");
+    if (!box) return;
+    fetch(BASE_URL + "/newsComments/" + artId + ".json")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (!data) {
+                box.innerHTML = '<p style="color:#9ca3af;font-size:12px;">Ba uwa mbere gutanga igitekerezo kuri iyi nkuru!</p>';
+                return;
+            }
+            const list = Object.values(data).reverse();
+            box.innerHTML = list.map(function(c) {
+                return '<div style="background:#0b0c10;padding:8px;border-radius:6px;border:1px solid #262936;">' +
+                    '<div style="font-weight:bold;font-size:12px;color:#1db954;">' + c.name + '</div>' +
+                    '<div style="font-size:13px;color:#e5e7eb;margin-top:2px;">' + c.text + '</div>' +
+                '</div>';
+            }).join("");
+        });
+}
+
+function addComment() {
+    const name = document.getElementById("commentName").value.trim();
+    const text = document.getElementById("commentText").value.trim();
+    if (!name || !text) return alert("Andika izina n'igitekerezo!");
+    fetch(BASE_URL + "/comments.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, text: text, createdAt: Date.now() })
+    }).then(function() {
+        document.getElementById("commentText").value = "";
+        loadAllData();
+    });
+}
+
+function deleteComment(id) {
+    fetch(BASE_URL + "/comments/" + id + ".json", { method: "DELETE" }).then(function() { loadAllData(); });
+}
+
+function renderComments() {
+    const list = document.getElementById("commentsList");
+    if (!list) return;
+    list.innerHTML = allComments.map(function(c) {
+        const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:60px;" onclick="deleteComment(\'' + c.id + '\')">Siba</button>' : '';
+        return '<div class="comment-item"><div><div class="comment-author">' + c.name + '</div><div class="comment-text">' + c.text + '</div></div>' + delBtn + '</div>';
+    }).join("");
+}
+
+function openUsersModal() {
+    const container = document.getElementById("usersListContainer");
+    container.innerHTML = "Tegereza...";
+    openModal("usersModal");
+    fetch(BASE_URL + "/users.json")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (!data) { container.innerHTML = "Nta banyamuryango baraboneka."; return; }
+            const users = Object.values(data).sort(function(a, b) { return (b.minutes || 0) - (a.minutes || 0); });
+            container.innerHTML = users.map(function(u) {
+                return '<div class="user-row"><div><strong>' + u.name + '</strong><br><span style="color:#9ca3af;font-size:11px;">' + (u.contact || "") + '</span></div>' +
+                    '<div style="color:#34d399;font-weight:bold;">' + (u.minutes || 0) + ' min</div></div>';
+            }).join("");
+        });
+}
+
+initUser();
+loadAllData();
+
     const title = document.getElementById("newsTitle").value.trim();
     const body = document.getElementById("newsBody").value.trim();
     if (!title || !body) return alert("Uzuza umutwe n'inkuru!");
