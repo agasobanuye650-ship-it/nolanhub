@@ -5,6 +5,7 @@ let allMedia = [];
 let allNews = [];
 let allComments = [];
 let currentCategory = "all";
+let currentMusicCategory = "all";
 let isAdmin = false;
 let currentUser = JSON.parse(localStorage.getItem("nolanUser")) || null;
 
@@ -131,7 +132,8 @@ function deleteMedia(id) {
 
 function filterCategory(cat, btn) {
     currentCategory = cat;
-    document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+       document.querySelectorAll(".tab-btn:not(.music-tab)").forEach(function(b) { b.classList.remove("active"); });
+
     if (btn) btn.classList.add("active");
     renderMedia();
 }
@@ -167,12 +169,36 @@ function renderTop10() {
         '</div>';
     }).join("");
 }
+function filterMusic(cat, btn) {
+    currentMusicCategory = cat;
+    document.querySelectorAll(".music-tab").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    renderMedia();
+}
+
+function getMusicLabel(type) {
+    const labels = {
+        music_hiphop: "🎤 HIP HOP / TRAP",
+        music_rnb: "💜 R&B",
+        music_afrobeat: "🌍 AFROBEAT / AMAPIANO",
+        music_gospel: "🙌 GOSPEL",
+        music_dancehall: "💃 DANCEHALL / REGGAE",
+        music_gakondo: "🇷🇼 GAKONDO",
+        music: "🎵 INDIRIMBO"
+    };
+    return labels[type] || "🎵 INDIRIMBO";
+}
+
 function renderMedia() {
     const search = (document.getElementById("searchInput") ? document.getElementById("searchInput").value : "").toLowerCase();
     const moviesGrid = document.getElementById("moviesGrid");
     const musicGrid = document.getElementById("musicGrid");
 
-    const rawMovies = allMedia.filter(function(m) { return m.type !== "music" && (m.title || "").toLowerCase().includes(search); });
+    const isMusicItem = function(m) {
+        return m.type === "music" || (m.type && m.type.indexOf("music_") === 0);
+    };
+
+    const rawMovies = allMedia.filter(function(m) { return !isMusicItem(m) && (m.title || "").toLowerCase().includes(search); });
     const filteredMovies = currentCategory === "all"
         ? rawMovies
         : rawMovies.filter(function(m) { return m.type === currentCategory; });
@@ -226,18 +252,29 @@ function renderMedia() {
         }
     }
 
-    const musicList = allMedia.filter(function(m) { return m.type === "music" && (m.title || "").toLowerCase().includes(search); });
+    const allMusic = allMedia.filter(function(m) { return isMusicItem(m) && (m.title || "").toLowerCase().includes(search); });
+    let filteredMusic = [];
+
+    if (currentMusicCategory === "all") {
+        filteredMusic = allMusic;
+    } else if (currentMusicCategory === "top10") {
+        filteredMusic = allMusic.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 10);
+    } else {
+        filteredMusic = allMusic.filter(function(m) { return m.type === "music_" + currentMusicCategory; });
+    }
+
     if (musicGrid) {
-        if (musicList.length === 0) {
-            musicGrid.innerHTML = '<p style="color:#9ca3af; font-size:14px;">Nta ndirimbo zibonetse.</p>';
+        if (filteredMusic.length === 0) {
+            musicGrid.innerHTML = '<p style="color:#9ca3af; font-size:14px;">Nta ndirimbo zibonetse muri iyi njyana.</p>';
         } else {
-            musicGrid.innerHTML = musicList.map(function(m) {
+            musicGrid.innerHTML = filteredMusic.map(function(m, idx) {
                 const poster = m.image ? '<img src="' + m.image + '" alt="">' : '🎵';
                 const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia(\'' + m.id + '\')">🗑</button>' : '';
+                const rankTag = currentMusicCategory === "top10" ? '#' + (idx + 1) + ' • ' : '';
                 return '<div class="card">' +
                     '<div class="card-poster">' + poster + '</div>' +
                     '<div class="card-body">' +
-                        '<span class="badge music">🎵 INDIRIMBO</span>' +
+                        '<span class="badge music">' + rankTag + getMusicLabel(m.type) + '</span>' +
                         '<div class="card-title">' + m.title + '</div>' +
                         '<div class="card-sub">' + m.creator + ' • 🎧 ' + (m.views || 0) + '</div>' +
                         '<div class="card-actions">' +
@@ -249,6 +286,8 @@ function renderMedia() {
         }
     }
 }
+
+          }
 
 let activeSeriesTitle = "";
 let activeSeason = "";
