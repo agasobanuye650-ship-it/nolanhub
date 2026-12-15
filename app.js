@@ -399,6 +399,9 @@ function playItem(id) {
     const item = allMedia.find(function(m) { return m.id === id; });
     if (!item) return;
     incrementView(id);
+        let recentIds = JSON.parse(localStorage.getItem("nolanRecentWatched")) || [];
+    recentIds = [id].concat(recentIds.filter(function(x) { return x !== id; })).slice(0, 15);
+    localStorage.setItem("nolanRecentWatched", JSON.stringify(recentIds));
     document.getElementById("nowPlayingTitle").innerText = item.type === "series" ? item.title + " (" + (item.season || "") + " - " + (item.episode || "") + ")" : item.title;
     document.getElementById("nowPlayingSub").innerText = item.creator;
     document.getElementById("playerBar").style.display = "flex";
