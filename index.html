@@ -220,14 +220,39 @@
             <div class="media-grid" id="musicGrid"></div>
         </div>
 
+        <!-- MODERN ENTERTAINMENT MAGAZINE / NEWS -->
         <div class="container">
-            <h2 class="section-title" style="border-left-color: #2563eb;">📰 Amakuru y'Imyidagaduro</h2>
-            <div style="text-align: center; margin: 20px auto;">
+            <h2 class="section-title" style="border-left-color: #f59e0b;">📰 Amakuru y'Imyidagaduro</h2>
+            
+            <!-- BREAKING NEWS HERO -->
+            <div class="news-hero-grid" id="newsHeroGrid"></div>
+
+            <!-- NEWS CATEGORIES -->
+            <div class="tabs" style="padding: 0; margin-bottom: 16px;">
+                <button class="tab-btn news-tab active" onclick="filterNews('all', this)">📰 Byose</button>
+                <button class="tab-btn news-tab" onclick="filterNews('showbiz_rw', this)">🇷🇼 Showbiz Nyarwanda</button>
+                <button class="tab-btn news-tab" onclick="filterNews('foreign_ent', this)">🌍 Imyidagaduro yo Hanze</button>
+                <button class="tab-btn news-tab" onclick="filterNews('events', this)">🎤 Events & Concerts</button>
+            </div>
+
+            <div style="text-align: center; margin: 16px auto;">
                 <script>atOptions = { 'key' : '61e3d329df2df83367636135576054a4', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script>
                 <script data-cfasync="false" src="https://bancadeltempoidea.org"></script>
             </div>
-            <div class="news-grid" id="newsGrid"></div>
+
+            <!-- LATEST NEWS & MOST POPULAR SIDEBAR -->
+            <div class="mag-layout">
+                <div>
+                    <h3 style="font-size:15px; margin-bottom:12px; color:#f59e0b;">🕒 Latest News</h3>
+                    <div class="latest-news-list" id="newsGrid"></div>
+                </div>
+                <div class="popular-sidebar">
+                    <h3 style="font-size:15px; margin-bottom:10px; color:#f59e0b;">🔥 Most Popular (Top 5)</h3>
+                    <div id="popularNewsList"></div>
+                </div>
+            </div>
         </div>
+
         <div class="container">
             <h2 class="section-title" style="border-left-color: var(--accent);">💬 Ibitekerezo & Gusaba Filime</h2>
             <div class="comments-box">
