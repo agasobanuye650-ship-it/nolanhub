@@ -522,17 +522,7 @@ function closeBoomPlayer() {
     document.getElementById("boomPlayer").style.display = "none";
 }
 
-    recentIds = [id].concat(recentIds.filter(function(x) { return x !== id; })).slice(0, 15);
-    localStorage.setItem("nolanRecentWatched", JSON.stringify(recentIds));
-    document.getElementById("nowPlayingTitle").innerText = item.type === "series" ? item.title + " (" + (item.season || "") + " - " + (item.episode || "") + ")" : item.title;
-    document.getElementById("nowPlayingSub").innerText = item.creator;
-    document.getElementById("playerBar").style.display = "flex";
-    window.open(item.link, "_blank");
-}
 
-function closePlayer() {
-    document.getElementById("playerBar").style.display = "none";
-}
 
 function addNews() {
     const title = document.getElementById("newsTitle").value.trim();
