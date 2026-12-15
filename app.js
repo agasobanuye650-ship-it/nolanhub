@@ -13,7 +13,7 @@ function initUser() {
     const badge = document.getElementById("userBadge");
     if (badge && currentUser) {
         badge.style.display = "inline-block";
-        badge.innerText = `👤 ${currentUser.name} (${currentUser.minutes || 0} min)`;
+        badge.innerText = "👤 " + currentUser.name + " (" + (currentUser.minutes || 0) + " min)";
     }
     const cName = document.getElementById("commentName");
     if (cName && currentUser && !cName.value) {
@@ -21,17 +21,16 @@ function initUser() {
     }
 }
 
-// Kubara iminota umukoresha amara kuri website
-setInterval(() => {
+setInterval(function() {
     if (!currentUser || !currentUser.id) return;
     currentUser.minutes = (currentUser.minutes || 0) + 1;
     localStorage.setItem("nolanUser", JSON.stringify(currentUser));
     initUser();
-    fetch(`${BASE_URL}/users/${currentUser.id}.json`, {
+    fetch(BASE_URL + "/users/" + currentUser.id + ".json", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ minutes: currentUser.minutes })
-    }).catch(() => {});
+    }).catch(function() {});
 }, 60000);
 
 function openModal(id) {
@@ -70,25 +69,25 @@ function adminLogin() {
 }
 
 function loadAllData() {
-    fetch(`${BASE_URL}/media.json`)
-        .then(r => r.json())
-        .then(data => {
-            allMedia = data ? Object.keys(data).map(k => ({ id: k, ...data[k] })).reverse() : [];
+    fetch(BASE_URL + "/media.json")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            allMedia = data ? Object.keys(data).map(function(k) { return Object.assign({ id: k }, data[k]); }).reverse() : [];
             renderTop10();
             renderMedia();
         });
 
-    fetch(`${BASE_URL}/news.json`)
-        .then(r => r.json())
-        .then(data => {
-            allNews = data ? Object.keys(data).map(k => ({ id: k, ...data[k] })).reverse() : [];
+    fetch(BASE_URL + "/news.json")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            allNews = data ? Object.keys(data).map(function(k) { return Object.assign({ id: k }, data[k]); }).reverse() : [];
             renderNews();
         });
 
-    fetch(`${BASE_URL}/comments.json`)
-        .then(r => r.json())
-        .then(data => {
-            allComments = data ? Object.keys(data).map(k => ({ id: k, ...data[k] })).reverse() : [];
+    fetch(BASE_URL + "/comments.json")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            allComments = data ? Object.keys(data).map(function(k) { return Object.assign({ id: k }, data[k]); }).reverse() : [];
             renderComments();
         });
 }
@@ -107,26 +106,17 @@ function addMedia() {
         return;
     }
 
-    const item = {
-        type,
-        title,
-        creator,
-        image,
-        link,
-        views: 0,
-        createdAt: Date.now()
-    };
-
+    const item = { type: type, title: title, creator: creator, image: image, link: link, views: 0, createdAt: Date.now() };
     if (type === "series") {
         item.season = season;
         item.episode = episode;
     }
 
-    fetch(`${BASE_URL}/media.json`, {
+    fetch(BASE_URL + "/media.json", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(item)
-    }).then(() => {
+    }).then(function() {
         closeModal("uploadModal");
         document.getElementById("mediaTitle").value = "";
         document.getElementById("mediaLink").value = "";
@@ -136,27 +126,21 @@ function addMedia() {
 
 function deleteMedia(id) {
     if (!confirm("Uremeza gusiba iki gihangano?")) return;
-    fetch(`${BASE_URL}/media/${id}.json`, { method: "DELETE" }).then(() => loadAllData());
+    fetch(BASE_URL + "/media/" + id + ".json", { method: "DELETE" }).then(function() { loadAllData(); });
 }
 
 function filterCategory(cat, btn) {
     currentCategory = cat;
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
     if (btn) btn.classList.add("active");
     renderMedia();
 }
 
 function getCategoryLabel(type) {
     const labels = {
-        action: "🔥 ACTION",
-        series: "📺 SERIES",
-        comedy: "😂 COMEDY",
-        scifi: "🚀 SCI-FI",
-        horror: "👻 HORROR",
-        romance: "❤️ ROMANCE",
-        animation: "🎨 ANIMATION",
-        movie: "🎬 FILIME",
-        music: "🎵 INDIRIMBO"
+        action: "🔥 ACTION", series: "📺 SERIES", comedy: "😂 COMEDY",
+        scifi: "🚀 SCI-FI", horror: "👻 HORROR", romance: "❤️ ROMANCE",
+        animation: "🎨 ANIMATION", movie: "🎬 FILIME", music: "🎵 INDIRIMBO"
     };
     return labels[type] || "🎬 FILIME";
 }
@@ -166,45 +150,43 @@ function renderTop10() {
     const grid = document.getElementById("top10Grid");
     if (!container || !grid) return;
 
-    const sorted = [...allMedia].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10);
+    const sorted = allMedia.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 10);
     if (sorted.length === 0) {
         container.style.display = "none";
         return;
     }
     container.style.display = "block";
-    grid.innerHTML = sorted.map((m, i) => `
-        <div class="top10-card" onclick="${m.type === 'series' ? `openSeriesModal('${m.title.replace(/'/g, "\\'")}')` : `playItem('${m.id}')`}">
-            <div class="rank-badge">#${i + 1}</div>
-            <div class="top10-poster">${m.image ? `<img src="${m.image}" alt="${m.title}">` : (m.type === 'music' ? '🎵' : '🎬')}</div>
-            <div class="top10-info">
-                <div class="top10-title">${m.title}</div>
-            </div>
-        </div>
-    `).join("");
+    grid.innerHTML = sorted.map(function(m, i) {
+        const safeTitle = (m.title || "").replace(/'/g, "\\'");
+        const action = m.type === "series" ? "openSeriesModal('" + safeTitle + "')" : "playItem('" + m.id + "')";
+        const poster = m.image ? '<img src="' + m.image + '" alt="">' : (m.type === "music" ? "🎵" : "🎬");
+        return '<div class="top10-card" onclick="' + action + '">' +
+            '<div class="rank-badge">#' + (i + 1) + '</div>' +
+            '<div class="top10-poster">' + poster + '</div>' +
+            '<div class="top10-info"><div class="top10-title">' + m.title + '</div></div>' +
+        '</div>';
+    }).join("");
 }
-
 function renderMedia() {
-    const search = (document.getElementById("searchInput")?.value || "").toLowerCase();
+    const search = (document.getElementById("searchInput") ? document.getElementById("searchInput").value : "").toLowerCase();
     const moviesGrid = document.getElementById("moviesGrid");
     const musicGrid = document.getElementById("musicGrid");
 
-    // 1. Gutunganya Filime (harimo n'iza kera zari zanditse 'movie')
-    const rawMovies = allMedia.filter(m => m.type !== "music" && m.title.toLowerCase().includes(search));
+    const rawMovies = allMedia.filter(function(m) { return m.type !== "music" && (m.title || "").toLowerCase().includes(search); });
     const filteredMovies = currentCategory === "all"
         ? rawMovies
-        : rawMovies.filter(m => m.type === currentCategory);
+        : rawMovies.filter(function(m) { return m.type === currentCategory; });
 
-    // Gukusanya Series zifite izina rimwe mu ikarita imwe
     const displayMovies = [];
-    const seenSeries = new Set();
+    const seenSeries = {};
 
-    filteredMovies.forEach(m => {
+    filteredMovies.forEach(function(m) {
         if (m.type === "series") {
-            const key = m.title.trim().toLowerCase();
-            if (!seenSeries.has(key)) {
-                seenSeries.add(key);
-                const epsCount = allMedia.filter(x => x.type === "series" && x.title.trim().toLowerCase() === key).length;
-                displayMovies.push({ ...m, isGroupedSeries: true, episodesCount: epsCount });
+            const key = (m.title || "").trim().toLowerCase();
+            if (!seenSeries[key]) {
+                seenSeries[key] = true;
+                const epsCount = allMedia.filter(function(x) { return x.type === "series" && (x.title || "").trim().toLowerCase() === key; }).length;
+                displayMovies.push(Object.assign({}, m, { isGroupedSeries: true, episodesCount: epsCount }));
             }
         } else {
             displayMovies.push(m);
@@ -212,43 +194,157 @@ function renderMedia() {
     });
 
     if (moviesGrid) {
-        moviesGrid.innerHTML = displayMovies.length === 0
-            ? `<p style="color:var(--text-muted); font-size:14px;">Nta filime zibonetse muri iki cyiciro.</p>`
-            : displayMovies.map(m => {
+        if (displayMovies.length === 0) {
+            moviesGrid.innerHTML = '<p style="color:#9ca3af; font-size:14px;">Nta filime zibonetse muri iki cyiciro.</p>';
+        } else {
+            moviesGrid.innerHTML = displayMovies.map(function(m) {
+                const safeTitle = (m.title || "").replace(/'/g, "\\'");
+                const poster = m.image ? '<img src="' + m.image + '" alt="">' : (m.isGroupedSeries ? '📺' : '🎬');
                 if (m.isGroupedSeries) {
-                    return `
-                    <div class="card">
-                        <div class="card-poster" onclick="openSeriesModal('${m.title.replace(/'/g, "\\'")}')" style="cursor:pointer;">
-                            ${m.image ? `<img src="${m.image}" alt="${m.title}">` : '📺'}
-                        </div>
-                        <div class="card-body">
-                            <span class="badge movie">📺 SERIES (${m.episodesCount} Eps)</span>
-                            <div class="card-title">${m.title}</div>
-                            <div class="card-sub">Umusobanuzi: ${m.creator}</div>
-                            <div class="card-actions">
-                                <button class="btn-action btn-play" onclick="openSeriesModal('${m.title.replace(/'/g, "\\'")}')">📂 Fungura Seasons</button>
-                            </div>
-                        </div>
-                    </div>`;
+                    return '<div class="card">' +
+                        '<div class="card-poster" onclick="openSeriesModal(\'' + safeTitle + '\')" style="cursor:pointer;">' + poster + '</div>' +
+                        '<div class="card-body">' +
+                            '<span class="badge movie">📺 SERIES (' + m.episodesCount + ' Eps)</span>' +
+                            '<div class="card-title">' + m.title + '</div>' +
+                            '<div class="card-sub">Umusobanuzi: ' + m.creator + '</div>' +
+                            '<div class="card-actions"><button class="btn-action btn-play" onclick="openSeriesModal(\'' + safeTitle + '\')">📂 Fungura Seasons</button></div>' +
+                        '</div></div>';
                 }
-                return `
-                <div class="card">
-                    <div class="card-poster">${m.image ? `<img src="${m.image}" alt="${m.title}">` : '🎬'}</div>
-                    <div class="card-body">
-                        <span class="badge movie">${getCategoryLabel(m.type)}</span>
-                        <div class="card-title">${m.title}</div>
-                        <div class="card-sub">${m.creator} • 👁️ ${m.views || 0}</div>
-                        <div class="card-actions">
-                            <button class="btn-action btn-play" onclick="playItem('${m.id}')">▶ Reba</button>
-                            <a href="${m.link}" target="_blank" class="btn-action btn-download" onclick="incrementView('${m.id}')">⬇ Download</a>
-                            ${isAdmin ? `<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia('${m.id}')">🗑</button>` : ''}
-                        </div>
-                    </div>
-                </div>`;
+                const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia(\'' + m.id + '\')">🗑</button>' : '';
+                return '<div class="card">' +
+                    '<div class="card-poster">' + poster + '</div>' +
+                    '<div class="card-body">' +
+                        '<span class="badge movie">' + getCategoryLabel(m.type) + '</span>' +
+                        '<div class="card-title">' + m.title + '</div>' +
+                        '<div class="card-sub">' + m.creator + ' • 👁️ ' + (m.views || 0) + '</div>' +
+                        '<div class="card-actions">' +
+                            '<button class="btn-action btn-play" onclick="playItem(\'' + m.id + '\')">▶ Reba</button>' +
+                            '<a href="' + m.link + '" target="_blank" class="btn-action btn-download" onclick="incrementView(\'' + m.id + '\')">⬇ Download</a>' +
+                            delBtn +
+                        '</div></div></div>';
             }).join("");
+        }
     }
 
-    // 2. Gutunganya Indirimbo ukwazo
-    const musicList = allMedia.filter(m => m.type === "music" && m.title.toLowerCase().includes(search));
+    const musicList = allMedia.filter(function(m) { return m.type === "music" && (m.title || "").toLowerCase().includes(search); });
     if (musicGrid) {
-        musicGrid.innerHTML = musicList.length === 0
+        if (musicList.length === 0) {
+            musicGrid.innerHTML = '<p style="color:#9ca3af; font-size:14px;">Nta ndirimbo zibonetse.</p>';
+        } else {
+            musicGrid.innerHTML = musicList.map(function(m) {
+                const poster = m.image ? '<img src="' + m.image + '" alt="">' : '🎵';
+                const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia(\'' + m.id + '\')">🗑</button>' : '';
+                return '<div class="card">' +
+                    '<div class="card-poster">' + poster + '</div>' +
+                    '<div class="card-body">' +
+                        '<span class="badge music">🎵 INDIRIMBO</span>' +
+                        '<div class="card-title">' + m.title + '</div>' +
+                        '<div class="card-sub">' + m.creator + ' • 🎧 ' + (m.views || 0) + '</div>' +
+                        '<div class="card-actions">' +
+                            '<button class="btn-action btn-play" onclick="playItem(\'' + m.id + '\')">▶ Umva</button>' +
+                            '<a href="' + m.link + '" target="_blank" class="btn-action btn-download" onclick="incrementView(\'' + m.id + '\')">⬇ Download</a>' +
+                            delBtn +
+                        '</div></div></div>';
+            }).join("");
+        }
+    }
+}
+
+let activeSeriesTitle = "";
+let activeSeason = "";
+
+function openSeriesModal(seriesTitle) {
+    activeSeriesTitle = seriesTitle;
+    document.getElementById("seriesModalTitle").innerText = "📺 " + seriesTitle;
+    const episodes = allMedia.filter(function(m) { return m.type === "series" && (m.title || "").trim().toLowerCase() === seriesTitle.trim().toLowerCase(); });
+
+    const seasonsMap = {};
+    episodes.forEach(function(e) { seasonsMap[e.season || "Season 1"] = true; });
+    const seasons = Object.keys(seasonsMap);
+    if (!seasons.includes(activeSeason)) activeSeason = seasons[0] || "Season 1";
+
+    const tabsEl = document.getElementById("seasonTabs");
+    tabsEl.innerHTML = seasons.map(function(s) {
+        const safeS = s.replace(/'/g, "\\'");
+        return '<button class="tab-btn ' + (s === activeSeason ? 'active' : '') + '" onclick="selectSeriesSeason(\'' + safeS + '\')">' + s + '</button>';
+    }).join("");
+
+    const container = document.getElementById("episodesListContainer");
+    const seasonEps = episodes.filter(function(e) { return (e.season || "Season 1") === activeSeason; }).reverse();
+
+    container.innerHTML = seasonEps.map(function(ep) {
+        const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;padding:6px 10px;" onclick="closeModal(\'seriesModal\'); deleteMedia(\'' + ep.id + '\')">🗑</button>' : '';
+        return '<div style="background:#0b0c10; border:1px solid #262936; padding:10px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+            '<div><div style="font-weight:bold; font-size:14px;">' + (ep.episode || 'Episode') + '</div>' +
+            '<div style="font-size:11px; color:#9ca3af;">' + ep.creator + ' • 👁️ ' + (ep.views || 0) + '</div></div>' +
+            '<div style="display:flex; gap:6px;">' +
+                '<button class="btn-action btn-play" style="padding:6px 12px;" onclick="closeModal(\'seriesModal\'); playItem(\'' + ep.id + '\')">▶ Reba</button>' +
+                '<a href="' + ep.link + '" target="_blank" class="btn-action btn-download" style="padding:6px 10px;" onclick="incrementView(\'' + ep.id + '\')">⬇</a>' +
+                delBtn +
+            '</div></div>';
+    }).join("");
+
+    openModal("seriesModal");
+}
+
+function selectSeriesSeason(seasonName) {
+    activeSeason = seasonName;
+    openSeriesModal(activeSeriesTitle);
+}
+
+function incrementView(id) {
+    const item = allMedia.find(function(m) { return m.id === id; });
+    if (!item) return;
+    item.views = (item.views || 0) + 1;
+    fetch(BASE_URL + "/media/" + id + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ views: item.views })
+    }).catch(function() {});
+}
+
+function playItem(id) {
+    const item = allMedia.find(function(m) { return m.id === id; });
+    if (!item) return;
+    incrementView(id);
+    document.getElementById("nowPlayingTitle").innerText = item.type === "series" ? item.title + " (" + (item.season || "") + " - " + (item.episode || "") + ")" : item.title;
+    document.getElementById("nowPlayingSub").innerText = item.creator;
+    document.getElementById("playerBar").style.display = "flex";
+    window.open(item.link, "_blank");
+}
+
+function closePlayer() {
+    document.getElementById("playerBar").style.display = "none";
+}
+
+function addNews() {
+    const title = document.getElementById("newsTitle").value.trim();
+    const body = document.getElementById("newsBody").value.trim();
+    if (!title || !body) return alert("Uzuza umutwe n'inkuru!");
+    fetch(BASE_URL + "/news.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: title, body: body, date: new Date().toLocaleDateString("rw-RW") })
+    }).then(function() {
+        closeModal("newsModal");
+        document.getElementById("newsTitle").value = "";
+        document.getElementById("newsBody").value = "";
+        loadAllData();
+    });
+}
+
+function deleteNews(id) {
+    if (!confirm("Usibe iyi nkuru?")) return;
+    fetch(BASE_URL + "/news/" + id + ".json", { method: "DELETE" }).then(function() { loadAllData(); });
+}
+
+function renderNews() {
+    const grid = document.getElementById("newsGrid");
+    if (!grid) return;
+    grid.innerHTML = allNews.map(function(n) {
+        const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;max-width:70px;" onclick="deleteNews(\'' + n.id + '\')">Siba</button>' : '';
+        return '<div class="news-card"><div><div class="news-date">' + (n.date || "") + '</div><div class="news-title">' + n.title + '</div><div class="news-body">' + n.body + '</div></div>' + delBtn + '</div>';
+    }).join("");
+}
+
+function addComment() {
