@@ -1,6 +1,6 @@
 const BASE_URL = "https://" + ["nolanhub", "default", "rtdb"].join("-") + "." + ["firebaseio", "com"].join(".");
 const ADMIN_PASS = "NolanAdmin@2026";
-const ADMIN_EMAIL = "agasobanuye650@gmail.com"
+const ADMIN_EMAIL = "angelmanagabriel9@gmail.com"
 let allMedia = [];
 let allNews = [];
 let allComments = [];
