@@ -1,6 +1,6 @@
 const BASE_URL = "https://" + ["nolanhub", "default", "rtdb"].join("-") + "." + ["firebaseio", "com"].join(".");
-const ADMIN_PASS = "nolan2026";
-
+const ADMIN_PASS = "NolanAdmin@2026";
+const ADMIN_EMAIL = "agasobanuye650@gmail.com"
 let allMedia = [];
 let allNews = [];
 let allComments = [];
@@ -124,6 +124,14 @@ function initUser() {
     if (currentUser) {
         if (gate) gate.style.display = "none";
         if (main) main.style.display = "block";
+                if (currentUser.contact === ADMIN_EMAIL.toLowerCase()) {
+            isAdmin = true;
+            document.getElementById("adminLoginBtn").style.display = "none";
+            document.getElementById("uploadBtn").style.display = "inline-block";
+            document.getElementById("newsBtn").style.display = "inline-block";
+            document.getElementById("usersBtn").style.display = "inline-block";
+        }
+
         const badge = document.getElementById("userBadge");
         if (badge) {
             badge.style.display = "inline-block";
