@@ -593,20 +593,21 @@
       </script>
     <script src="app.js?v=19"></script>
     <script>
-      (      (function() {
+      (function() {
         const dict = {
           "Filime Zisobanuye, Indirimbo & Amakuru": "Translated Movies, Music & Entertainment News",
           "Murakaza neza kuri NolanHub, reba filime zisobanuye kandi wumve indirimbo zigezweho.": "Welcome to NolanHub, watch translated movies and stream the latest music.",
           "Top 10 Bikunzwe Cyane": "Top 10 Trending",
           "Filime Zose": "All Movies",
-          "Hitamo Umusobanuzi": "Choose Interpreter",
           "Filime Zisobanuye": "Translated Movies",
+          "Filime Isobanuye": "Translated Movie",
           "Indirimbo (Audio & Video)": "Music (Audio & Video)",
+          "Indirimbo": "Music",
           "Zose": "All",
           "Amakuru y'Imyidagaduro": "Entertainment News",
           "Ibitekerezo & Gusaba Filime": "Comments & Movie Requests",
           "Ohereza Igitekerezo": "Post Comment",
-          "Fungura Seasons": "Open Seasons",
+          "Hitamo Umusobanuzi": "Choose Interpreter",
           "Umusobanuzi:": "Interpreter:",
           "Umva": "Listen",
           "Reba": "Watch",
@@ -618,26 +619,52 @@
           "Injira": "Sign In",
           "Nta konti ufite?": "Don't have an account?",
           "Iyandikishe": "Sign Up",
+          "Fungura Konti": "Create Account",
+          "Amazina yawe": "Your Full Name",
+          "Kora Ijambo ry'ibanga": "Create Password",
+          "PIN y'umutekano (Imibare 4 yo kugarura password)": "Security PIN (4 digits for password recovery)",
+          "Usanzwe ufite konti? Injira": "Already have an account? Sign In",
+          "Garura Ijambo ry'ibanga": "Reset Password",
+          "Ijambo ry'ibanga rishya (New Password)": "New Password",
+          "Hindura Password (Restore)": "Reset Password",
+          "Subira inyuma (Injira)": "Back to Sign In",
           "Hagarika": "Cancel",
           "Bika": "Save",
-          "Funga": "Close"
+          "Funga": "Close",
+          "Tangaza": "Publish"
         };
-        function runTrans() {
+
+        function translatePageToEnglish() {
           document.documentElement.lang = "en";
-          const s = document.getElementById("searchInput");
-          if (s) s.placeholder = "Search movies, series or songs...";
-          const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-          let n;
-          while ((n = w.nextNode())) {
-            let v = n.nodeValue;
-            for (const k in dict) {
-              if (v.indexOf(k) !== -1) v = v.split(k).join(dict[k]);
-            }
-            if (n.nodeValue !== v) n.nodeValue = v;
+          const placeholders = {
+            searchInput: "Search movies, series or songs...",
+            commentName: "Your name...",
+            commentText: "Write a comment or request a movie...",
+            authLoginContact: "you@example.com or 078...",
+            authRegName: "e.g. John Doe",
+            authRegContact: "you@example.com or 078...",
+            forgotContact: "you@example.com or 078..."
+          };
+          Object.keys(placeholders).forEach(function(id) {
+            const el = document.getElementById(id);
+            if (el) el.placeholder = placeholders[id];
+          });
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+          let node;
+          while ((node = walker.nextNode())) {
+            let val = node.nodeValue;
+            Object.keys(dict).forEach(function(rw) {
+              if (val.indexOf(rw) !== -1) {
+                val = val.split(rw).join(dict[rw]);
+              }
+            });
+            if (node.nodeValue !== val) node.nodeValue = val;
           }
         }
-        runTrans();
-        setInterval(runTrans, 500);
+
+        translatePageToEnglish();
+        setInterval(translatePageToEnglish, 500);
       })();
     </script>
 </body>
