@@ -127,28 +127,87 @@
     </style>
 </head>
 <body>
-    <div id="authGate">
-        <div class="auth-box">
-            <div class="auth-logo">Nolan<span>Hub</span></div>
-            <div id="signupBox">
-                <p class="auth-sub">Iyandikishe kugira ngo ubashe kureba filime n'indirimbo</p>
-                <div class="auth-error" id="signupErr"></div>
-                <input type="text" id="authRegName" class="auth-input" placeholder="Username / Amazina yawe">
-                <input type="text" id="authRegContact" class="auth-input" placeholder="Email cyangwa Telefoni (078...)">
-                <input type="password" id="authRegPass" class="auth-input" placeholder="Kora Password (ijambo ry'ibanga)">
-                <button class="auth-btn" onclick="handleSignUp()">Iyandikishe (Sign Up)</button>
-                <div class="auth-switch" onclick="toggleAuthMode('login')">Usanzwe ufite konti? <span>Injira (Login)</span></div>
+     <div id="authGate" style="position:fixed;inset:0;background:#070b14;z-index:9999;overflow-y:auto;display:flex;flex-direction:column;">
+        <div style="position:relative;height:230px;background:linear-gradient(to bottom,rgba(7,11,20,0.3),#070b14),url('https://unsplash.com') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;">
+            <div style="width:68px;height:68px;border-radius:50%;background:#000;border:2px solid #e50914;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#e50914;box-shadow:0 4px 15px rgba(229,9,20,0.5);">NOLAN<span style="color:#fff;font-size:10px;">HUB</span></div>
+            <p style="color:#d1d5db;font-size:13px;margin-top:10px;">Filime zisobanuye n'indirimbo zigezweho ahantu hamwe</p>
+        </div>
+
+        <div style="flex:1;background:#0b1120;border-top-left-radius:26px;border-top-right-radius:26px;padding:28px 22px;max-width:440px;width:100%;margin:-20px auto 0;border-top:1px solid #1e293b;">
+            <div id="authErr" style="display:none;background:rgba(229,9,20,0.15);border:1px solid #e50914;color:#fca5a5;padding:10px;border-radius:8px;font-size:13px;margin-bottom:14px;"></div>
+            <div id="authOk" style="display:none;background:rgba(29,185,84,0.15);border:1px solid #1db954;color:#86efac;padding:10px;border-radius:8px;font-size:13px;margin-bottom:14px;"></div>
+
+            <!-- 1. LOGIN BOX -->
+            <div id="loginBox">
+                <h2 style="font-size:24px;font-weight:800;margin-bottom:4px;">Murakaza Neza</h2>
+                <p style="color:#94a3b8;font-size:13px;margin-bottom:20px;">Injira muri konti yawe</p>
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:6px;">Imeyili cyangwa Telefone</label>
+                <input type="text" id="authLoginContact" placeholder="you@example.com cyangwa 078..." style="width:100%;padding:13px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;margin-bottom:14px;outline:none;">
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:6px;">Ijambo ry'ibanga</label>
+                <div style="position:relative;margin-bottom:14px;">
+                    <input type="password" id="authLoginPass" placeholder="••••••••" style="width:100%;padding:13px 40px 13px 13px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;outline:none;">
+                    <span onclick="togglePassView('authLoginPass')" style="position:absolute;right:14px;top:13px;cursor:pointer;color:#94a3b8;">👁️</span>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px;">
+                    <label style="display:flex;align-items:center;gap:6px;color:#cbd5e1;cursor:pointer;">
+                        <input type="checkbox" id="rememberMe" checked style="accent-color:#e50914;width:16px;height:16px;"> Nyibuka
+                    </label>
+                    <a href="javascript:void(0)" onclick="toggleAuthMode('forgot')" style="color:#cbd5e1;text-decoration:none;font-weight:600;">Forgot password?</a>
+                </div>
+
+                <button onclick="handleLogin()" style="width:100%;padding:14px;border-radius:10px;border:none;background:#e50914;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;">Injira</button>
+
+                <p style="text-align:center;color:#64748b;font-size:12px;margin:18px 0 12px;">Nta konti ufite?</p>
+                <button onclick="toggleAuthMode('signup')" style="width:100%;padding:13px;border-radius:10px;border:1px solid #1e293b;background:#0f172a;color:#fff;font-weight:bold;font-size:14px;cursor:pointer;">👤+ Iyandikishe</button>
             </div>
-            <div id="loginBox" style="display: none;">
-                <p class="auth-sub">Injira muri konti yawe ya NolanHub</p>
-                <div class="auth-error" id="loginErr"></div>
-                <input type="text" id="authLoginContact" class="auth-input" placeholder="Email cyangwa Telefoni">
-                <input type="password" id="authLoginPass" class="auth-input" placeholder="Password yawe">
-                <button class="auth-btn" onclick="handleLogin()">Injira (Login)</button>
-                <div class="auth-switch" onclick="toggleAuthMode('signup')">Nta konti ufite? <span>Iyandikishe</span></div>
+
+            <!-- 2. SIGN UP BOX -->
+            <div id="signupBox" style="display:none;">
+                <h2 style="font-size:24px;font-weight:800;margin-bottom:4px;">Fungura Konti</h2>
+                <p style="color:#94a3b8;font-size:13px;margin-bottom:18px;">Iyandikishe ubone filime n'indirimbo zose</p>
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;">Amazina yawe</label>
+                <input type="text" id="authRegName" placeholder="Urugero: Jean Paul" style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;margin-bottom:12px;outline:none;">
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;">Imeyili cyangwa Telefone</label>
+                <input type="text" id="authRegContact" placeholder="you@example.com cyangwa 078..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;margin-bottom:12px;outline:none;">
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;">Kora Ijambo ry'ibanga</label>
+                <div style="position:relative;margin-bottom:12px;">
+                    <input type="password" id="authRegPass" placeholder="••••••••" style="width:100%;padding:12px 40px 12px 12px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;outline:none;">
+                    <span onclick="togglePassView('authRegPass')" style="position:absolute;right:14px;top:12px;cursor:pointer;color:#94a3b8;">👁️</span>
+                </div>
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;">PIN y'umutekano (Imibare 4 yo kugarura password)</label>
+                <input type="text" id="authRegPin" maxlength="4" placeholder="Urugero: 2026" style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;margin-bottom:18px;outline:none;">
+
+                <button onclick="handleSignUp()" style="width:100%;padding:14px;border-radius:10px;border:none;background:#e50914;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;">Iyandikishe</button>
+                <button onclick="toggleAuthMode('login')" style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;background:transparent;color:#94a3b8;font-size:13px;margin-top:10px;cursor:pointer;">Usanzwe ufite konti? Injira</button>
+            </div>
+
+            <!-- 3. FORGOT / RESTORE PASSWORD BOX -->
+            <div id="forgotBox" style="display:none;">
+                <h2 style="font-size:22px;font-weight:800;margin-bottom:4px;">Garura Ijambo ry'ibanga</h2>
+                <p style="color:#94a3b8;font-size:13px;margin-bottom:18px;">Shyiramo Imeyili/Telefone na PIN y'imibare 4 wakoresheje wiyandikisha</p>
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;">Imeyili cyangwa Telefone yawe</label>
+                <input type="text" id="forgotContact" placeholder="you@example.com cyangwa 078..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;margin-bottom:12px;outline:none;">
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;">PIN y'umutekano (Imibare 4)</label>
+                <input type="text" id="forgotPin" maxlength="4" placeholder="PIN yawe..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;margin-bottom:12px;outline:none;">
+
+                <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;">Ijambo ry'ibanga rishya (New Password)</label>
+                <input type="password" id="forgotNewPass" placeholder="••••••••" style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;background:#131c31;color:#fff;margin-bottom:18px;outline:none;">
+
+                <button onclick="handleRestorePassword()" style="width:100%;padding:14px;border-radius:10px;border:none;background:#1db954;color:#000;font-weight:bold;font-size:15px;cursor:pointer;">Hindura Password (Restore)</button>
+                <button onclick="toggleAuthMode('login')" style="width:100%;padding:12px;border-radius:10px;border:none;background:transparent;color:#94a3b8;font-size:13px;margin-top:10px;cursor:pointer;">← Subira inyuma (Injira)</button>
             </div>
         </div>
     </div>
+
 
     <div id="mainApp">
         <header>
