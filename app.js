@@ -238,7 +238,7 @@ function renderMedia() {
     }
 
     const rawMovies = allMoviesOnly.filter(function(m) {
-        const matchSearch = (m.title || "").toLowerCase().includes(search);
+            const matchSearch = (m.title || "").toLowerCase().includes(search) || (m.creator || "").toLowerCase().includes(search);
         const matchInterp = currentInterpreter === "all" || (m.creator || "NolanHub").trim() === currentInterpreter;
         return matchSearch && matchInterp;
     });
@@ -324,6 +324,11 @@ function renderMedia() {
         filteredMusic = allMusic.filter(function(m) { return !!m.videoLink; });
     } else {
         filteredMusic = allMusic.filter(function(m) { return m.type === "music_" + currentMusicCategory; });
+    }
+    if (search) {
+        filteredMusic = filteredMusic.filter(function(m) {
+            return (m.title || "").toLowerCase().includes(search) || (m.creator || "").toLowerCase().includes(search);
+        });
     }
 
     window.currentMusicPlaylist = filteredMusic;
