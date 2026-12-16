@@ -8,20 +8,135 @@ let currentCategory = "all";
 let currentMusicCategory = "all";
 let currentInterpreter = "all";
 let isAdmin = false;
-let currentUser = JSON.parse(localStorage.getItem("nolanUser")) || null;
+let currentUser = JSON.parse(localStorage.getItem("nolanUser")) || JSON.parse(sessionStorage.getItem("nolanUser")) || null;
 
-function initUser() {
-    currentUser = JSON.parse(localStorage.getItem("nolanUser")) || null;
-    const badge = document.getElementById("userBadge");
-    if (badge && currentUser) {
-        badge.style.display = "inline-block";
-        badge.innerText = "👤 " + currentUser.name + " (" + (currentUser.minutes || 0) + " min)";
-    }
-    const cName = document.getElementById("commentName");
-    if (cName && currentUser && !cName.value) {
-        cName.value = currentUser.name;
+function showAuthMsg(msg, isOk) {
+    const err = document.getElementById("authErr");
+    const ok = document.getElementById("authOk");
+    if (err) err.style.display = "none";
+    if (ok) ok.style.display = "none";
+    const target = isOk ? ok : err;
+    if (target) { target.innerText = msg; target.style.display = "block"; }
+}
+
+function togglePassView(id) {
+    const inp = document.getElementById(id);
+    if (inp) inp.type = inp.type === "password" ? "text" : "password";
+}
+
+function toggleAuthMode(mode) {
+    document.getElementById("loginBox").style.display = mode === "login" ? "block" : "none";
+    document.getElementById("signupBox").style.display = mode === "signup" ? "block" : "none";
+    document.getElementById("forgotBox").style.display = mode === "forgot" ? "block" : "none";
+    const err = document.getElementById("authErr");
+    const ok = document.getElementById("authOk");
+    if (err) err.style.display = "none";
+    if (ok) ok.style.display = "none";
+}
+
+function handleSignUp() {
+    const name = document.getElementById("authRegName").value.trim();
+    const contact = document.getElementById("authRegContact").value.trim().toLowerCase();
+    const pass = document.getElementById("authRegPass").value.trim();
+    const pin = document.getElementById("authRegPin").value.trim();
+    if (!name || !contact || !pass || !pin) return showAuthMsg("Uzuza imyanya yose hamwe na PIN y'imibare 4!", false);
+
+    fetch(BASE_URL + "/users.json").then(function(r) { return r.json(); }).then(function(data) {
+        if (data) {
+            const exists = Object.keys(data).some(function(k) { return (data[k].contact || "").toLowerCase() === contact; });
+            if (exists) return showAuthMsg("Iyi imeyili cyangwa telefone isanzwe ifite konti! Kanda Injira.", false);
+        }
+        const newUser = { name: name, contact: contact, pass: pass, pin: pin, minutes: 0, joinedAt: new Date().toLocaleDateString("rw-RW") };
+        fetch(BASE_URL + "/users.json", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newUser)
+        }).then(function(r) { return r.json(); }).then(function(res) {
+            newUser.id = res.name;
+            currentUser = newUser;
+            localStorage.setItem("nolanUser", JSON.stringify(currentUser));
+            initUser();
+        });
+    }).catch(function() { showAuthMsg("Habayemo ikibazo cya internet. Ongera ugerageze.", false); });
+}
+
+function handleLogin() {
+    const contact = document.getElementById("authLoginContact").value.trim().toLowerCase();
+    const pass = document.getElementById("authLoginPass").value.trim();
+    const remember = document.getElementById("rememberMe").checked;
+    if (!contact || !pass) return showAuthMsg("Andika imeyili/telefone n'ijambo ry'ibanga!", false);
+
+    fetch(BASE_URL + "/users.json").then(function(r) { return r.json(); }).then(function(data) {
+        if (!data) return showAuthMsg("Nta konti ibonetse. Kanda Iyandikishe.", false);
+        let found = null;
+        Object.keys(data).forEach(function(k) {
+            if ((data[k].contact || "").toLowerCase() === contact && data[k].pass === pass) {
+                found = data[k];
+                found.id = k;
+            }
+        });
+        if (!found) return showAuthMsg("Imeyili/Telefone cyangwa Ijambo ry'ibanga si byo!", false);
+        currentUser = found;
+        if (remember) localStorage.setItem("nolanUser", JSON.stringify(currentUser));
+        else sessionStorage.setItem("nolanUser", JSON.stringify(currentUser));
+        initUser();
+    }).catch(function() { showAuthMsg("Ikibazo cya internet. Ongera ugerageze.", false); });
+}
+
+function handleRestorePassword() {
+    const contact = document.getElementById("forgotContact").value.trim().toLowerCase();
+    const pin = document.getElementById("forgotPin").value.trim();
+    const newPass = document.getElementById("forgotNewPass").value.trim();
+    if (!contact || !pin || !newPass) return showAuthMsg("Uzuza imeyili/telefone, PIN, n'ijambo ry'ibanga rishya!", false);
+
+    fetch(BASE_URL + "/users.json").then(function(r) { return r.json(); }).then(function(data) {
+        if (!data) return showAuthMsg("Nta konti ibonetse.", false);
+        let targetId = null;
+        Object.keys(data).forEach(function(k) {
+            if ((data[k].contact || "").toLowerCase() === contact && data[k].pin === pin) {
+                targetId = k;
+            }
+        });
+        if (!targetId) return showAuthMsg("Imeyili/Telefone cyangwa PIN y'imibare 4 ntibihura!", false);
+        fetch(BASE_URL + "/users/" + targetId + ".json", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pass: newPass })
+        }).then(function() {
+            toggleAuthMode("login");
+            showAuthMsg("Ijambo ry'ibanga ryahinduwe neza! Injira ubu.", true);
+        });
+    });
+}
+
+function logoutUser() {
+    if (confirm("Urashaka gusohoka muri konti yawe (Log Out)?")) {
+        localStorage.removeItem("nolanUser");
+        sessionStorage.removeItem("nolanUser");
+        currentUser = null;
+        location.reload();
     }
 }
+
+function initUser() {
+    const gate = document.getElementById("authGate");
+    const main = document.getElementById("mainApp");
+    if (currentUser) {
+        if (gate) gate.style.display = "none";
+        if (main) main.style.display = "block";
+        const badge = document.getElementById("userBadge");
+        if (badge) {
+            badge.style.display = "inline-block";
+            badge.innerText = "👤 " + currentUser.name + " (" + (currentUser.minutes || 0) + " min) • Log Out";
+        }
+        const cName = document.getElementById("commentName");
+        if (cName && !cName.value) cName.value = currentUser.name;
+    } else {
+        if (gate) gate.style.display = "flex";
+        if (main) main.style.display = "none";
+    }
+}
+
 
 setInterval(function() {
     if (!currentUser || !currentUser.id) return;
