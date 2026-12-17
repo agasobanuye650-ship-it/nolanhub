@@ -9,6 +9,7 @@ let currentMusicCategory = "all";
 let currentInterpreter = "all";
 let isAdmin = false;
 let currentUser = JSON.parse(localStorage.getItem("nolanUser")) || JSON.parse(sessionStorage.getItem("nolanUser")) || null;
+
 function showAuthMsg(msg, isOk) {
     const err = document.getElementById("authErr");
     const ok = document.getElementById("authOk");
@@ -574,21 +575,19 @@ function openSingleSong(id) {
     document.getElementById("ssArtist").innerText = song.creator;
     document.getElementById("ssGenre").innerText = getMusicLabel(song.type);
 
-      const mediaUrl = song.videoLink || song.link;
     document.getElementById("ssPlayAudioBtn").onclick = function() {
         closeModal("singleSongModal");
-        incrementView(song.id);
-        openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, mediaUrl, song.image, true);
+        playBoomSong(song.id);
     };
-    document.getElementById("ssDownloadMp3Btn").href = mediaUrl || "#";
+    document.getElementById("ssDownloadMp3Btn").href = song.link || "#";
     document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
 
+    const vidUrl = song.videoLink || song.link;
     document.getElementById("ssWatchVideoBtn").onclick = function() {
-        closeModal("singleSongModal");
         incrementView(song.id);
-        openCustomVideoPlayer("🎬 " + song.title + " - " + song.creator, mediaUrl, song.image, false);
+        window.open(vidUrl, "_blank");
     };
-    document.getElementById("ssDownloadMp4Btn").href = mediaUrl || "#";
+    document.getElementById("ssDownloadMp4Btn").href = vidUrl || "#";
     document.getElementById("ssDownloadMp4Btn").onclick = function() { incrementView(song.id); };
 
     modal.style.display = "flex";
@@ -596,12 +595,31 @@ function openSingleSong(id) {
 
 
 let currentBoomSongId = null;
-    function playBoomSong(id) {
+
+function playBoomSong(id) {
     const song = allMedia.find(function(m) { return m.id === id; });
     if (!song) return;
+
+    currentBoomSongId = id;
     incrementView(id);
-  openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link, song.image, true);
+
+    document.getElementById("boomThumb").src = song.image || "https://placeholder.com";
+    document.getElementById("boomTitle").innerText = song.title;
+    document.getElementById("boomArtist").innerText = song.creator;
+    document.getElementById("boomPlayer").style.display = "flex";
+
+    const audio = document.getElementById("mainAudioElement");
+    let streamUrl = song.link || "";
+const gMatch = streamUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || streamUrl.match(/id=([a-zA-Z0-9_-]+)/);
+    if (gMatch && gMatch[1]) streamUrl = "https://" + ["drive", "google", "com"].join(".") + "/uc?export=download&id=" + gMatch[1];
+audio.src = streamUrl;
+    audio.play().then(function() {
+        document.getElementById("boomPlayPauseBtn").innerText = "⏸";
+    }).catch(function() {
+        window.open(song.link, "_blank");
+    });
 }
+
 function toggleBoomPlay() {
     const audio = document.getElementById("mainAudioElement");
     const btn = document.getElementById("boomPlayPauseBtn");
@@ -951,72 +969,27 @@ function openUsersModal() {
             }).join("");
         });
 }
-function openCustomVideoPlayer(title, url, coverImg, isAudio) {
-    if (!url || url === "#") return alert("Link ntirashyirwaho!");
+function openCustomVideoPlayer(title, url) {
+    if (!url || url === "#") return alert("Link ya video ntirashyirwaho!");
     const modal = document.getElementById("customVideoModal");
     const vid = document.getElementById("vpNativeVideo");
     const ifr = document.getElementById("vpIframe");
-    const wrap = document.getElementById("vpFrameWrap");
-    document.getElementById("vpTitle").innerText = title || "NolanHub Player";
+    document.getElementById("vpTitle").innerText = title || "NolanHub Video";
 
     vid.pause();
     vid.style.display = "none";
     ifr.style.display = "none";
     ifr.src = "";
 
-    let audioArt = document.getElementById("vpAudioCoverBox");
-    if (!audioArt) {
-        audioArt = document.createElement("div");
-        audioArt.id = "vpAudioCoverBox";
-        audioArt.style.cssText = "display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px 15px 10px; background:radial-gradient(circle, #1f2433 0%, #0b0c10 100%);";
-               audioArt.innerHTML = '<img id="vpAudioImg" src="" style="width:165px; height:165px; border-radius:16px; object-fit:cover; box-shadow:0 10px 30px rgba(229,9,20,0.4); border:2px solid #e50914; margin-bottom:10px;"><span style="color:#1db954; font-size:12px; font-weight:bold; margin-bottom:12px;">🎵 NOW PLAYING AUDIO</span><div style="display:flex; align-items:center; gap:18px; margin-bottom:6px;"><button onclick="vpNavSong(-1)" style="background:#1f222e; color:#fff; border:1px solid #333; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:16px;">⏮</button><button onclick="vpToggleAudioPlay()" id="vpBigPlayBtn" style="background:#e50914; color:#fff; border:none; width:50px; height:50px; border-radius:50%; cursor:pointer; font-size:20px; box-shadow:0 4px 15px rgba(229,9,20,0.6);">⏸</button><button onclick="vpNavSong(1)" style="background:#1f222e; color:#fff; border:1px solid #333; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:16px;">⏭</button></div>';
-        wrap.parentNode.insertBefore(audioArt, wrap);
-    }
-
-     let nativeAudio = document.getElementById("vpNativeAudio");
-    if (!nativeAudio) {
-        nativeAudio = document.createElement("audio");
-        nativeAudio.id = "vpNativeAudio";
-        nativeAudio.controls = true;
-        nativeAudio.style.cssText = "width:92%; margin:10px auto; display:none;";
-        wrap.appendChild(nativeAudio);
-    }
-    nativeAudio.pause();
-    nativeAudio.style.display = "none";
-
-    if (isAudio) {
-        audioArt.style.display = "flex";
-        document.getElementById("vpAudioImg").src = coverImg || "https://placeholder.com";
-        wrap.style.aspectRatio = "auto";
-        wrap.style.height = "75px";
-        document.getElementById("vpQualityBadge").innerText = "HQ AUDIO";
-        document.getElementById("vpQualityBadge").style.background = "#1db954";
-        document.getElementById("vpQualityBadge").style.color = "#000";
-
-        let audioUrl = url.replace("dl=0", "raw=1");
-        nativeAudio.src = audioUrl;
-        nativeAudio.style.display = "block";
-        nativeAudio.play().catch(function() {});
-        modal.style.display = "flex";
-        return;
-} else {
-        audioArt.style.display = "none";
-        wrap.style.aspectRatio = "16/9";
-        wrap.style.height = "auto";
-        document.getElementById("vpQualityBadge").innerText = "1080p HD";
-        document.getElementById("vpQualityBadge").style.background = "#e50914";
-        document.getElementById("vpQualityBadge").style.color = "#fff";
-    }
-
     const gMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
     if (gMatch && gMatch[1]) {
-        ifr.src = "https://" + ["drive", "google", "com"].join(".") + "/file/d/" + gMatch[1] + "/preview";
+              ifr.src = "https://" + ["drive", "google", "com"].join(".") + "/file/d/" + gMatch[1] + "/preview";
         ifr.style.display = "block";
     } else if (url.indexOf("youtube.com") !== -1 || url.indexOf("youtu.be") !== -1) {
         let ytId = "";
         if (url.indexOf("v=") !== -1) ytId = url.split("v=")[1].split("&")[0];
         else if (url.indexOf("youtu.be/") !== -1) ytId = url.split("youtu.be/")[1].split("?")[0];
-        ifr.src = "https://www." + ["youtube", "com"].join(".") + "/embed/" + ytId + "?autoplay=1";
+              ifr.src = "https://www." + ["youtube", "com"].join(".") + "/embed/" + ytId + "?autoplay=1";
         ifr.style.display = "block";
     } else {
         vid.src = url;
@@ -1025,7 +998,6 @@ function openCustomVideoPlayer(title, url, coverImg, isAudio) {
     }
     modal.style.display = "flex";
 }
-
 
 function closeCustomVideoPlayer() {
     const modal = document.getElementById("customVideoModal");
@@ -1059,29 +1031,6 @@ function toggleVpFullscreen() {
     const wrap = document.getElementById("vpFrameWrap");
     if (wrap.requestFullscreen) wrap.requestFullscreen();
     else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
-}
-function vpToggleAudioPlay() {
-    const aud = document.getElementById("vpNativeAudio");
-    const btn = document.getElementById("vpBigPlayBtn");
-    if (!aud) return;
-    if (aud.paused) {
-        aud.play();
-        if (btn) btn.innerText = "⏸";
-    } else {
-        aud.pause();
-        if (btn) btn.innerText = "▶";
-    }
-}
-
-function vpNavSong(dir) {
-    const songs = allMedia.filter(function(m) { return (m.type || "").indexOf("music") === 0; });
-    if (!songs.length) return;
-    const curTitle = document.getElementById("vpTitle").innerText;
-    let idx = songs.findIndex(function(s) { return curTitle.indexOf(s.title) !== -1; });
-    idx = (idx + dir + songs.length) % songs.length;
-    const nextSong = songs[idx];
-    incrementView(nextSong.id);
-    openCustomVideoPlayer("🎵 " + nextSong.title + " - " + nextSong.creator, nextSong.link, nextSong.image, true);
 }
 
 initUser();
