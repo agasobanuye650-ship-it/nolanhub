@@ -978,7 +978,7 @@ function openCustomVideoPlayer(title, url, coverImg, isAudio) {
         audioArt.style.display = "flex";
         document.getElementById("vpAudioImg").src = coverImg || "https://placeholder.com";
         wrap.style.aspectRatio = "auto";
-        wrap.style.height = "65px";
+        wrap.style.height = "145px";
         document.getElementById("vpQualityBadge").innerText = "HQ AUDIO";
         document.getElementById("vpQualityBadge").style.background = "#1db954";
         document.getElementById("vpQualityBadge").style.color = "#000";
