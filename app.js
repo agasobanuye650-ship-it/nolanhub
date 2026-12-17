@@ -611,7 +611,7 @@ function playBoomSong(id) {
     const audio = document.getElementById("mainAudioElement");
     let streamUrl = song.link || "";
 const gMatch = streamUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || streamUrl.match(/id=([a-zA-Z0-9_-]+)/);
-if (gMatch && gMatch[1]) streamUrl = "https://google.com" + gMatch[1];
+if (gMatch && gMatch[1]) streamUrl = "https://drive." + "https://google.com" + gMatch[1];
 audio.src = streamUrl;
     audio.play().then(function() {
         document.getElementById("boomPlayPauseBtn").innerText = "⏸";
@@ -983,7 +983,7 @@ function openCustomVideoPlayer(title, url) {
 
     const gMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
     if (gMatch && gMatch[1]) {
-        ifr.src = "https://google.com" + gMatch[1] + "/preview";
+        ifr.src = "https://drive." + "https://google.com" + gMatch[1] + "/preview";
         ifr.style.display = "block";
     } else if (url.indexOf("youtube.com") !== -1 || url.indexOf("youtu.be") !== -1) {
         let ytId = "";
