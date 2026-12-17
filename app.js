@@ -600,24 +600,12 @@ function openSingleSong(id) {
 let currentBoomSongId = null;
 
 function playBoomSong(id) {
+    function playBoomSong(id) {
     const song = allMedia.find(function(m) { return m.id === id; });
     if (!song) return;
-
-    currentBoomSongId = id;
     incrementView(id);
-
-    document.getElementById("boomThumb").src = song.image || "https://placeholder.com";
-    document.getElementById("boomTitle").innerText = song.title;
-    document.getElementById("boomArtist").innerText = song.creator;
-    document.getElementById("boomPlayer").style.display = "flex";
-
-    const audio = document.getElementById("mainAudioElement");
-    let streamUrl = song.link || "";
-const gMatch = streamUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || streamUrl.match(/id=([a-zA-Z0-9_-]+)/);
-    if (gMatch && gMatch[1]) streamUrl = "https://" + ["drive", "google", "com"].join(".") + "/uc?export=download&id=" + gMatch[1];
-audio.src = streamUrl;
-    audio.play().then(function() {
-        document.getElementById("boomPlayPauseBtn").innerText = "⏸";
+    openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link);
+}
     }).catch(function() {
         window.open(song.link, "_blank");
     });
