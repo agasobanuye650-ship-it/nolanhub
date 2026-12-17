@@ -541,7 +541,7 @@ function playItem(id) {
     recentIds = [id].concat(recentIds.filter(function(x) { return x !== id; })).slice(0, 15);
     localStorage.setItem("nolanRecentWatched", JSON.stringify(recentIds));
 
-    window.open(item.link, "_blank");
+   openCustomVideoPlayer(item.title, item.link);
 }
 
 function openSingleSong(id) {
@@ -609,7 +609,10 @@ function playBoomSong(id) {
     document.getElementById("boomPlayer").style.display = "flex";
 
     const audio = document.getElementById("mainAudioElement");
-    audio.src = song.link;
+    let streamUrl = song.link || "";
+const gMatch = streamUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || streamUrl.match(/id=([a-zA-Z0-9_-]+)/);
+if (gMatch && gMatch[1]) streamUrl = "https://google.com" + gMatch[1];
+audio.src = streamUrl;
     audio.play().then(function() {
         document.getElementById("boomPlayPauseBtn").innerText = "⏸";
     }).catch(function() {
