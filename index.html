@@ -588,12 +588,11 @@
                 });
         }
 
-        (function() {
-            const saved = JSON.parse(localStorage.getItem('nolanUser'));
-            if (saved && saved.name) {
-                document.getElementById('authGate').style.display = 'none';
-                document.getElementById('mainApp').style.display = 'block';
-            }
+                (function() {
+            const g = document.getElementById('authGate');
+            const m = document.getElementById('mainApp');
+            if (g) g.style.display = 'none';
+            if (m) m.style.display = 'block';
         })();
     </script>
 <script>
