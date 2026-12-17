@@ -829,6 +829,38 @@
       }
 
     </style>
+    <!-- Cinematic Video Player Modal with Quality & Fullscreen -->
+    <div id="customVideoModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.94); z-index:10000; flex-direction:column; align-items:center; justify-content:center; padding:15px;">
+        <div style="width:100%; max-width:900px; background:#0b0c10; border:1px solid #262936; border-radius:12px; overflow:hidden; box-shadow:0 15px 40px rgba(0,0,0,0.9);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:#12141c; border-bottom:1px solid #1f222e;">
+                <div>
+                    <strong id="vpTitle" style="color:#fff; font-size:15px;">Movie Title</strong>
+                    <span id="vpQualityBadge" style="background:#e50914; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px; margin-left:8px;">1080p HD</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; position:relative;">
+                    <button onclick="toggleVpCC()" id="vpCCBtn" style="background:#1f222e; color:#9ca3af; border:1px solid #333; padding:5px 9px; border-radius:5px; font-size:11px; font-weight:bold; cursor:pointer;">CC</button>
+                    <button onclick="toggleVpQualityMenu()" style="background:#1f222e; color:#fff; border:1px solid #333; padding:5px 10px; border-radius:5px; font-size:11px; font-weight:bold; cursor:pointer;">⚙️ Quality</button>
+                    <button onclick="toggleVpFullscreen()" style="background:#1f222e; color:#fff; border:1px solid #333; padding:5px 9px; border-radius:5px; font-size:12px; cursor:pointer;" title="Full Screen">⛶</button>
+                    <button onclick="closeCustomVideoPlayer()" style="background:#e50914; color:#fff; border:none; padding:5px 12px; border-radius:5px; font-size:12px; font-weight:bold; cursor:pointer;">✕ Close</button>
+
+                    <!-- Quality Dropdown Menu -->
+                    <div id="vpQualityMenu" style="display:none; position:absolute; top:36px; right:80px; background:#161923; border:1px solid #2e3346; border-radius:8px; padding:8px; width:135px; z-index:20; box-shadow:0 8px 20px rgba(0,0,0,0.8);">
+                        <div style="font-size:11px; color:#9ca3af; padding:4px 8px; border-bottom:1px solid #262936; margin-bottom:4px;">Quality</div>
+                        <div onclick="setVpQuality('1080p HD')" style="padding:6px 8px; font-size:12px; color:#fff; cursor:pointer; border-radius:4px; display:flex; justify-content:space-between;"><span>1080p HD</span><span style="color:#e50914;">●</span></div>
+                        <div onclick="setVpQuality('720p')" style="padding:6px 8px; font-size:12px; color:#d1d5db; cursor:pointer; border-radius:4px;">720p</div>
+                        <div onclick="setVpQuality('480p')" style="padding:6px 8px; font-size:12px; color:#d1d5db; cursor:pointer; border-radius:4px;">480p</div>
+                        <div onclick="setVpQuality('360p')" style="padding:6px 8px; font-size:12px; color:#d1d5db; cursor:pointer; border-radius:4px;">360p</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="vpFrameWrap" style="position:relative; width:100%; aspect-ratio:16/9; background:#000;">
+                <video id="vpNativeVideo" controls playsinline style="width:100%; height:100%; display:none; background:#000;"></video>
+                <iframe id="vpIframe" src="" allow="autoplay; fullscreen" allowfullscreen style="width:100%; height:100%; border:none; display:none;"></iframe>
+                <div id="vpSubtitleOverlay" style="display:none; position:absolute; bottom:45px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.75); color:#fff; padding:4px 12px; border-radius:4px; font-size:13px; pointer-events:none;">Subtitles (CC): Active</div>
+            </div>
+        </div>
+    </div>
 
 
 </body>
