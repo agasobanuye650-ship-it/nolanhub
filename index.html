@@ -667,5 +667,33 @@
         setInterval(translatePageToEnglish, 500);
       })();
     </script>
+        <link rel="stylesheet" href="https://googleapis.com">
+    <style>
+      body, input, button, select, textarea { 
+        font-family: 'Poppins', sans-serif !important; 
+      }
+      
+      #authGate h2, .logo, .section-title, .hero-title { 
+        font-family: 'Cinzel Decorative', serif !important; 
+        color: #f59e0b !important; 
+        letter-spacing: 1.5px;
+      }
+
+      #authGate button[onclick="handleLogin()"],
+      #authGate button[onclick="handleSignUp()"] {
+        background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+        color: #000000 !important;
+        font-weight: 800 !important;
+      }
+
+      #authGate input:-webkit-autofill,
+      #authGate input:-webkit-autofill:hover,
+      #authGate input:-webkit-autofill:focus {
+        -webkit-text-fill-color: #ffffff !important;
+        -webkit-box-shadow: 0 0 0px 1000px #131c31 inset !important;
+        transition: background-color 5000s ease-in-out 0s;
+      }
+    </style>
+
 </body>
 </html>
