@@ -973,32 +973,16 @@ function openCustomVideoPlayer(title, url, coverImg, isAudio) {
         wrap.parentNode.insertBefore(audioArt, wrap);
     }
 
-     let nativeAudio = document.getElementById("vpNativeAudio");
-    if (!nativeAudio) {
-        nativeAudio = document.createElement("audio");
-        nativeAudio.id = "vpNativeAudio";
-        nativeAudio.controls = true;
-        nativeAudio.style.cssText = "width:92%; margin:10px auto; display:none;";
-        wrap.appendChild(nativeAudio);
-    }
-    nativeAudio.pause();
-    nativeAudio.style.display = "none";
-
-    if (isAudio) {
+        if (isAudio) {
         audioArt.style.display = "flex";
         document.getElementById("vpAudioImg").src = coverImg || "https://placeholder.com";
         wrap.style.aspectRatio = "auto";
-        wrap.style.height = "75px";
+        wrap.style.height = "60px";
+        wrap.style.overflow = "hidden";
         document.getElementById("vpQualityBadge").innerText = "HQ AUDIO";
         document.getElementById("vpQualityBadge").style.background = "#1db954";
         document.getElementById("vpQualityBadge").style.color = "#000";
 
-        let audioUrl = url.replace("dl=0", "raw=1");
-        nativeAudio.src = audioUrl;
-        nativeAudio.style.display = "block";
-        nativeAudio.play().catch(function() {});
-        modal.style.display = "flex";
-        return;
 } else {
         audioArt.style.display = "none";
         wrap.style.aspectRatio = "16/9";
