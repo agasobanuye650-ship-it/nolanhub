@@ -976,10 +976,10 @@ function openCustomVideoPlayer(title, url, coverImg, isAudio) {
         if (isAudio) {
         audioArt.style.display = "flex";
         document.getElementById("vpAudioImg").src = coverImg || "https://placeholder.com";
-            wrap.style.aspectRatio = "auto";
-     wrap.style.height = "54px";
-     wrap.style.overflow = "hidden";
-     ifr.style.cssText = "width:100%; height:360px; margin-top:-306px; border:none; display:block;";
+                  wrap.style.aspectRatio = "auto";
+        wrap.style.height = "95px";
+        wrap.style.overflow = "hidden";
+        ifr.style.cssText = "width:100%; height:360px; margin-top:-132px; border:none; display:block;";
         document.getElementById("vpQualityBadge").innerText = "HQ AUDIO";
         document.getElementById("vpQualityBadge").style.background = "#1db954";
         document.getElementById("vpQualityBadge").style.color = "#000";
