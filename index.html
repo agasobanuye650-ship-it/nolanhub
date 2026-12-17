@@ -860,135 +860,65 @@
             </div>
         </div>
     </div>
-        <!-- Mobile App Bottom Navigation Bar (Visible only on phones) -->
+       <!-- Mobile App Bottom Navigation Bar (6 Tabs: Home, Movies, Series, Music, Ent. News, Profile) -->
     <nav id="mobileBottomNav" style="display:none;">
         <div class="mb-nav-item active" onclick="mbNavAction('home', this)">
-            <span class="mb-icon">🏠</span><span>Home</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
+            <span>Home</span>
         </div>
         <div class="mb-nav-item" onclick="mbNavAction('movies', this)">
-            <span class="mb-icon">🎬</span><span>Movies</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/></svg>
+            <span>Movies</span>
         </div>
         <div class="mb-nav-item" onclick="mbNavAction('series', this)">
-            <span class="mb-icon">📺</span><span>Series</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+            <span>Series</span>
         </div>
         <div class="mb-nav-item" onclick="mbNavAction('music', this)">
-            <span class="mb-icon">🎵</span><span>Music</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Music</span>
+        </div>
+        <div class="mb-nav-item" onclick="mbNavAction('news', this)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+            <span>Ent. News</span>
         </div>
         <div class="mb-nav-item" onclick="mbNavAction('profile', this)">
-            <span class="mb-icon">👤</span><span>Profile</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
         </div>
     </nav>
 
     <style>
-      /* Mobile App Interface (Phones Only: max-width 768px) */
       @media (max-width: 768px) {
         body { padding-bottom: 72px !important; }
-
-        /* Clean Mobile Top Header */
-        header {
-          padding: 10px 4% !important;
-          background: rgba(8, 9, 12, 0.96) !important;
-          position: sticky !important;
-          top: 0 !important;
-          z-index: 900 !important;
-        }
-        #searchInput {
-          display: none;
-          width: 100% !important;
-          margin-top: 8px !important;
-        }
+        header { padding: 10px 4% !important; background: rgba(8, 9, 12, 0.96) !important; position: sticky !important; top: 0 !important; z-index: 900 !important; }
+        #searchInput { display: none; width: 100% !important; margin-top: 8px !important; }
         #searchInput.mb-open { display: block !important; }
-
-        /* Mobile Hero Banner Card */
         #mbMobileHero {
-          display: flex !important;
-          flex-direction: column;
-          justify-content: flex-end;
-          height: 250px;
-          margin: 10px 4% 18px;
-          border-radius: 16px;
-          padding: 18px;
-          background: linear-gradient(to top, #08090c 12%, rgba(8,9,12,0.35) 65%, rgba(8,9,12,0.2) 100%), url('https://unsplash.com') center/cover;
-          border: 1px solid rgba(255,255,255,0.12);
-          box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-          position: relative;
+          display: flex !important; flex-direction: column; justify-content: flex-end; height: 240px; margin: 10px 4% 18px;
+          border-radius: 16px; padding: 18px; background: linear-gradient(to top, #08090c 12%, rgba(8,9,12,0.35) 65%, rgba(8,9,12,0.2) 100%), url('https://unsplash.com') center/cover;
+          border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 25px rgba(0,0,0,0.8);
         }
-
-        /* 3-Column Horizontal Cards on Phone like Mobile App */
-        #moviesGrid, #musicGrid {
-          display: flex !important;
-          overflow-x: auto !important;
-          gap: 10px !important;
-          padding-bottom: 8px !important;
-          scroll-snap-type: x mandatory;
-        }
-        #moviesGrid .card, #musicGrid .card {
-          min-width: 31.5% !important;
-          max-width: 31.5% !important;
-          height: 175px !important;
-          border-radius: 10px !important;
-          scroll-snap-align: start;
-        }
-        #moviesGrid .card::before, #musicGrid .card::before {
-          width: 34px !important;
-          height: 34px !important;
-          font-size: 13px !important;
-          top: 38% !important;
-        }
-        #moviesGrid .card::after, #musicGrid .card::after {
-          font-size: 9px !important;
-          padding: 2px 5px !important;
-          top: 6px !important;
-          right: 6px !important;
-        }
-        #moviesGrid .card-body, #musicGrid .card-body {
-          padding: 7px !important;
-        }
-        #moviesGrid .card-title, #musicGrid .card-title {
-          font-size: 12px !important;
-        }
-        #moviesGrid .card-sub, #musicGrid .card-sub {
-          font-size: 9.5px !important;
-          margin-bottom: 4px !important;
-        }
-        #moviesGrid .card-actions .btn-action, #musicGrid .card-actions .btn-action {
-          padding: 4px 5px !important;
-          font-size: 9.5px !important;
-        }
-
-        /* Bottom Navigation Bar */
+        #moviesGrid, #musicGrid { display: flex !important; overflow-x: auto !important; gap: 10px !important; padding-bottom: 8px !important; scroll-snap-type: x mandatory; }
+        #moviesGrid .card, #musicGrid .card { min-width: 31.5% !important; max-width: 31.5% !important; height: 175px !important; border-radius: 10px !important; scroll-snap-align: start; }
+        #moviesGrid .card::before, #musicGrid .card::before { width: 34px !important; height: 34px !important; font-size: 13px !important; top: 38% !important; }
+        #moviesGrid .card::after, #musicGrid .card::after { font-size: 9px !important; padding: 2px 5px !important; top: 6px !important; right: 6px !important; }
+        #moviesGrid .card-body, #musicGrid .card-body { padding: 7px !important; }
+        #moviesGrid .card-title, #musicGrid .card-title { font-size: 12px !important; }
+        #moviesGrid .card-sub, #musicGrid .card-sub { font-size: 9.5px !important; margin-bottom: 4px !important; }
+        #moviesGrid .card-actions .btn-action, #musicGrid .card-actions .btn-action { padding: 4px 5px !important; font-size: 9.5px !important; }
         #mobileBottomNav {
-          display: flex !important;
-          position: fixed;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          height: 62px;
-          background: rgba(11, 13, 19, 0.98);
-          border-top: 1px solid rgba(255, 255, 255, 0.1);
-          justify-content: space-around;
-          align-items: center;
-          z-index: 9500;
-          backdrop-filter: blur(12px);
+          display: flex !important; position: fixed; bottom: 0; left: 0; right: 0; height: 62px;
+          background: rgba(11, 13, 19, 0.98); border-top: 1px solid rgba(255, 255, 255, 0.1);
+          justify-content: space-around; align-items: center; z-index: 9500; backdrop-filter: blur(12px);
         }
-        .mb-nav-item {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          font-size: 10.5px;
-          color: #9ca3af;
-          font-weight: 600;
-          cursor: pointer;
-          gap: 2px;
-        }
+        .mb-nav-item { display: flex; flex-direction: column; align-items: center; font-size: 9.5px; color: #9ca3af; font-weight: 600; cursor: pointer; gap: 3px; }
         .mb-nav-item.active { color: #e50914 !important; }
-        .mb-icon { font-size: 18px; }
       }
     </style>
 
     <script>
       (function() {
-        // Inject Mobile Search Icon & Mobile Hero Banner on phones
         const hdr = document.querySelector("header");
         if (hdr && !document.getElementById("mbSearchToggle")) {
           const sBtn = document.createElement("button");
@@ -1029,13 +959,15 @@
           } else if (tab === "music") {
             const mu = document.getElementById("musicGrid");
             if (mu) mu.scrollIntoView({ behavior: "smooth" });
+          } else if (tab === "news") {
+            const nw = document.getElementById("newsGrid");
+            if (nw) nw.scrollIntoView({ behavior: "smooth" });
           } else if (tab === "profile") {
             const badge = document.getElementById("userBadge");
             if (badge) badge.click();
           }
         };
 
-        // Sync Mobile Hero Banner with latest movie from allMedia
         setInterval(function() {
           if (window.innerWidth <= 768 && typeof allMedia !== "undefined" && allMedia.length) {
             const top = allMedia.find(function(x) { return (x.type || "").indexOf("music") !== 0; }) || allMedia[0];
