@@ -682,7 +682,18 @@
         }
 
         translatePageToEnglish();
-        setInterval(translatePageToEnglish, 500);
+                function optimizeSpeed() {
+          document.querySelectorAll("img").forEach(function(img) {
+            if (!img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
+            img.setAttribute("decoding", "async");
+          });
+        }
+        translatePageToEnglish();
+        optimizeSpeed();
+        new MutationObserver(function() {
+          translatePageToEnglish();
+          optimizeSpeed();
+        }).observe(document.body, { childList: true, subtree: true });
       })();
     </script>
        <link rel="stylesheet" href="https://googleapis.com">
