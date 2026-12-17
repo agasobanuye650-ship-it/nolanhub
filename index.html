@@ -288,9 +288,9 @@
                 <button class="tab-btn music-tab" onclick="filterMusic('audio_only', this)">🎧 Audio</button>
                 <button class="tab-btn music-tab" onclick="filterMusic('video_only', this)">🎬 Video</button>
                 <button class="tab-btn music-tab" onclick="filterMusic('top10', this)">🔥 Top 10</button>
-                <button class="cat-btn active" onclick="filterNews('all', this)">📰 All</button>
-<button class="cat-btn" onclick="filterNews('showbiz_rw', this)">🇷🇼 Rwandan Showbiz</button>
-<button class="cat-btn" onclick="filterNews('foreign_ent', this)">🌍 International News</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('hiphop', this)">🎤 Hip Hop / Trap</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('rnb', this)">💜 R&B</button>
+                <button class="tab-btn music-tab" onclick="filterMusic('afrobeat', this)">🌍 Afrobeat / Amapiano</button>
                 <button class="tab-btn music-tab" onclick="filterMusic('gospel', this)">🙌 Gospel</button>
                 <button class="tab-btn music-tab" onclick="filterMusic('dancehall', this)">💃 Dancehall / Reggae</button>
                 <button class="tab-btn music-tab" onclick="filterMusic('gakondo', this)">🇷🇼 Gakondo</button>
@@ -588,11 +588,12 @@
                 });
         }
 
-                (function() {
-            const g = document.getElementById('authGate');
-            const m = document.getElementById('mainApp');
-            if (g) g.style.display = 'none';
-            if (m) m.style.display = 'block';
+        (function() {
+            const saved = JSON.parse(localStorage.getItem('nolanUser'));
+            if (saved && saved.name) {
+                document.getElementById('authGate').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+            }
         })();
     </script>
 <script>
@@ -608,6 +609,7 @@
               }
           }
           showOwnerAdmin();
+          setInterval(showOwnerAdmin, 1000);
       </script>
     <script src="app.js?v=25"></script>
     <script>
@@ -682,18 +684,7 @@
         }
 
         translatePageToEnglish();
-                function optimizeSpeed() {
-          document.querySelectorAll("img").forEach(function(img) {
-            if (!img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
-            img.setAttribute("decoding", "async");
-          });
-        }
-        translatePageToEnglish();
-        optimizeSpeed();
-        new MutationObserver(function() {
-          translatePageToEnglish();
-          optimizeSpeed();
-        }).observe(document.body, { childList: true, subtree: true });
+        setInterval(translatePageToEnglish, 500);
       })();
     </script>
        <link rel="stylesheet" href="https://googleapis.com">
