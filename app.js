@@ -135,7 +135,7 @@ function initUser() {
         const badge = document.getElementById("userBadge");
         if (badge) {
             badge.style.display = "inline-block";
-            badge.innerText = "👤 " + currentUser.name + " (" + (currentUser.minutes || 0) + " min) • Log Out";
+           badge.innerText = "👤 " + currentUser.name + " (" + (currentUser.minutes || 0) + " min)";
         }
         const cName = document.getElementById("commentName");
         if (cName && !cName.value) cName.value = currentUser.name;
