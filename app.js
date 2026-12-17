@@ -597,8 +597,6 @@ function openSingleSong(id) {
 
 
 let currentBoomSongId = null;
-
-function playBoomSong(id) {
     function playBoomSong(id) {
     const song = allMedia.find(function(m) { return m.id === id; });
     if (!song) return;
