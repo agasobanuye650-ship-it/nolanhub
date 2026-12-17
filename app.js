@@ -952,27 +952,54 @@ function openUsersModal() {
             }).join("");
         });
 }
-function openCustomVideoPlayer(title, url) {
-    if (!url || url === "#") return alert("Link ya video ntirashyirwaho!");
+function openCustomVideoPlayer(title, url, coverImg, isAudio) {
+    if (!url || url === "#") return alert("Link ntirashyirwaho!");
     const modal = document.getElementById("customVideoModal");
     const vid = document.getElementById("vpNativeVideo");
     const ifr = document.getElementById("vpIframe");
-    document.getElementById("vpTitle").innerText = title || "NolanHub Video";
+    const wrap = document.getElementById("vpFrameWrap");
+    document.getElementById("vpTitle").innerText = title || "NolanHub Player";
 
     vid.pause();
     vid.style.display = "none";
     ifr.style.display = "none";
     ifr.src = "";
 
+    let audioArt = document.getElementById("vpAudioCoverBox");
+    if (!audioArt) {
+        audioArt = document.createElement("div");
+        audioArt.id = "vpAudioCoverBox";
+        audioArt.style.cssText = "display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px 15px 10px; background:radial-gradient(circle, #1f2433 0%, #0b0c10 100%);";
+        audioArt.innerHTML = '<img id="vpAudioImg" src="" style="width:170px; height:170px; border-radius:16px; object-fit:cover; box-shadow:0 10px 30px rgba(229,9,20,0.4); border:2px solid #e50914; margin-bottom:10px;"><span style="color:#1db954; font-size:12px; font-weight:bold;">🎵 NOW PLAYING AUDIO</span>';
+        wrap.parentNode.insertBefore(audioArt, wrap);
+    }
+
+    if (isAudio) {
+        audioArt.style.display = "flex";
+        document.getElementById("vpAudioImg").src = coverImg || "https://placeholder.com";
+        wrap.style.aspectRatio = "auto";
+        wrap.style.height = "65px";
+        document.getElementById("vpQualityBadge").innerText = "HQ AUDIO";
+        document.getElementById("vpQualityBadge").style.background = "#1db954";
+        document.getElementById("vpQualityBadge").style.color = "#000";
+    } else {
+        audioArt.style.display = "none";
+        wrap.style.aspectRatio = "16/9";
+        wrap.style.height = "auto";
+        document.getElementById("vpQualityBadge").innerText = "1080p HD";
+        document.getElementById("vpQualityBadge").style.background = "#e50914";
+        document.getElementById("vpQualityBadge").style.color = "#fff";
+    }
+
     const gMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
     if (gMatch && gMatch[1]) {
-              ifr.src = "https://" + ["drive", "google", "com"].join(".") + "/file/d/" + gMatch[1] + "/preview";
+        ifr.src = "https://" + ["drive", "google", "com"].join(".") + "/file/d/" + gMatch[1] + "/preview";
         ifr.style.display = "block";
     } else if (url.indexOf("youtube.com") !== -1 || url.indexOf("youtu.be") !== -1) {
         let ytId = "";
         if (url.indexOf("v=") !== -1) ytId = url.split("v=")[1].split("&")[0];
         else if (url.indexOf("youtu.be/") !== -1) ytId = url.split("youtu.be/")[1].split("?")[0];
-              ifr.src = "https://www." + ["youtube", "com"].join(".") + "/embed/" + ytId + "?autoplay=1";
+        ifr.src = "https://www." + ["youtube", "com"].join(".") + "/embed/" + ytId + "?autoplay=1";
         ifr.style.display = "block";
     } else {
         vid.src = url;
@@ -981,6 +1008,7 @@ function openCustomVideoPlayer(title, url) {
     }
     modal.style.display = "flex";
 }
+
 
 function closeCustomVideoPlayer() {
     const modal = document.getElementById("customVideoModal");
