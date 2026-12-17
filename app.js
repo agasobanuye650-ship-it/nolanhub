@@ -195,10 +195,17 @@ function adminLogin() {
 }
 
 function loadAllData() {
+    const cachedMedia = JSON.parse(localStorage.getItem("nolanCacheMedia") || "null");
+    if (cachedMedia && cachedMedia.length) {
+        allMedia = cachedMedia;
+        renderTop10();
+        renderMedia();
+    }
     fetch(BASE_URL + "/media.json")
         .then(function(r) { return r.json(); })
         .then(function(data) {
             allMedia = data ? Object.keys(data).map(function(k) { return Object.assign({ id: k }, data[k]); }).reverse() : [];
+            try { localStorage.setItem("nolanCacheMedia", JSON.stringify(allMedia)); } catch(e) {}
             renderTop10();
             renderMedia();
         });
