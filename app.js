@@ -603,11 +603,6 @@ let currentBoomSongId = null;
     incrementView(id);
     openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link);
 }
-    }).catch(function() {
-        window.open(song.link, "_blank");
-    });
-}
-
 function toggleBoomPlay() {
     const audio = document.getElementById("mainAudioElement");
     const btn = document.getElementById("boomPlayPauseBtn");
