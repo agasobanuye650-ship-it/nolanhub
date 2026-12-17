@@ -288,9 +288,9 @@ function getCategoryLabel(type) {
         action: "🔥 ACTION", series: "📺 SERIES", comedy: "😂 COMEDY",
         scifi: "🚀 SCI-FI", horror: "👻 HORROR", romance: "❤️ ROMANCE",
         animation: "🎨 ANIMATION", movie: "🎬 FILIME", music: "🎵 INDIRIMBO"
-    };
-    return labels[type] || "🎬 FILIME";
-}
+ <button class="cat-btn active" onclick="filterNews('all', this)">📰 All</button>
+<button class="cat-btn" onclick="filterNews('showbiz_rw', this)">🇷🇼 Rwandan Showbiz</button>
+<button class="cat-btn" onclick="filterNews('foreign_ent', this)">🌍 International News</button>
 
 function renderTop10() {
     const container = document.getElementById("top10Container");
