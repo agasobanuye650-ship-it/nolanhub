@@ -1061,6 +1061,29 @@ function toggleVpFullscreen() {
     if (wrap.requestFullscreen) wrap.requestFullscreen();
     else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
 }
+function vpToggleAudioPlay() {
+    const aud = document.getElementById("vpNativeAudio");
+    const btn = document.getElementById("vpBigPlayBtn");
+    if (!aud) return;
+    if (aud.paused) {
+        aud.play();
+        if (btn) btn.innerText = "⏸";
+    } else {
+        aud.pause();
+        if (btn) btn.innerText = "▶";
+    }
+}
+
+function vpNavSong(dir) {
+    const songs = allMedia.filter(function(m) { return (m.type || "").indexOf("music") === 0; });
+    if (!songs.length) return;
+    const curTitle = document.getElementById("vpTitle").innerText;
+    let idx = songs.findIndex(function(s) { return curTitle.indexOf(s.title) !== -1; });
+    idx = (idx + dir + songs.length) % songs.length;
+    const nextSong = songs[idx];
+    incrementView(nextSong.id);
+    openCustomVideoPlayer("🎵 " + nextSong.title + " - " + nextSong.creator, nextSong.link, nextSong.image, true);
+}
 
 initUser();
 loadAllData();
