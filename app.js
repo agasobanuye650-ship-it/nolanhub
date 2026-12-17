@@ -577,7 +577,7 @@ function openSingleSong(id) {
     document.getElementById("ssPlayAudioBtn").onclick = function() {
         closeModal("singleSongModal");
         incrementView(song.id);
-        openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link);
+        openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link, song.image, true);
     };
     document.getElementById("ssDownloadMp3Btn").href = song.link || "#";
     document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
@@ -601,7 +601,7 @@ let currentBoomSongId = null;
     const song = allMedia.find(function(m) { return m.id === id; });
     if (!song) return;
     incrementView(id);
-    openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link);
+  openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link, song.image, true);
 }
 function toggleBoomPlay() {
     const audio = document.getElementById("mainAudioElement");
