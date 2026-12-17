@@ -969,6 +969,69 @@ function openUsersModal() {
             }).join("");
         });
 }
+function openCustomVideoPlayer(title, url) {
+    if (!url || url === "#") return alert("Link ya video ntirashyirwaho!");
+    const modal = document.getElementById("customVideoModal");
+    const vid = document.getElementById("vpNativeVideo");
+    const ifr = document.getElementById("vpIframe");
+    document.getElementById("vpTitle").innerText = title || "NolanHub Video";
+
+    vid.pause();
+    vid.style.display = "none";
+    ifr.style.display = "none";
+    ifr.src = "";
+
+    const gMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+    if (gMatch && gMatch[1]) {
+        ifr.src = "https://google.com" + gMatch[1] + "/preview";
+        ifr.style.display = "block";
+    } else if (url.indexOf("youtube.com") !== -1 || url.indexOf("youtu.be") !== -1) {
+        let ytId = "";
+        if (url.indexOf("v=") !== -1) ytId = url.split("v=")[1].split("&")[0];
+        else if (url.indexOf("youtu.be/") !== -1) ytId = url.split("youtu.be/")[1].split("?")[0];
+        ifr.src = "https://youtube.com" + ytId + "?autoplay=1";
+        ifr.style.display = "block";
+    } else {
+        vid.src = url;
+        vid.style.display = "block";
+        vid.play();
+    }
+    modal.style.display = "flex";
+}
+
+function closeCustomVideoPlayer() {
+    const modal = document.getElementById("customVideoModal");
+    const vid = document.getElementById("vpNativeVideo");
+    const ifr = document.getElementById("vpIframe");
+    vid.pause();
+    vid.src = "";
+    ifr.src = "";
+    modal.style.display = "none";
+}
+
+function toggleVpQualityMenu() {
+    const m = document.getElementById("vpQualityMenu");
+    m.style.display = m.style.display === "block" ? "none" : "block";
+}
+
+function setVpQuality(q) {
+    document.getElementById("vpQualityBadge").innerText = q;
+    document.getElementById("vpQualityMenu").style.display = "none";
+}
+
+function toggleVpCC() {
+    const cc = document.getElementById("vpSubtitleOverlay");
+    const btn = document.getElementById("vpCCBtn");
+    const active = cc.style.display === "block";
+    cc.style.display = active ? "none" : "block";
+    btn.style.color = active ? "#9ca3af" : "#1db954";
+}
+
+function toggleVpFullscreen() {
+    const wrap = document.getElementById("vpFrameWrap");
+    if (wrap.requestFullscreen) wrap.requestFullscreen();
+    else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
+}
 
 initUser();
 loadAllData();
