@@ -211,7 +211,27 @@
 
     <div id="mainApp">
         <header>
-            <div class="logo">Nolan<span>Hub</span></div>
+                  <div class="logo" style="display:flex; align-items:center; gap:10px; text-decoration:none; cursor:pointer;" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+                <path d="M8 5.5C8 3.5 10.2 2.3 11.9 3.4L34.5 17.9C36.1 18.9 36.1 21.1 34.5 22.1L11.9 36.6C10.2 37.7 8 36.5 8 34.5V5.5Z" stroke="url(#nolanRedGrad)" stroke-width="5" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="nolanRedGrad" x1="8" y1="4" x2="35" y2="36" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ff3b30"/>
+                        <stop offset="65%" stop-color="#e50914"/>
+                        <stop offset="100%" stop-color="#ffffff"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div style="display:flex; flex-direction:column; line-height:1.1;">
+                <div style="font-size:23px; font-weight:900; letter-spacing:-0.5px;">
+                    <span style="color:#ffffff;">Nolan</span><span style="color:#e50914;">Hub</span>
+                </div>
+                <div style="font-size:10.5px; color:#d1d5db; font-weight:500; letter-spacing:0.3px; margin-top:2px;">
+                    Movies • Series • Music • News
+                </div>
+            </div>
+        </div>
+
             <div class="nav-controls">
           <input type="text" id="searchInput" class="search-bar" placeholder="Shaka filime cyangwa indirimbo..." oninput="renderMedia()">
               <div class="user-badge" id="userBadge" onclick="logoutUser()" style="cursor:pointer;"></div>
