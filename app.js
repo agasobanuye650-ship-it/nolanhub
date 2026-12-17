@@ -139,8 +139,20 @@ function initUser() {
         const cName = document.getElementById("commentName");
         if (cName && !cName.value) cName.value = currentUser.name;
     } else {
-        if (gate) gate.style.display = "flex";
-        if (main) main.style.display = "none";
+        } else {
+            if (gate) gate.style.display = "none";
+            if (main) main.style.display = "block";
+            const badge = document.getElementById("userBadge");
+            if (badge) {
+                badge.style.display = "inline-block";
+                badge.innerText = "👤 Sign In";
+                badge.onclick = function() {
+                    if (gate) gate.style.display = "flex";
+                    if (main) main.style.display = "none";
+                };
+            }
+        }
+
     }
 }
 
