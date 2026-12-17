@@ -9,7 +9,6 @@ let currentMusicCategory = "all";
 let currentInterpreter = "all";
 let isAdmin = false;
 let currentUser = JSON.parse(localStorage.getItem("nolanUser")) || JSON.parse(sessionStorage.getItem("nolanUser")) || null;
-
 function showAuthMsg(msg, isOk) {
     const err = document.getElementById("authErr");
     const ok = document.getElementById("authOk");
