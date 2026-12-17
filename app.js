@@ -988,6 +988,8 @@ function openCustomVideoPlayer(title, url, coverImg, isAudio) {
         audioArt.style.display = "none";
         wrap.style.aspectRatio = "16/9";
         wrap.style.height = "auto";
+                 wrap.style.overflow = "hidden";
+     ifr.style.cssText = "width:100%; height:100%; margin-top:0; border:none; display:block;";
         document.getElementById("vpQualityBadge").innerText = "1080p HD";
         document.getElementById("vpQualityBadge").style.background = "#e50914";
         document.getElementById("vpQualityBadge").style.color = "#fff";
