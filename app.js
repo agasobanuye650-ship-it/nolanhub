@@ -139,20 +139,8 @@ function initUser() {
         const cName = document.getElementById("commentName");
         if (cName && !cName.value) cName.value = currentUser.name;
     } else {
-        } else {
-            if (gate) gate.style.display = "none";
-            if (main) main.style.display = "block";
-            const badge = document.getElementById("userBadge");
-            if (badge) {
-                badge.style.display = "inline-block";
-                badge.innerText = "👤 Sign In";
-                badge.onclick = function() {
-                    if (gate) gate.style.display = "flex";
-                    if (main) main.style.display = "none";
-                };
-            }
-        }
-
+        if (gate) gate.style.display = "flex";
+        if (main) main.style.display = "none";
     }
 }
 
@@ -207,17 +195,10 @@ function adminLogin() {
 }
 
 function loadAllData() {
-    const cachedMedia = JSON.parse(localStorage.getItem("nolanCacheMedia") || "null");
-    if (cachedMedia && cachedMedia.length) {
-        allMedia = cachedMedia;
-        renderTop10();
-        renderMedia();
-    }
     fetch(BASE_URL + "/media.json")
         .then(function(r) { return r.json(); })
         .then(function(data) {
             allMedia = data ? Object.keys(data).map(function(k) { return Object.assign({ id: k }, data[k]); }).reverse() : [];
-            try { localStorage.setItem("nolanCacheMedia", JSON.stringify(allMedia)); } catch(e) {}
             renderTop10();
             renderMedia();
         });
@@ -489,7 +470,7 @@ function renderMedia() {
                         <div class="card-title" onclick="openSingleSong('${m.id}')" style="cursor:pointer;">${m.title}</div>
                         <div class="card-sub">${m.creator} • 🎧 ${m.views || 0}</div>
                         <div class="card-actions">
-                        <button class="btn-action btn-play" onclick="openSingleSong('${m.id}')">▶ Listen / Watch</button>
+                            <button class="btn-action btn-play" onclick="playBoomSong('${m.id}')">▶ Umva</button>
                             <button class="btn-action btn-download" onclick="openSingleSong('${m.id}')">📄 Options</button>
                             ${delBtn}
                         </div></div></div>`;
@@ -992,7 +973,7 @@ function openCustomVideoPlayer(title, url, coverImg, isAudio) {
         wrap.parentNode.insertBefore(audioArt, wrap);
     }
 
-    let nativeAudio = document.getElementById("vpNativeAudio");
+     let nativeAudio = document.getElementById("vpNativeAudio");
     if (!nativeAudio) {
         nativeAudio = document.createElement("audio");
         nativeAudio.id = "vpNativeAudio";
@@ -1018,14 +999,10 @@ function openCustomVideoPlayer(title, url, coverImg, isAudio) {
         nativeAudio.play().catch(function() {});
         modal.style.display = "flex";
         return;
-
-
 } else {
         audioArt.style.display = "none";
         wrap.style.aspectRatio = "16/9";
         wrap.style.height = "auto";
-                 wrap.style.overflow = "hidden";
-     ifr.style.cssText = "width:100%; height:100%; margin-top:0; border:none; display:block;";
         document.getElementById("vpQualityBadge").innerText = "1080p HD";
         document.getElementById("vpQualityBadge").style.background = "#e50914";
         document.getElementById("vpQualityBadge").style.color = "#fff";
