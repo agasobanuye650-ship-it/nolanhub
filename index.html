@@ -860,7 +860,7 @@
             </div>
         </div>
     </div>
-        <!-- Mobile App Bottom Navigation Bar (5 Tabs: Home, Movies, Series, Music, Ent. News) -->
+           <!-- Mobile App Bottom Navigation Bar (5 Tabs: Home, Movies, Series, Music, Ent. News) -->
     <nav id="mobileBottomNav" style="display:none;">
         <div class="mb-nav-item active" onclick="mbNavAction('home', this)">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
@@ -930,27 +930,27 @@
 
     <script>
       (function() {
-        const hdr = document.querySelector("header");
+        var hdr = document.querySelector("header");
         if (hdr && !document.getElementById("mbTopActions")) {
-          const box = document.createElement("div");
+          var box = document.createElement("div");
           box.id = "mbTopActions";
-          box.style.cssText = "display:flex; align-items:center; gap:8px; margin-left:auto;";
+          box.style.cssText = "display:flex; align-items:center; gap:8px;";
 
-          const sBtn = document.createElement("button");
+          var sBtn = document.createElement("button");
           sBtn.id = "mbSearchToggle";
           sBtn.innerHTML = "🔍";
           sBtn.style.cssText = "background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;display:" + (window.innerWidth <= 768 ? "inline-flex" : "none") + ";align-items:center;justify-content:center;";
           sBtn.onclick = function() {
-            const inp = document.getElementById("searchInput");
+            var inp = document.getElementById("searchInput");
             if (inp) { inp.classList.toggle("mb-open"); inp.focus(); }
           };
 
-          const pBtn = document.createElement("button");
+          var pBtn = document.createElement("button");
           pBtn.id = "mbProfileTopBtn";
           pBtn.innerHTML = "👤";
-          pBtn.title = "Profile & Account";
-          pBtn.style.cssText = "background:rgba(229,9,20,0.18);border:1px solid #e50914;color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;";
-          pBtn.onclick = openProfileModal;
+          pBtn.title = "Profile & Log Out";
+          pBtn.style.cssText = "background:rgba(229,9,20,0.2);border:1px solid #e50914;color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;";
+          pBtn.onclick = function() { openProfileModal(); };
 
           box.appendChild(sBtn);
           box.appendChild(pBtn);
@@ -958,11 +958,12 @@
         }
 
         window.openProfileModal = function() {
-          const u = (typeof currentUser !== "undefined" && currentUser) ? currentUser : JSON.parse(localStorage.getItem("nolanUser") || "null");
-          const nameEl = document.getElementById("profModalName");
-          const contactEl = document.getElementById("profModalContact");
-          const minsEl = document.getElementById("profModalMins");
-          const authBtn = document.getElementById("profAuthBtn");
+          var u = null;
+          try { u = (typeof currentUser !== "undefined" && currentUser) ? currentUser : JSON.parse(localStorage.getItem("nolanUser") || sessionStorage.getItem("nolanUser") || "null"); } catch(e) {}
+          var nameEl = document.getElementById("profModalName");
+          var contactEl = document.getElementById("profModalContact");
+          var minsEl = document.getElementById("profModalMins");
+          var authBtn = document.getElementById("profAuthBtn");
 
           if (u && u.name) {
             nameEl.innerText = u.name;
@@ -981,34 +982,33 @@
         };
 
         window.handleProfileAuthBtn = function() {
-          const u = (typeof currentUser !== "undefined" && currentUser) ? currentUser : JSON.parse(localStorage.getItem("nolanUser") || "null");
-          closeModal("profileModal");
+          var u = null;
+          try { u = (typeof currentUser !== "undefined" && currentUser) ? currentUser : JSON.parse(localStorage.getItem("nolanUser") || sessionStorage.getItem("nolanUser") || "null"); } catch(e) {}
+          if (typeof closeModal === "function") closeModal("profileModal");
+          else document.getElementById("profileModal").style.display = "none";
+
           if (u && u.name) {
             if (typeof logoutUser === "function") logoutUser();
+            else {
+              localStorage.removeItem("nolanUser");
+              sessionStorage.removeItem("nolanUser");
+              location.reload();
+            }
           } else {
-            const g = document.getElementById("authGate");
-            const m = document.getElementById("mainApp");
+            var g = document.getElementById("authGate");
+            var m = document.getElementById("mainApp");
             if (g) g.style.display = "flex";
             if (m) m.style.display = "none";
           }
         };
 
-        const mainApp = document.getElementById("mainApp");
+        var mainApp = document.getElementById("mainApp");
         if (mainApp && !document.getElementById("mbMobileHero")) {
-          const hero = document.createElement("div");
+          var hero = document.createElement("div");
           hero.id = "mbMobileHero";
           hero.style.display = "none";
           hero.innerHTML = '<div style="font-size:11px;color:#f59e0b;font-weight:800;margin-bottom:4px;">★ 8.8 • FEATURED</div><h2 id="mbHeroTitle" style="font-size:22px;font-weight:900;color:#fff;margin-bottom:8px;">Trending on NolanHub</h2><button id="mbHeroBtn" style="background:#e50914;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-weight:800;font-size:13px;width:fit-content;cursor:pointer;">Watch Now ▶</button>';
-          const firstCont = mainApp.querySelector(".container");
-          if (firstCont) mainApp.insertBefore(hero, firstCont);
-        }
+          var firstCont = mainApp.querySelector(".container");
 
-        function scrollToSectionExact(el) {
-          if (!el) return;
-          const topPos = el.getBoundingClientRect().top + window.pageYOffset - 75;
-          window.scrollTo({ top: topPos, behavior: "smooth" });
-        }
-
-        window.mbNavAction = function(tab, el) {
 </body>
 </html>
