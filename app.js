@@ -470,7 +470,7 @@ function renderMedia() {
                         <div class="card-title" onclick="openSingleSong('${m.id}')" style="cursor:pointer;">${m.title}</div>
                         <div class="card-sub">${m.creator} • 🎧 ${m.views || 0}</div>
                         <div class="card-actions">
-                            <button class="btn-action btn-play" onclick="playBoomSong('${m.id}')">▶ Umva</button>
+                        <button class="btn-action btn-play" onclick="openSingleSong('${m.id}')">▶ Listen / Watch</button>
                             <button class="btn-action btn-download" onclick="openSingleSong('${m.id}')">📄 Options</button>
                             ${delBtn}
                         </div></div></div>`;
