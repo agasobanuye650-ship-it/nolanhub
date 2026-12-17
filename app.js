@@ -983,13 +983,13 @@ function openCustomVideoPlayer(title, url) {
 
     const gMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
     if (gMatch && gMatch[1]) {
-        ifr.src = "https://drive." + "https://google.com" + gMatch[1] + "/preview";
+              ifr.src = "https://" + ["drive", "google", "com"].join(".") + "/file/d/" + gMatch[1] + "/preview";
         ifr.style.display = "block";
     } else if (url.indexOf("youtube.com") !== -1 || url.indexOf("youtu.be") !== -1) {
         let ytId = "";
         if (url.indexOf("v=") !== -1) ytId = url.split("v=")[1].split("&")[0];
         else if (url.indexOf("youtu.be/") !== -1) ytId = url.split("youtu.be/")[1].split("?")[0];
-        ifr.src = "https://youtube.com" + ytId + "?autoplay=1";
+              ifr.src = "https://www." + ["youtube", "com"].join(".") + "/embed/" + ytId + "?autoplay=1";
         ifr.style.display = "block";
     } else {
         vid.src = url;
