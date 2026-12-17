@@ -577,16 +577,19 @@ function openSingleSong(id) {
 
     document.getElementById("ssPlayAudioBtn").onclick = function() {
         closeModal("singleSongModal");
-        playBoomSong(song.id);
+        incrementView(song.id);
+        openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link);
     };
     document.getElementById("ssDownloadMp3Btn").href = song.link || "#";
     document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
 
     const vidUrl = song.videoLink || song.link;
     document.getElementById("ssWatchVideoBtn").onclick = function() {
+        closeModal("singleSongModal");
         incrementView(song.id);
-        window.open(vidUrl, "_blank");
+        openCustomVideoPlayer("🎬 " + song.title + " - " + song.creator, vidUrl);
     };
+
     document.getElementById("ssDownloadMp4Btn").href = vidUrl || "#";
     document.getElementById("ssDownloadMp4Btn").onclick = function() { incrementView(song.id); };
 
