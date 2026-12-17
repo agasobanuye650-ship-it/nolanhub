@@ -970,7 +970,7 @@ function openCustomVideoPlayer(title, url, coverImg, isAudio) {
         audioArt = document.createElement("div");
         audioArt.id = "vpAudioCoverBox";
         audioArt.style.cssText = "display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px 15px 10px; background:radial-gradient(circle, #1f2433 0%, #0b0c10 100%);";
-        audioArt.innerHTML = '<img id="vpAudioImg" src="" style="width:170px; height:170px; border-radius:16px; object-fit:cover; box-shadow:0 10px 30px rgba(229,9,20,0.4); border:2px solid #e50914; margin-bottom:10px;"><span style="color:#1db954; font-size:12px; font-weight:bold;">🎵 NOW PLAYING AUDIO</span>';
+               audioArt.innerHTML = '<img id="vpAudioImg" src="" style="width:165px; height:165px; border-radius:16px; object-fit:cover; box-shadow:0 10px 30px rgba(229,9,20,0.4); border:2px solid #e50914; margin-bottom:10px;"><span style="color:#1db954; font-size:12px; font-weight:bold; margin-bottom:12px;">🎵 NOW PLAYING AUDIO</span><div style="display:flex; align-items:center; gap:18px; margin-bottom:6px;"><button onclick="vpNavSong(-1)" style="background:#1f222e; color:#fff; border:1px solid #333; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:16px;">⏮</button><button onclick="vpToggleAudioPlay()" id="vpBigPlayBtn" style="background:#e50914; color:#fff; border:none; width:50px; height:50px; border-radius:50%; cursor:pointer; font-size:20px; box-shadow:0 4px 15px rgba(229,9,20,0.6);">⏸</button><button onclick="vpNavSong(1)" style="background:#1f222e; color:#fff; border:1px solid #333; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:16px;">⏭</button></div>';
         wrap.parentNode.insertBefore(audioArt, wrap);
     }
 
