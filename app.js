@@ -574,22 +574,21 @@ function openSingleSong(id) {
     document.getElementById("ssArtist").innerText = song.creator;
     document.getElementById("ssGenre").innerText = getMusicLabel(song.type);
 
+      const mediaUrl = song.videoLink || song.link;
     document.getElementById("ssPlayAudioBtn").onclick = function() {
         closeModal("singleSongModal");
         incrementView(song.id);
-        openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, song.link, song.image, true);
+        openCustomVideoPlayer("🎵 " + song.title + " - " + song.creator, mediaUrl, song.image, true);
     };
-    document.getElementById("ssDownloadMp3Btn").href = song.link || "#";
+    document.getElementById("ssDownloadMp3Btn").href = mediaUrl || "#";
     document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
 
-    const vidUrl = song.videoLink || song.link;
     document.getElementById("ssWatchVideoBtn").onclick = function() {
         closeModal("singleSongModal");
         incrementView(song.id);
-        openCustomVideoPlayer("🎬 " + song.title + " - " + song.creator, vidUrl);
+        openCustomVideoPlayer("🎬 " + song.title + " - " + song.creator, mediaUrl, song.image, false);
     };
-
-    document.getElementById("ssDownloadMp4Btn").href = vidUrl || "#";
+    document.getElementById("ssDownloadMp4Btn").href = mediaUrl || "#";
     document.getElementById("ssDownloadMp4Btn").onclick = function() { incrementView(song.id); };
 
     modal.style.display = "flex";
