@@ -1,131 +1,45 @@
 <!DOCTYPE html>
 <html lang="rw">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NolanHub - Filime Zisobanuye, Indirimbo & Amakuru</title>
-    <style>
-        :root { --bg-dark: #0b0c10; --bg-card: #161822; --primary: #e50914; --accent: #1db954; --text-main: #ffffff; --text-muted: #9ca3af; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg-dark); color: var(--text-main); padding-bottom: 90px; }
-        #authGate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0b0c10; z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 15px; }
-        .auth-box { background: var(--bg-card); padding: 28px; border-radius: 12px; width: 100%; max-width: 380px; border: 1px solid #262936; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
-        .auth-logo { text-align: center; font-size: 28px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
-        .auth-logo span { color: var(--text-main); }
-        .auth-sub { text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
-        .auth-error { color: #ff5252; font-size: 13px; text-align: center; margin-bottom: 10px; min-height: 18px; }
-        .auth-input { width: 100%; padding: 11px; margin-bottom: 12px; border-radius: 6px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; font-size: 14px; }
-        .auth-input:focus { border-color: var(--primary); }
-        .auth-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; }
-        .auth-switch { text-align: center; margin-top: 16px; font-size: 13px; color: var(--text-muted); cursor: pointer; }
-        .auth-switch span { color: var(--accent); font-weight: bold; text-decoration: underline; }
-        #mainApp { display: none; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background-color: rgba(11, 12, 16, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #262936; flex-wrap: wrap; gap: 8px; }
-        .logo { font-size: 24px; font-weight: 800; color: var(--primary); }
-        .logo span { color: var(--text-main); }
-        .nav-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-        .search-bar { padding: 8px 12px; border-radius: 20px; border: 1px solid #333; background: var(--bg-card); color: white; outline: none; width: 160px; font-size: 13px; }
-        .user-badge { background-color: #1f2937; color: #34d399; border: 1px solid #059669; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; display: inline-block; }
-        .btn-admin { display: none; background-color: #262936; color: var(--text-muted); border: 1px solid #383c4e; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    <header style="display:flex; justify-content:space-between; align-items:center; padding:12px 4%; background:rgba(8,9,12,0.96); border-bottom:1px solid #1f222e; position:sticky; top:0; z-index:900; gap:12px; flex-wrap:wrap;">
+        <!-- NolanHub Clapperboard Logo -->
+        <div class="logo" style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
+                <path d="M6 15L40 8L42 15L8 22L6 15Z" fill="#e50914"/>
+                <path d="M12 13.8L17 12.8L15 19.5L10 20.5L12 13.8Z" fill="#ffffff"/>
+                <path d="M23 11.5L28 10.5L26 17.2L21 18.2L23 11.5Z" fill="#ffffff"/>
+                <path d="M34 9.2L39 8.2L37 14.9L32 15.9L34 9.2Z" fill="#ffffff"/>
+                <rect x="7" y="21" width="35" height="21" rx="4" fill="#e50914"/>
+                <circle cx="24.5" cy="31.5" r="7.5" fill="#0b0c10"/>
+                <polygon points="22.5,28 28.5,31.5 22.5,35" fill="#ffffff"/>
+            </svg>
+            <div style="display:flex; flex-direction:column; line-height:1.05;">
+                <div style="font-size:22px; font-weight:900; letter-spacing:-0.5px;">
+                    <span style="color:#ffffff;">Nolan</span><span style="color:#e50914;">Hub</span>
+                </div>
+                <div style="font-size:9px; color:#d1d5db; font-weight:700; letter-spacing:1.8px; margin-top:3px;">
+                    ENTERTAINMENT HUB
+                </div>
+            </div>
+        </div>
 
-        .btn-upload, .btn-news, .btn-users { color: white; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; display: none; font-size: 12px; }
-        .btn-upload { background-color: var(--primary); }
-        .btn-news { background-color: #2563eb; }
-        .btn-users { background-color: #d97706; }
-        .hero { background: linear-gradient(to right, rgba(11,12,16,0.95), rgba(11,12,16,0.6)), #161822; padding: 40px 5%; margin-bottom: 20px; border-bottom: 1px solid #1f222e; }
-        .hero h1 { font-size: 26px; margin-bottom: 8px; }
-        .hero p { color: var(--text-muted); max-width: 540px; line-height: 1.5; font-size: 14px; }
-        .tabs { display: flex; gap: 8px; padding: 0 5%; margin-bottom: 20px; overflow-x: auto; }
-        .tab-btn { background: var(--bg-card); color: var(--text-main); border: 1px solid #2a2d3d; padding: 8px 16px; border-radius: 25px; cursor: pointer; font-weight: 600; white-space: nowrap; font-size: 13px; }
-        .tab-btn.active { background: var(--primary); border-color: var(--primary); }
-        .container { padding: 0 5%; margin-bottom: 35px; }
-        .section-title { font-size: 19px; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 10px; }
-        .top10-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; }
-        .top10-card { min-width: 155px; background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; position: relative; overflow: hidden; cursor: pointer; }
-        .rank-badge { position: absolute; top: 8px; left: 8px; background: var(--primary); color: white; font-weight: 900; font-size: 13px; padding: 3px 8px; border-radius: 6px; }
-        .top10-poster { height: 140px; background: #1f222e; display: flex; align-items: center; justify-content: center; font-size: 36px; }
-        .top10-poster img { width: 100%; height: 100%; object-fit: cover; }
-        .top10-info { padding: 8px; }
-        .top10-title { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-                .interp-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; }
-        .interp-card { min-width: 115px; background: var(--bg-card); border: 1px solid #262936; border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
-        .interp-card.active { border-color: var(--primary); background: rgba(229, 9, 20, 0.12); }
-        .interp-avatar { width: 52px; height: 52px; border-radius: 50%; background: #262936; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #f59e0b; border: 2px solid #383c4e; }
-        .interp-card.active .interp-avatar { border-color: var(--primary); color: white; background: var(--primary); }
-        .interp-name { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .interp-count { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
-                .boom-player { position: fixed; bottom: 0; left: 0; width: 100%; background: #14161f; border-top: 2px solid var(--accent); padding: 10px 5%; display: none; flex-direction: column; gap: 6px; z-index: 180; box-shadow: 0 -4px 15px rgba(0,0,0,0.7); }
-        .boom-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .boom-info { display: flex; align-items: center; gap: 10px; overflow: hidden; }
-        .boom-thumb { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; background: #262936; }
-        .boom-controls { display: flex; align-items: center; gap: 10px; }
-        .boom-btn { background: #262936; color: white; border: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-        .boom-btn.play-main { background: var(--accent); color: black; width: 40px; height: 40px; font-size: 16px; font-weight: bold; }
-        .boom-progress-wrap { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
-        .boom-progress { flex: 1; accent-color: var(--accent); cursor: pointer; height: 4px; }
-        .single-song-cover { width: 180px; height: 180px; border-radius: 14px; object-fit: cover; margin: 0 auto 14px; display: block; border: 2px solid var(--accent); box-shadow: 0 8px 25px rgba(29,185,84,0.25); }
-       .song-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; } 
-                .news-hero-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 20px; }
-        .hero-main-card { position: relative; border-radius: 12px; overflow: hidden; min-height: 290px; background: #1c1f2b; cursor: pointer; border: 1px solid #262936; display: flex; flex-direction: column; justify-content: flex-end; }
-        .hero-main-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.65; transition: 0.3s; }
-        .hero-main-card:hover img { transform: scale(1.03); }
-        .hero-overlay { position: relative; z-index: 2; padding: 18px; background: linear-gradient(transparent, rgba(11,12,16,0.95)); }
-        .hero-side-col { display: flex; flex-direction: column; gap: 12px; }
-        .hero-side-card { position: relative; border-radius: 10px; overflow: hidden; flex: 1; min-height: 138px; background: #1c1f2b; cursor: pointer; border: 1px solid #262936; display: flex; flex-direction: column; justify-content: flex-end; }
-        .hero-side-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
-        .mag-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
-        .latest-news-list { display: flex; flex-direction: column; gap: 12px; }
-        .latest-news-item { display: flex; gap: 12px; background: var(--bg-card); border: 1px solid #262936; border-radius: 10px; padding: 10px; cursor: pointer; transition: 0.2s; }
-        .latest-news-item:hover { border-color: #f59e0b; }
-        .latest-thumb { width: 110px; height: 82px; border-radius: 8px; object-fit: cover; background: #262936; flex-shrink: 0; }
-        .popular-sidebar { background: var(--bg-card); border: 1px solid #262936; border-radius: 10px; padding: 14px; }
-        .pop-item { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #262936; cursor: pointer; }
-        .pop-item:last-child { border-bottom: none; }
-        .pop-rank { font-size: 18px; font-weight: 800; color: #f59e0b; min-width: 24px; }
-        .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-        .share-btn { padding: 7px 12px; border-radius: 6px; border: none; font-size: 12px; font-weight: bold; cursor: pointer; color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
-        @media (max-width: 768px) {
-            .news-hero-grid, .mag-layout { grid-template-columns: 1fr; }
-            .hero-main-card { min-height: 230px; }
-        }
+        <!-- Expandable Search Bar (Hidden until Search Icon is clicked) -->
+        <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Search movies, series or songs..." style="display:none; flex:1; max-width:360px; background:#141722; border:1px solid #2e3346; color:#fff; padding:9px 15px; border-radius:25px; outline:none;">
 
-        .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
-        .card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid #262936; }
-        .card-poster { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 44px; background: linear-gradient(135deg, #1f222e, #2a2d3d); overflow: hidden; }
-        .card-poster img { width: 100%; height: 100%; object-fit: cover; }
-        .card-body { padding: 12px; }
-        .badge { display: inline-block; padding: 3px 7px; font-size: 10px; border-radius: 4px; font-weight: 700; margin-bottom: 6px; }
-        .badge.movie { background: rgba(229, 9, 20, 0.2); color: #ff5252; }
-        .badge.music { background: rgba(29, 185, 84, 0.2); color: #1db954; }
-        .card-title { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
-        .card-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
-        .card-actions { display: flex; gap: 6px; }
-        .btn-action { flex: 1; padding: 8px; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; text-align: center; text-decoration: none; }
-        .btn-play { background: var(--text-main); color: var(--bg-dark); }
-        .btn-download { background: #2a2d3d; color: white; }
-        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-        .news-card { background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
-        .news-date { font-size: 11px; color: #60a5fa; font-weight: 700; margin-bottom: 5px; }
-        .news-title { font-size: 16px; font-weight: bold; margin-bottom: 6px; }
-        .news-body { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; }
-        .comments-box { background: var(--bg-card); border-radius: 10px; border: 1px solid #262936; padding: 16px; max-width: 700px; }
-        .comment-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-        .comment-form input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; }
-        .comment-item { border-top: 1px solid #262936; padding: 10px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .comment-author { font-weight: bold; font-size: 13px; color: #f3f4f6; }
-        .comment-text { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 200; padding: 15px; }
-        .modal-content { background: var(--bg-card); padding: 20px; border-radius: 10px; width: 100%; max-width: 420px; border: 1px solid #333; max-height: 85vh; overflow-y: auto; }
-        .modal-content h2 { margin-bottom: 14px; font-size: 18px; }
-        .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; margin-bottom: 4px; font-size: 12px; color: var(--text-muted); }
-        .form-group input, .form-group select { width: 100%; padding: 9px; border-radius: 5px; border: 1px solid #333; background: var(--bg-dark); color: white; outline: none; }
-        .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-        .btn-save { background: var(--primary); color: white; }
-        .player-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #14161f; border-top: 1px solid #2a2d3d; padding: 12px 5%; display: none; justify-content: space-between; align-items: center; z-index: 150; }
-        .user-row { border-bottom: 1px solid #262936; padding: 9px 0; font-size: 13px; display: flex; justify-content: space-between; }
-    </style>
-</head>
+        <!-- Right Side: Search Icon, User Profile & Admin Buttons -->
+        <div style="display:flex; align-items:center; gap:8px; margin-left:auto; flex-wrap:wrap;">
+            <button id="headerSearchBtn" onclick="toggleHeaderSearch()" title="Search" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); color:#fff; width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+
+            <div class="user-badge" id="userBadge" onclick="openProfileModal()" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:20px; background:rgba(29,185,84,0.12); border:1px solid rgba(29,185,84,0.4); color:#34d399; font-weight:700; font-size:13px;">👤 Profile</div>
+
+            <button class="btn-admin" id="adminLoginBtn" onclick="adminLogin()" style="display:none;">Admin</button>
+            <button class="btn-admin" id="uploadBtn" style="display:none; background:#e50914;" onclick="openModal('uploadModal')">+ Movie / Song</button>
+            <button class="btn-admin" id="newsBtn" style="display:none; background:#2563eb;" onclick="openModal('newsModal')">+ News</button>
+            <button class="btn-admin" id="usersBtn" style="display:none; background:#d97706;" onclick="openUsersModal()">👥 Users</button>
+        </div>
+    </header>
+
 <body>
      <div id="authGate" style="position:fixed;inset:0;background:#070b14;z-index:9999;overflow-y:auto;display:flex;flex-direction:column;">
         <div style="position:relative;height:230px;background:linear-gradient(to bottom,rgba(7,11,20,0.3),#070b14),url('https://unsplash.com') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;">
