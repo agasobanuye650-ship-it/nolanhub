@@ -530,7 +530,7 @@ function renderMedia() {
             }).join("");
         }
     }
-}
+
 
 let activeSeriesTitle = "";
 let activeSeason = "";
