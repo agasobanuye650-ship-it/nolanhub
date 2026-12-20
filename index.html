@@ -840,10 +840,6 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
             <span>Ent. News</span>
         </div>
-        <div class="mb-nav-item" onclick="mbNavAction('profile', this)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>Profile</span>
-        </div>
     </nav>
     <style>
       @media (max-width: 768px) {
@@ -1005,5 +1001,48 @@
         }
       })();
 </script>
+       <script>
+      window.toggleProfileDropdown = function(e) {
+        if (e) e.stopPropagation();
+        var menu = document.getElementById("profileDropdownMenu");
+        if (!menu) return;
+        var u = null;
+        try {
+          u = (typeof currentUser !== "undefined" && currentUser) ? currentUser : JSON.parse(localStorage.getItem("nolanUser") || sessionStorage.getItem("nolanUser") || "null");
+        } catch (err) {}
+        var nameBox = document.getElementById("profDropFullName");
+        var actBtn = document.getElementById("profDropActionBtn");
+        if (u && u.name) {
+          if (nameBox) nameBox.innerText = "👤 " + u.name;
+          if (actBtn) { actBtn.innerText = "🚪 Log Out"; actBtn.style.background = "#e50914"; }
+        } else {
+          if (nameBox) nameBox.innerText = "Guest Visitor";
+          if (actBtn) { actBtn.innerText = "👤 Sign In / Sign Up"; actBtn.style.background = "#1db954"; }
+        }
+        menu.style.display = (menu.style.display === "block") ? "none" : "block";
+      };
+
+      window.handleProfileDropdownAction = function() {
+        var u = null;
+        try {
+          u = (typeof currentUser !== "undefined" && currentUser) ? currentUser : JSON.parse(localStorage.getItem("nolanUser") || sessionStorage.getItem("nolanUser") || "null");
+        } catch (err) {}
+        if (u && u.name) {
+          if (typeof logoutUser === "function") logoutUser();
+          else { localStorage.removeItem("nolanUser"); sessionStorage.removeItem("nolanUser"); location.reload(); }
+        } else {
+          var g = document.getElementById("authGate");
+          var m = document.getElementById("mainApp");
+          if (g) g.style.display = "flex";
+          if (m) m.style.display = "none";
+        }
+      };
+
+      document.addEventListener("click", function() {
+        var menu = document.getElementById("profileDropdownMenu");
+        if (menu) menu.style.display = "none";
+      });
+    </script>
+
 </body>
 </html>
