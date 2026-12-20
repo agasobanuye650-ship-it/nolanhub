@@ -178,6 +178,14 @@
                     </div>
                 </div>
             </div>
+        <!-- PC Top Navigation Links (Visible on PC, Hidden on Phone) -->
+        <nav id="pcTopNav" style="display:flex; align-items:center; gap:18px; margin-left:20px;">
+            <a href="javascript:void(0)" class="pc-nav-link active" onclick="mbNavAction('home', this)">Home</a>
+            <a href="javascript:void(0)" class="pc-nav-link" onclick="mbNavAction('movies', this)">Movies</a>
+            <a href="javascript:void(0)" class="pc-nav-link" onclick="mbNavAction('series', this)">Series</a>
+            <a href="javascript:void(0)" class="pc-nav-link" onclick="mbNavAction('music', this)">Music</a>
+            <a href="javascript:void(0)" class="pc-nav-link" onclick="mbNavAction('news', this)">Ent. News</a>
+        </nav>
 
             <!-- Expandable Search Bar (Hidden until Search Icon is clicked) -->
             <input type="text" id="searchInput" oninput="renderMedia()" placeholder="Search movies, series or songs..." style="display:none; flex:1; max-width:360px; background:#141722; border:1px solid #2e3346; color:#fff; padding:9px 15px; border-radius:25px; outline:none;">
