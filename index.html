@@ -1226,6 +1226,141 @@
         }, 6000);
       })();
     </script>
+    <style>
+      #mbMobileHero { display: none !important; }
+      .big-hero {
+        position: relative !important;
+        width: 92% !important;
+        max-width: 1300px !important;
+        height: 430px !important;
+        margin: 18px auto 26px !important;
+        border-radius: 18px !important;
+        overflow: hidden !important;
+        background: #141722 url('https://unsplash.com') center/cover no-repeat !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85) !important;
+        display: flex !important;
+        align-items: flex-end !important;
+      }
+      .big-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(8,9,12,0.96) 0%, rgba(8,9,12,0.72) 48%, rgba(8,9,12,0.15) 100%),
+                    linear-gradient(0deg, rgba(8,9,12,0.98) 0%, rgba(8,9,12,0.2) 55%, transparent 100%);
+      }
+      .big-hero-content { position: relative; z-index: 2; padding: 36px 44px; max-width: 620px; }
+      .big-hero-badges { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+      .hero-tag { background: #e50914; color: #fff; font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.8px; }
+      .hero-rating { color: #f59e0b; font-size: 13px; font-weight: 800; }
+      .hero-interp { color: #34d399; font-size: 12.5px; font-weight: 700; background: rgba(29,185,84,0.15); padding: 3px 10px; border-radius: 20px; border: 1px solid rgba(29,185,84,0.35); }
+      .big-hero-title { font-size: 36px; font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 10px; text-shadow: 0 4px 15px rgba(0,0,0,0.8); }
+      .big-hero-desc { font-size: 14px; color: #d1d5db; line-height: 1.5; margin-bottom: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .big-hero-btns { display: flex; gap: 12px; align-items: center; }
+      .hero-btn-play { background: #e50914; color: #fff; border: none; padding: 12px 26px; border-radius: 10px; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(229,9,20,0.45); }
+      .hero-btn-dl { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 11px 22px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; }
+      .hero-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.2); width: 40px; height: 40px; border-radius: 50%; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+      .hero-arrow.left { left: 14px; }
+      .hero-arrow.right { right: 14px; }
+      .big-hero-dots { position: absolute; bottom: 16px; right: 24px; z-index: 3; display: flex; gap: 6px; }
+      .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; }
+      .hero-dot.active { width: 22px; border-radius: 6px; background: #e50914; }
+      @media (max-width: 768px) {
+        .big-hero { height: 290px !important; margin: 12px auto 18px !important; border-radius: 16px !important; }
+        .big-hero-content { padding: 20px !important; }
+        .big-hero-title { font-size: 22px !important; margin-bottom: 6px !important; }
+        .big-hero-desc { font-size: 12px !important; margin-bottom: 14px !important; }
+        .hero-btn-play { padding: 9px 18px !important; font-size: 13px !important; }
+        .hero-btn-dl { padding: 8px 14px !important; font-size: 12.5px !important; }
+      }
+    </style>
+
+    <script>
+      (function() {
+        var heroIndex = 0;
+        var heroSlides = [];
+
+        function ensureHeroBox() {
+          if (document.getElementById("bigHeroBanner")) return;
+          var mainApp = document.getElementById("mainApp");
+          var top10 = document.getElementById("top10Container");
+          if (!mainApp || !top10) return;
+          var div = document.createElement("div");
+          div.id = "bigHeroBanner";
+          div.className = "big-hero";
+          div.innerHTML = '<div class="big-hero-overlay"></div>' +
+            '<button class="hero-arrow left" onclick="changeHeroSlide(-1)">&#8249;</button>' +
+            '<button class="hero-arrow right" onclick="changeHeroSlide(1)">&#8250;</button>' +
+            '<div class="big-hero-content">' +
+              '<div class="big-hero-badges"><span class="hero-tag" id="heroTag">🔥 FEATURED</span><span class="hero-rating">★ 9.4</span><span class="hero-interp" id="heroInterp"></span></div>' +
+              '<h1 class="big-hero-title" id="heroTitle">Welcome to NolanHub</h1>' +
+              '<p class="big-hero-desc" id="heroDesc">Stream the latest Kinyarwanda translated movies, trending series, and hottest music in HD quality.</p>' +
+              '<div class="big-hero-btns"><button class="hero-btn-play" id="heroPlayBtn">▶ Watch Now</button><a class="hero-btn-dl" id="heroDlBtn" href="#" target="_blank">⬇ Download</a></div>' +
+            '</div>' +
+            '<div class="big-hero-dots" id="heroDots"></div>';
+          mainApp.insertBefore(div, top10);
+        }
+
+        function renderHeroSlide() {
+          ensureHeroBox();
+          if (!heroSlides.length) return;
+          if (heroIndex >= heroSlides.length) heroIndex = 0;
+          if (heroIndex < 0) heroIndex = heroSlides.length - 1;
+          var item = heroSlides[heroIndex];
+
+          var box = document.getElementById("bigHeroBanner");
+          var title = document.getElementById("heroTitle");
+          var tag = document.getElementById("heroTag");
+          var interp = document.getElementById("heroInterp");
+          var desc = document.getElementById("heroDesc");
+          var playBtn = document.getElementById("heroPlayBtn");
+          var dlBtn = document.getElementById("heroDlBtn");
+          var dotsBox = document.getElementById("heroDots");
+
+          if (box && item.image) box.style.setProperty("background-image", "url('" + item.image + "')", "important");
+          if (title) title.innerText = item.title || "NolanHub Featured";
+          if (tag) tag.innerText = (item.type === "series" || item.isSeries) ? "📺 FEATURED SERIES" : "🔥 FEATURED MOVIE";
+          if (interp) {
+            if (item.interpreter) { interp.style.display = "inline-block"; interp.innerText = "🎙 " + item.interpreter; }
+            else { interp.style.display = "none"; }
+          }
+          if (desc) desc.innerText = item.description || "Watch in Full HD translated in Kinyarwanda exclusively on NolanHub.";
+          if (playBtn) playBtn.onclick = function() { if (typeof playItem === "function") playItem(item.id); };
+          if (dlBtn) {
+            if (item.downloadUrl || item.videoUrl) {
+              dlBtn.style.display = "inline-block";
+              dlBtn.href = item.downloadUrl || item.videoUrl;
+            } else {
+              dlBtn.style.display = "none";
+            }
+          }
+          if (dotsBox) {
+            var dHtml = "";
+            for (var i = 0; i < heroSlides.length; i++) {
+              dHtml += '<span class="hero-dot ' + (i === heroIndex ? 'active' : '') + '" onclick="setHeroSlide(' + i + ')"></span>';
+            }
+            dotsBox.innerHTML = dHtml;
+          }
+        }
+
+        window.changeHeroSlide = function(dir) { heroIndex += dir; renderHeroSlide(); };
+        window.setHeroSlide = function(idx) { heroIndex = idx; renderHeroSlide(); };
+
+        setInterval(function() {
+          ensureHeroBox();
+          if (typeof allMedia !== "undefined" && allMedia.length) {
+            var movies = allMedia.filter(function(m) { return (m.type || "").indexOf("music") !== 0 && m.image; });
+            if (movies.length && heroSlides.length === 0) {
+              heroSlides = movies.slice(0, 5);
+              renderHeroSlide();
+            }
+          }
+        }, 1000);
+
+        setInterval(function() {
+          if (heroSlides.length > 1) { heroIndex++; renderHeroSlide(); }
+        }, 6000);
+      })();
+    </script>
 
 </body>
 </html>
