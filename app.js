@@ -133,16 +133,23 @@ function initUser() {
         }
 
         const badge = document.getElementById("userBadge");
-        if (badge) {
-             badge.style.display = "inline-flex";
-            badge.style.alignItems = "center";
-            badge.style.gap = "6px";
-            badge.style.cursor = "pointer";
-            badge.innerText = "👤 " + currentUser.name;
-            badge.onclick = function() { if (typeof openProfileModal === "function") openProfileModal(); };
+                   const firstName = (currentUser.name || "User").trim().split(/\s+/)[0];
+            badge.style.display = "inline-flex";
+            badge.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>' + firstName + '</span><span style="font-size:11px;">⌄</span>';
+            badge.onclick = function(e) { e.stopPropagation(); toggleProfileDropdown(); };
         }
         const cName = document.getElementById("commentName");
         if (cName && !cName.value) cName.value = currentUser.name;
+    } else {
+        if (gate) gate.style.display = "none";
+        if (main) main.style.display = "block";
+        const badge = document.getElementById("userBadge");
+        if (badge) {
+            badge.style.display = "inline-flex";
+            badge.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Sign In</span><span style="font-size:11px;">⌄</span>';
+            badge.onclick = function(e) { e.stopPropagation(); toggleProfileDropdown(); };
+        }
+    }
     } else {
         if (gate) gate.style.display = "none";
         if (main) main.style.display = "block";
