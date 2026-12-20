@@ -900,30 +900,33 @@
           if (firstCont) mainApp.insertBefore(hero, firstCont);
         }
 
-        window.mbNavAction = function(tab, el) {
-          document.querySelectorAll(".mb-nav-item").forEach(function(i) { i.classList.remove("active"); });
+               window.mbNavAction = function(tab, el) {
+          document.querySelectorAll(".mb-nav-item, .pc-nav-link").forEach(function(i) { i.classList.remove("active"); });
           if (el) el.classList.add("active");
+
+          function goSec(elTarget) {
+            if (!elTarget) return;
+            var y = elTarget.getBoundingClientRect().top + window.pageYOffset - 80;
+            window.scrollTo({ top: y, behavior: "smooth" });
+          }
+
           if (tab === "home") {
             window.scrollTo({ top: 0, behavior: "smooth" });
           } else if (tab === "movies") {
-            const m = document.getElementById("moviesGrid");
-            if (m) m.scrollIntoView({ behavior: "smooth" });
+            var allBtn = document.querySelector("#movieCatBar .cat-btn");
+            if (allBtn) allBtn.click();
+            goSec(document.getElementById("moviesSectionTitle"));
           } else if (tab === "series") {
-            const sBtn = Array.from(document.querySelectorAll(".cat-btn")).find(function(b) { return b.innerText.indexOf("Series") !== -1; });
+            var sBtn = Array.from(document.querySelectorAll("#movieCatBar .cat-btn")).find(function(b) { return b.innerText.toLowerCase().indexOf("series") !== -1; });
             if (sBtn) sBtn.click();
-            const m = document.getElementById("moviesGrid");
-            if (m) m.scrollIntoView({ behavior: "smooth" });
+            goSec(document.getElementById("moviesSectionTitle"));
           } else if (tab === "music") {
-            const mu = document.getElementById("musicGrid");
-            if (mu) mu.scrollIntoView({ behavior: "smooth" });
+            goSec(document.getElementById("musicCatBar") ? document.getElementById("musicCatBar").parentElement : null);
           } else if (tab === "news") {
-            const nw = document.getElementById("newsGrid");
-            if (nw) nw.scrollIntoView({ behavior: "smooth" });
-          } else if (tab === "profile") {
-            const badge = document.getElementById("userBadge");
-            if (badge) badge.click();
+            goSec(document.getElementById("newsHeroGrid") ? document.getElementById("newsHeroGrid").parentElement : null);
           }
         };
+
 
         setInterval(function() {
           if (window.innerWidth <= 768 && typeof allMedia !== "undefined" && allMedia.length) {
