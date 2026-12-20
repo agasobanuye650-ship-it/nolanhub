@@ -276,11 +276,12 @@ function deleteMedia(id) {
 
 function filterCategory(cat, btn) {
     currentCategory = cat;
-       document.querySelectorAll(".tab-btn:not(.music-tab)").forEach(function(b) { b.classList.remove("active"); });
-
+    document.querySelectorAll("#movieCatBar .cat-btn, .tab-btn:not(.music-tab)").forEach(function(b) { b.classList.remove("active"); });
     if (btn) btn.classList.add("active");
     renderMedia();
 }
+window.filterMedia = filterCategory;
+
 
 function getCategoryLabel(type) {
     const labels = {
