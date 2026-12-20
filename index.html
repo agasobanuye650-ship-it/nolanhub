@@ -56,10 +56,11 @@
         .btn-save { background: var(--primary); color: white; }
         .player-bar { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: #14161f; border-top: 1px solid #2a2d3d; padding: 12px 4%; justify-content: space-between; align-items: center; z-index: 9000; }
         .user-row { border-bottom: 1px solid #262936; padding: 9px 0; font-size: 13px; display: flex; justify-content: space-between; }
-                 #creatorRow, .creator-row { display: flex !important; gap: 12px !important; overflow-x: auto !important; padding-bottom: 10px !important; align-items: center !important; }
-        .creator-card, .creator-chip { background: var(--bg-card) !important; border: 1px solid #262936 !important; border-radius: 12px !important; padding: 10px 14px !important; display: inline-flex !important; align-items: center !important; gap: 10px !important; cursor: pointer !important; min-width: 155px !important; flex-shrink: 0 !important; transition: 0.2s !important; }
-        .creator-card.active, .creator-card:hover { border-color: #f59e0b !important; background: rgba(245, 158, 11, 0.12) !important; }
-        .creator-avatar { width: 38px !important; height: 38px !important; border-radius: 50% !important; background: #f59e0b !important; color: #000 !important; font-weight: 900 !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 16px !important; flex-shrink: 0 !important; }
+                      .interp-row, #interpretersGrid { display: flex !important; gap: 12px !important; overflow-x: auto !important; padding-bottom: 10px !important; align-items: center !important; }
+        .interp-card { background: var(--bg-card) !important; border: 1px solid #262936 !important; border-radius: 12px !important; padding: 10px 14px !important; display: inline-flex !important; align-items: center !important; gap: 10px !important; cursor: pointer !important; min-width: 165px !important; flex-shrink: 0 !important; transition: 0.2s !important; }
+        .interp-card.active, .interp-card:hover { border-color: #f59e0b !important; background: rgba(245, 158, 11, 0.14) !important; }
+        .interp-avatar { width: 42px !important; height: 42px !important; border-radius: 50% !important; background: #f59e0b !important; color: #000 !important; font-weight: 900 !important; display: flex !important; align-items: center !important; justify-content: center; font-size: 16px !important; flex-shrink: 0 !important; overflow: hidden !important; border: 2px solid #f59e0b !important; }
+        .interp-avatar img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
 
         #moviesGrid, #musicGrid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)) !important; gap: 16px !important; }
     </style>
