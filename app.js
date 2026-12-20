@@ -7,15 +7,18 @@
     function showHero() {
         var old = document.querySelector(".hero");
         if (old) old.style.display = "none";
-        var top10 = document.getElementById("top10Container");
-        if (!top10 || !top10.parentNode) return;
+             var mainApp = document.getElementById("mainApp");
+     var hdr = mainApp ? mainApp.querySelector("header") : null;
+     if (!mainApp) return;
         var box = document.getElementById("bigHeroBanner");
         if (!box) {
             box = document.createElement("div");
             box.id = "bigHeroBanner";
             box.className = "big-hero";
             box.innerHTML = '<div class="big-hero-ov"></div><button class="hero-arr" style="left:12px" onclick="mvHero(-1)">&#8249;</button><button class="hero-arr" style="right:12px" onclick="mvHero(1)">&#8250;</button><div class="big-hero-in"><div><span class="hero-tag" id="hTag">🔥 FEATURED</span><span id="hInt" style="color:#34d399;font-size:12.5px;font-weight:700"></span></div><h1 class="hero-tit" id="hTit">NolanHub</h1><p class="hero-dsc" id="hDsc"></p><div><button class="hero-btn" id="hPly">▶ Watch Now</button><a class="hero-dl" id="hDwl" href="#" target="_blank">⬇ Download</a></div></div>';
-            top10.parentNode.insertBefore(box, top10);
+                   if (hdr && hdr.nextSibling) mainApp.insertBefore(box, hdr.nextSibling);
+         else mainApp.prepend(box);
+  
         }
         if (!list.length) return;
         if (idx >= list.length) idx = 0;
