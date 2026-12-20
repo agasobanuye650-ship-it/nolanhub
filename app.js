@@ -16,7 +16,8 @@ if (oldHero) oldHero.style.display = "none";
             box.id = "bigHeroBanner";
             box.className = "big-hero";
             box.innerHTML = '<div class="big-hero-overlay"></div><button class="hero-arrow left" onclick="stepHero(-1)">&#8249;</button><button class="hero-arrow right" onclick="stepHero(1)">&#8250;</button><div class="big-hero-content"><div class="big-hero-badges"><span class="hero-tag" id="hTag">🔥 FEATURED</span><span class="hero-rating">★ 9.4</span><span class="hero-interp" id="hInterp"></span></div><h1 class="big-hero-title" id="hTitle">Welcome to NolanHub</h1><p class="big-hero-desc" id="hDesc">Stream Kinyarwanda translated movies, series, and music in HD.</p><div class="big-hero-btns"><button class="hero-btn-play" id="hPlay">▶ Watch Now</button><a class="hero-btn-dl" id="hDl" href="#" target="_blank">⬇ Download</a></div></div><div class="big-hero-dots" id="hDots"></div>';
-            mainApp.insertBefore(box, top10);
+                       top10.parentNode.insertBefore(box, top10);
+
         }
         if (!hList.length) return;
         if (hIdx >= hList.length) hIdx = 0;
