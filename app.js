@@ -343,25 +343,44 @@ function renderMedia() {
         interpCounts[cName] = (interpCounts[cName] || 0) + 1;
     });
 
-    const interpGrid = document.getElementById("interpretersGrid");
+      const interpGrid = document.getElementById("interpretersGrid");
     if (interpGrid) {
+        const interpPhotos = {
+            "rocky kimomo": "https://github.io",
+            "junior giti": "https://github.io",
+            "sankara da premier": "https://github.io",
+            "gaheza simba": "https://github.io",
+            "pk": "https://github.io"
+        };
+
         const names = Object.keys(interpCounts);
         let html = '<div class="interp-card ' + (currentInterpreter === "all" ? "active" : "") + '" onclick="selectInterpreter(\'all\')">' +
-            '<div class="interp-avatar">🎙️</div>' +
-            '<div class="interp-name">Bose</div>' +
-            '<div class="interp-count">' + allMoviesOnly.length + ' Films</div>' +
+            '<div class="interp-avatar">🎬</div>' +
+            '<div style="display:flex;flex-direction:column;">' +
+                '<div class="interp-name" style="font-weight:800;font-size:13.5px;color:#fff;">All</div>' +
+                '<div class="interp-count" style="font-size:11px;color:#9ca3af;">' + allMoviesOnly.length + ' Films</div>' +
+            '</div>' +
         '</div>';
+
         names.forEach(function(name) {
             const safeN = name.replace(/'/g, "\\'");
             const initial = name.charAt(0).toUpperCase();
+            const photoUrl = interpPhotos[name.trim().toLowerCase()];
+            const avatarHtml = photoUrl
+                ? '<img src="' + photoUrl + '" alt="' + name + '" onerror="this.parentElement.innerHTML=\'' + initial + '\'">'
+                : initial;
+
             html += '<div class="interp-card ' + (currentInterpreter === name ? "active" : "") + '" onclick="selectInterpreter(\'' + safeN + '\')">' +
-                '<div class="interp-avatar">' + initial + '</div>' +
-                '<div class="interp-name">' + name + '</div>' +
-                '<div class="interp-count">' + interpCounts[name] + ' Films</div>' +
+                '<div class="interp-avatar">' + avatarHtml + '</div>' +
+                '<div style="display:flex;flex-direction:column;">' +
+                    '<div class="interp-name" style="font-weight:800;font-size:13.5px;color:#fff;">' + name + '</div>' +
+                    '<div class="interp-count" style="font-size:11px;color:#9ca3af;">' + interpCounts[name] + ' Films</div>' +
+                '</div>' +
             '</div>';
         });
         interpGrid.innerHTML = html;
     }
+
 
     const secTitle = document.getElementById("moviesSectionTitle");
     if (secTitle) {
