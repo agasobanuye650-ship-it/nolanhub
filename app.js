@@ -281,6 +281,12 @@ function filterCategory(cat, btn) {
     renderMedia();
 }
 window.filterMedia = filterCategory;
+function filterMusic(cat, btn) {
+    currentMusicCategory = cat;
+    document.querySelectorAll("#musicCatBar .cat-btn, .music-tab").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    renderMedia();
+}
 
 
 function getCategoryLabel(type) {
