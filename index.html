@@ -977,6 +977,20 @@
         }
       };
     </script>
+      (function() {
+        var sInp = document.getElementById("searchInput");
+        if (sInp) {
+          sInp.oninput = function() {
+            var q = sInp.value.trim().toLowerCase();
+            if (typeof renderMedia === "function") renderMedia();
+            var cards = document.querySelectorAll("#moviesGrid .card, #musicGrid .card");
+            for (var i = 0; i < cards.length; i++) {
+              var txt = cards[i].innerText.toLowerCase();
+              cards[i].style.display = (!q || txt.indexOf(q) !== -1) ? "flex" : "none";
+            }
+          };
+        }
+      })();
 
 </body>
 </html>
