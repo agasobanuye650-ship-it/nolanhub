@@ -26,7 +26,8 @@
                 '<div><button class="hero-btn" id="hPly">▶ Watch Now</button><a class="hero-dl" id="hDwl" href="#" target="_blank">⬇ Download</a></div>',
                 '</div>'
             ].join("");
-            mainApp.insertBefore(box, mainApp.firstChild);
+           mainApp.insertBefore(box, mainApp.firstChild);
+
 
         }
         if (!list.length) return;
