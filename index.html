@@ -124,39 +124,46 @@
 
 
     <div id="mainApp">
-        <header>
-                  <div class="logo" style="display:flex; align-items:center; gap:10px; text-decoration:none; cursor:pointer;" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
-                <path d="M8 5.5C8 3.5 10.2 2.3 11.9 3.4L34.5 17.9C36.1 18.9 36.1 21.1 34.5 22.1L11.9 36.6C10.2 37.7 8 36.5 8 34.5V5.5Z" stroke="url(#nolanRedGrad)" stroke-width="5" stroke-linejoin="round"/>
-                <defs>
-                    <linearGradient id="nolanRedGrad" x1="8" y1="4" x2="35" y2="36" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#ff3b30"/>
-                        <stop offset="65%" stop-color="#e50914"/>
-                        <stop offset="100%" stop-color="#ffffff"/>
-                    </linearGradient>
-                </defs>
-            </svg>
-            <div style="display:flex; flex-direction:column; line-height:1.1;">
-                <div style="font-size:23px; font-weight:900; letter-spacing:-0.5px;">
-                    <span style="color:#ffffff;">Nolan</span><span style="color:#e50914;">Hub</span>
-                </div>
-                <div style="font-size:10.5px; color:#d1d5db; font-weight:500; letter-spacing:0.3px; margin-top:2px;">
-                    Movies • Series • Music • News
+             <header style="display:flex; justify-content:space-between; align-items:center; padding:12px 4%; background:rgba(8,9,12,0.96); border-bottom:1px solid #1f222e; position:sticky; top:0; z-index:900; gap:12px; flex-wrap:wrap;">
+            <!-- NolanHub Clapperboard Logo -->
+            <div class="logo" style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
+                    <path d="M6 15L40 8L42 15L8 22L6 15Z" fill="#e50914"/>
+                    <path d="M12 13.8L17 12.8L15 19.5L10 20.5L12 13.8Z" fill="#ffffff"/>
+                    <path d="M23 11.5L28 10.5L26 17.2L21 18.2L23 11.5Z" fill="#ffffff"/>
+                    <path d="M34 9.2L39 8.2L37 14.9L32 15.9L34 9.2Z" fill="#ffffff"/>
+                    <rect x="7" y="21" width="35" height="21" rx="4" fill="#e50914"/>
+                    <circle cx="24.5" cy="31.5" r="7.5" fill="#0b0c10"/>
+                    <polygon points="22.5,28 28.5,31.5 22.5,35" fill="#ffffff"/>
+                </svg>
+                <div style="display:flex; flex-direction:column; line-height:1.05;">
+                    <div style="font-size:22px; font-weight:900; letter-spacing:-0.5px;">
+                        <span style="color:#ffffff;">Nolan</span><span style="color:#e50914;">Hub</span>
+                    </div>
+                    <div style="font-size:9px; color:#d1d5db; font-weight:700; letter-spacing:1.8px; margin-top:3px;">
+                        ENTERTAINMENT HUB
+                    </div>
                 </div>
             </div>
-        </div>
 
-            <div class="nav-controls">
-          <input type="text" id="searchInput" class="search-bar" placeholder="Shaka filime cyangwa indirimbo..." oninput="renderMedia()">
-              <div class="user-badge" id="userBadge" onclick="logoutUser()" style="cursor:pointer;"></div>
-                <button id="signupBtn" style="display:none;"></button>
+            <!-- Expandable Search Bar (Hidden until Search Icon is clicked) -->
+            <input type="text" id="searchInput" oninput="renderMedia()" placeholder="Search movies, series or songs..." style="display:none; flex:1; max-width:360px; background:#141722; border:1px solid #2e3346; color:#fff; padding:9px 15px; border-radius:25px; outline:none;">
 
-                <button class="btn-admin" id="adminLoginBtn" onclick="adminLogin()">Admin</button>
-                <button class="btn-upload" id="uploadBtn" onclick="openModal('uploadModal')">+ Filime</button>
-                <button class="btn-news" id="newsBtn" onclick="openModal('newsModal')">+ Amakuru</button>
-                <button class="btn-users" id="usersBtn" onclick="openUsersModal()">👥 Users</button>
+            <!-- Right Side: Search Icon, User Profile & Admin Buttons -->
+            <div style="display:flex; align-items:center; gap:8px; margin-left:auto; flex-wrap:wrap;">
+                <button id="headerSearchBtn" onclick="toggleHeaderSearch()" title="Search" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); color:#fff; width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+
+                <div class="user-badge" id="userBadge" onclick="openProfileModal()" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:20px; background:rgba(29,185,84,0.12); border:1px solid rgba(29,185,84,0.4); color:#34d399; font-weight:700; font-size:13px;">👤 Profile</div>
+
+                <button class="btn-admin" id="adminLoginBtn" onclick="adminLogin()" style="display:none;">Admin</button>
+                <button class="btn-admin" id="uploadBtn" style="display:none; background:#e50914;" onclick="openModal('uploadModal')">+ Movie / Song</button>
+                <button class="btn-admin" id="newsBtn" style="display:none; background:#2563eb;" onclick="openModal('newsModal')">+ News</button>
+                <button class="btn-admin" id="usersBtn" style="display:none; background:#d97706;" onclick="openUsersModal()">👥 Users</button>
             </div>
         </header>
+
         <section class="hero">
             <h1>Filime Zisobanuye, Indirimbo & Amakuru</h1>
             <p>Murakaza neza kuri NolanHub, reba filime zisobanuye kandi wumve indirimbo zigezweho.</p>
