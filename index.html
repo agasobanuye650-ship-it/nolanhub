@@ -926,5 +926,57 @@
         }, 1500);
       })();
     </script>
+       <script>
+      window.toggleHeaderSearch = function() {
+        var inp = document.getElementById("searchInput");
+        if (!inp) return;
+        if (inp.style.display === "none" || inp.style.display === "") {
+          inp.style.display = "block";
+          inp.focus();
+        } else {
+          inp.style.display = "none";
+          inp.value = "";
+          if (typeof renderMedia === "function") renderMedia();
+        }
+      };
+
+      window.openProfileModal = function() {
+        var modal = document.getElementById("profileModal");
+        if (!modal) return;
+        var u = null;
+        try {
+          u = (typeof currentUser !== "undefined" && currentUser) ? currentUser : JSON.parse(localStorage.getItem("nolanUser") || sessionStorage.getItem("nolanUser") || "null");
+        } catch (e) {}
+        var nameEl = document.getElementById("profModalName");
+        var contactEl = document.getElementById("profModalContact");
+        var minsEl = document.getElementById("profModalMins");
+        var authBtn = document.getElementById("profAuthBtn");
+
+        if (u && u.name) {
+          if (nameEl) nameEl.innerText = u.name;
+          if (contactEl) contactEl.innerText = u.contact || "";
+          if (minsEl) minsEl.innerText = "⏱ Watch Time: " + (u.minutes || 0) + " min";
+          if (authBtn) { authBtn.innerText = "🚪 Log Out"; authBtn.style.background = "#e50914"; }
+        } else {
+          if (nameEl) nameEl.innerText = "Guest Visitor";
+          if (contactEl) contactEl.innerText = "Sign in to save your watch time & comments";
+          if (minsEl) minsEl.innerText = "";
+          if (authBtn) { authBtn.innerText = "👤 Sign In / Sign Up"; authBtn.style.background = "#1db954"; }
+        }
+        modal.style.display = "flex";
+      };
+
+      window.adminLogin = function() {
+        var pin = prompt("Enter Admin PIN:");
+        if (pin === "2026" || pin === "1234") {
+          localStorage.setItem("isAdmin", "true");
+          alert("Admin mode unlocked!");
+          location.reload();
+        } else if (pin !== null) {
+          alert("Incorrect Admin PIN!");
+        }
+      };
+    </script>
+
 </body>
 </html>
