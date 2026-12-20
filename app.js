@@ -121,23 +121,22 @@ function logoutUser() {
 function initUser() {
     const gate = document.getElementById("authGate");
     const main = document.getElementById("mainApp");
+    const badge = document.getElementById("userBadge");
+
     if (currentUser) {
         if (gate) gate.style.display = "none";
         if (main) main.style.display = "block";
-                if (currentUser.contact === ADMIN_EMAIL.toLowerCase()) {
+        if (currentUser.contact === ADMIN_EMAIL.toLowerCase()) {
             isAdmin = true;
             document.getElementById("adminLoginBtn").style.display = "none";
             document.getElementById("uploadBtn").style.display = "inline-block";
             document.getElementById("newsBtn").style.display = "inline-block";
             document.getElementById("usersBtn").style.display = "inline-block";
         }
-        }
-
-        const badge = document.getElementById("userBadge");
         if (badge) {
             const firstName = (currentUser.name || "User").trim().split(/\s+/)[0];
             badge.style.display = "inline-flex";
-            badge.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>' + firstName + '</span><span style="font-size:11px;">⌄</span>';
+            badge.innerText = "👤 " + firstName + " ⌄";
             badge.onclick = function(e) { e.stopPropagation(); if (typeof toggleProfileDropdown === "function") toggleProfileDropdown(e); };
         }
         const cName = document.getElementById("commentName");
@@ -145,10 +144,9 @@ function initUser() {
     } else {
         if (gate) gate.style.display = "none";
         if (main) main.style.display = "block";
-        const badge = document.getElementById("userBadge");
         if (badge) {
             badge.style.display = "inline-flex";
-            badge.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Sign In</span><span style="font-size:11px;">⌄</span>';
+            badge.innerText = "👤 Sign In ⌄";
             badge.onclick = function(e) { e.stopPropagation(); if (typeof toggleProfileDropdown === "function") toggleProfileDropdown(e); };
         }
     }
