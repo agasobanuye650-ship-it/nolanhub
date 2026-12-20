@@ -56,6 +56,10 @@
         .btn-save { background: var(--primary); color: white; }
         .player-bar { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: #14161f; border-top: 1px solid #2a2d3d; padding: 12px 4%; justify-content: space-between; align-items: center; z-index: 9000; }
         .user-row { border-bottom: 1px solid #262936; padding: 9px 0; font-size: 13px; display: flex; justify-content: space-between; }
+               .interpreter-card { background: var(--bg-card); border: 1px solid #262936; border-radius: 12px; padding: 10px 14px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-width: 155px; transition: 0.2s; }
+        .interpreter-card.active, .interpreter-card:hover { border-color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+        .interpreter-avatar { width: 36px; height: 36px; border-radius: 50%; background: #f59e0b; color: #000; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+        #moviesGrid, #musicGrid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)) !important; gap: 16px !important; }
     </style>
 </head>
 
