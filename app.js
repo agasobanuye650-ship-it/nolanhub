@@ -15,24 +15,41 @@
             box = document.createElement("div");
             box.id = "bigHeroBanner";
             box.className = "big-hero";
-            box.innerHTML = '<div class="big-hero-ov"></div><button class="hero-arr" style="left:12px" onclick="mvHero(-1)">&#8249;</button><button class="hero-arr" style="right:12px" onclick="mvHero(1)">&#8250;</button><div class="big-hero-in"><div><span class="hero-tag" id="hTag">🔥 FEATURED</span><span id="hInt" style="color:#34d399;font-size:12.5px;font-weight:700"></span></div><h1 class="hero-tit" id="hTit">NolanHub</h1><p class="hero-dsc" id="hDsc"></p><div><button class="hero-btn" id="hPly">▶ Watch Now</button><a class="hero-dl" id="hDwl" href="#" target="_blank">⬇ Download</a></div></div>';
-                   if (hdr && hdr.nextSibling) mainApp.insertBefore(box, hdr.nextSibling);
-         else mainApp.prepend(box);
-  
+            box.innerHTML = [
+                '<div class="big-hero-ov"></div>',
+                '<button class="hero-arr" style="left:12px" onclick="mvHero(-1)">&#8249;</button>',
+                '<button class="hero-arr" style="right:12px" onclick="mvHero(1)">&#8250;</button>',
+                '<div class="big-hero-in">',
+                '<div><span class="hero-tag" id="hTag">🔥 FEATURED</span><span id="hInt" style="color:#34d399;font-size:12.5px;font-weight:700"></span></div>',
+                '<h1 class="hero-tit" id="hTit">NolanHub</h1>',
+                '<p class="hero-dsc" id="hDsc"></p>',
+                '<div><button class="hero-btn" id="hPly">▶ Watch Now</button><a class="hero-dl" id="hDwl" href="#" target="_blank">⬇ Download</a></div>',
+                '</div>'
+            ].join("");
+            if (hdr && hdr.nextSibling) mainApp.insertBefore(box, hdr.nextSibling);
+            else mainApp.prepend(box);
         }
         if (!list.length) return;
         if (idx >= list.length) idx = 0;
         if (idx < 0) idx = list.length - 1;
         var m = list[idx];
         if (m.image) box.style.backgroundImage = "url('" + m.image + "')";
-        document.getElementById("hTit").innerText = m.title || "Featured";
-        document.getElementById("hTag").innerText = (m.type === "series" || m.isSeries) ? "📺 SERIES" : "🔥 FEATURED";
-        document.getElementById("hInt").innerText = m.interpreter ? "🎙 " + m.interpreter : "";
-        document.getElementById("hDsc").innerText = m.description || "Stream in HD translated in Kinyarwanda on NolanHub.";
-        document.getElementById("hPly").onclick = function() { if (typeof playItem === "function") playItem(m.id); };
+        var tEl = document.getElementById("hTit");
+        if (tEl) tEl.innerText = m.title || "Featured";
+        var tgEl = document.getElementById("hTag");
+        if (tgEl) tgEl.innerText = (m.type === "series" || m.isSeries) ? "📺 SERIES" : "🔥 FEATURED";
+        var inEl = document.getElementById("hInt");
+        if (inEl) inEl.innerText = m.interpreter ? "🎙 " + m.interpreter : "";
+        var dsEl = document.getElementById("hDsc");
+        if (dsEl) dsEl.innerText = m.description || "Stream in HD translated in Kinyarwanda on NolanHub.";
+        var plEl = document.getElementById("hPly");
+        if (plEl) plEl.onclick = function() { if (typeof playItem === "function") playItem(m.id); };
         var d = document.getElementById("hDwl");
-        if (m.downloadUrl || m.videoUrl) { d.style.display = "inline-block"; d.href = m.downloadUrl || m.videoUrl; } else { d.style.display = "none"; }
-    }
+        if (d) {
+            if (m.downloadUrl || m.videoUrl) { d.style.display = "inline-block"; d.href = m.downloadUrl || m.videoUrl; }
+            else { d.style.display = "none"; }
+        }
+
     window.mvHero = function(n) { idx += n; showHero(); };
     setInterval(function() {
         if (typeof allMedia !== "undefined" && allMedia.length && !list.length) {
