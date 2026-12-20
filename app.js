@@ -5,6 +5,8 @@
 
     var hIdx = 0, hList = [];
     function drawHero() {
+        var oldHero = document.querySelector(".hero");
+if (oldHero) oldHero.style.display = "none";
         var mainApp = document.getElementById("mainApp");
         var top10 = document.getElementById("top10Container");
         if (!mainApp || !top10) return;
