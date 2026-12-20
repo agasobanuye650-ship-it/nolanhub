@@ -1,51 +1,45 @@
 (function() {
-    var heroStyle = document.createElement("style");
-    heroStyle.innerHTML = "#mbMobileHero{display:none!important}.big-hero{position:relative!important;width:92%!important;max-width:1300px!important;height:420px!important;margin:18px auto 26px!important;border-radius:18px!important;overflow:hidden!important;background:#141722 center/cover no-repeat!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 18px 45px rgba(0,0,0,.85)!important;display:flex!important;align-items:flex-end!important}.big-hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,12,.96) 0%,rgba(8,9,12,.72) 48%,rgba(8,9,12,.15) 100%),linear-gradient(0deg,rgba(8,9,12,.98) 0%,rgba(8,9,12,.2) 55%,transparent 100%)}.big-hero-content{position:relative;z-index:2;padding:36px 44px;max-width:620px}.big-hero-badges{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.hero-tag{background:#e50914;color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:6px}.hero-rating{color:#f59e0b;font-size:13px;font-weight:800}.hero-interp{color:#34d399;font-size:12.5px;font-weight:700;background:rgba(29,185,84,.15);padding:3px 10px;border-radius:20px;border:1px solid rgba(29,185,84,.35)}.big-hero-title{font-size:36px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:10px}.big-hero-desc{font-size:14px;color:#d1d5db;line-height:1.5;margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.big-hero-btns{display:flex;gap:12px;align-items:center}.hero-btn-play{background:#e50914;color:#fff;border:none;padding:12px 26px;border-radius:10px;font-size:14.5px;font-weight:800;cursor:pointer}.hero-btn-dl{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);padding:11px 22px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.2);width:40px;height:40px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}.hero-arrow.left{left:14px}.hero-arrow.right{right:14px}.big-hero-dots{position:absolute;bottom:16px;right:24px;z-index:3;display:flex;gap:6px}.hero-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer}.hero-dot.active{width:22px;border-radius:6px;background:#e50914}@media(max-width:768px){.big-hero{height:280px!important;margin:12px auto 18px!important}.big-hero-content{padding:20px!important}.big-hero-title{font-size:22px!important}.big-hero-desc{font-size:12px!important;margin-bottom:14px!important}.hero-btn-play{padding:9px 18px!important;font-size:13px!important}.hero-btn-dl{padding:8px 14px!important;font-size:12.5px!important}}";
-    document.head.appendChild(heroStyle);
+    var st = document.createElement("style");
+    st.textContent = ".big-hero{position:relative;width:92%;max-width:1300px;height:400px;margin:18px auto 26px;border-radius:18px;overflow:hidden;background:#141722 center/cover no-repeat;border:1px solid rgba(255,255,255,.15);box-shadow:0 18px 45px rgba(0,0,0,.85);display:flex;align-items:flex-end}.big-hero-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,12,.96) 0%,rgba(8,9,12,.68) 50%,rgba(8,9,12,.15) 100%),linear-gradient(0deg,rgba(8,9,12,.98) 0%,transparent 60%)}.big-hero-in{position:relative;z-index:2;padding:34px 40px;max-width:600px}.hero-tag{background:#e50914;color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:6px;margin-right:8px}.hero-tit{font-size:34px;font-weight:900;color:#fff;margin:10px 0 8px}.hero-dsc{font-size:14px;color:#d1d5db;margin-bottom:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hero-btn{background:#e50914;color:#fff;border:none;padding:11px 24px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;margin-right:10px}.hero-dl{background:rgba(255,255,255,.14);color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}.hero-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.2);width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}@media(max-width:768px){.big-hero{height:270px;margin:12px auto 18px}.big-hero-in{padding:18px}.hero-tit{font-size:21px}}";
+    document.head.appendChild(st);
 
-    var hIdx = 0, hList = [];
-    function drawHero() {
-        var oldHero = document.querySelector(".hero");
-if (oldHero) oldHero.style.display = "none";
-        var mainApp = document.getElementById("mainApp");
+    var idx = 0, list = [];
+    function showHero() {
+        var old = document.querySelector(".hero");
+        if (old) old.style.display = "none";
         var top10 = document.getElementById("top10Container");
-        if (!mainApp || !top10) return;
+        if (!top10 || !top10.parentNode) return;
         var box = document.getElementById("bigHeroBanner");
         if (!box) {
             box = document.createElement("div");
             box.id = "bigHeroBanner";
             box.className = "big-hero";
-            box.innerHTML = '<div class="big-hero-overlay"></div><button class="hero-arrow left" onclick="stepHero(-1)">&#8249;</button><button class="hero-arrow right" onclick="stepHero(1)">&#8250;</button><div class="big-hero-content"><div class="big-hero-badges"><span class="hero-tag" id="hTag">🔥 FEATURED</span><span class="hero-rating">★ 9.4</span><span class="hero-interp" id="hInterp"></span></div><h1 class="big-hero-title" id="hTitle">Welcome to NolanHub</h1><p class="big-hero-desc" id="hDesc">Stream Kinyarwanda translated movies, series, and music in HD.</p><div class="big-hero-btns"><button class="hero-btn-play" id="hPlay">▶ Watch Now</button><a class="hero-btn-dl" id="hDl" href="#" target="_blank">⬇ Download</a></div></div><div class="big-hero-dots" id="hDots"></div>';
-                       top10.parentNode.insertBefore(box, top10);
-
+            box.innerHTML = '<div class="big-hero-ov"></div><button class="hero-arr" style="left:12px" onclick="mvHero(-1)">&#8249;</button><button class="hero-arr" style="right:12px" onclick="mvHero(1)">&#8250;</button><div class="big-hero-in"><div><span class="hero-tag" id="hTag">🔥 FEATURED</span><span id="hInt" style="color:#34d399;font-size:12.5px;font-weight:700"></span></div><h1 class="hero-tit" id="hTit">NolanHub</h1><p class="hero-dsc" id="hDsc"></p><div><button class="hero-btn" id="hPly">▶ Watch Now</button><a class="hero-dl" id="hDwl" href="#" target="_blank">⬇ Download</a></div></div>';
+            top10.parentNode.insertBefore(box, top10);
         }
-        if (!hList.length) return;
-        if (hIdx >= hList.length) hIdx = 0;
-        if (hIdx < 0) hIdx = hList.length - 1;
-        var it = hList[hIdx];
-        if (it.image) box.style.setProperty("background-image", "url('" + it.image + "')", "important");
-        document.getElementById("hTitle").innerText = it.title || "Featured";
-        document.getElementById("hTag").innerText = (it.type === "series" || it.isSeries) ? "📺 FEATURED SERIES" : "🔥 FEATURED MOVIE";
-        var inp = document.getElementById("hInterp");
-        if (it.interpreter) { inp.style.display = "inline-block"; inp.innerText = "🎙 " + it.interpreter; } else { inp.style.display = "none"; }
-        document.getElementById("hDesc").innerText = it.description || "Watch in Full HD translated in Kinyarwanda on NolanHub.";
-        document.getElementById("hPlay").onclick = function() { if (typeof playItem === "function") playItem(it.id); };
-        var dl = document.getElementById("hDl");
-        if (it.downloadUrl || it.videoUrl) { dl.style.display = "inline-block"; dl.href = it.downloadUrl || it.videoUrl; } else { dl.style.display = "none"; }
-        var dots = "";
-        for (var i = 0; i < hList.length; i++) dots += '<span class="hero-dot ' + (i === hIdx ? 'active' : '') + '" onclick="goHero(' + i + ')"></span>';
-        document.getElementById("hDots").innerHTML = dots;
+        if (!list.length) return;
+        if (idx >= list.length) idx = 0;
+        if (idx < 0) idx = list.length - 1;
+        var m = list[idx];
+        if (m.image) box.style.backgroundImage = "url('" + m.image + "')";
+        document.getElementById("hTit").innerText = m.title || "Featured";
+        document.getElementById("hTag").innerText = (m.type === "series" || m.isSeries) ? "📺 SERIES" : "🔥 FEATURED";
+        document.getElementById("hInt").innerText = m.interpreter ? "🎙 " + m.interpreter : "";
+        document.getElementById("hDsc").innerText = m.description || "Stream in HD translated in Kinyarwanda on NolanHub.";
+        document.getElementById("hPly").onclick = function() { if (typeof playItem === "function") playItem(m.id); };
+        var d = document.getElementById("hDwl");
+        if (m.downloadUrl || m.videoUrl) { d.style.display = "inline-block"; d.href = m.downloadUrl || m.videoUrl; } else { d.style.display = "none"; }
     }
-    window.stepHero = function(d) { hIdx += d; drawHero(); };
-    window.goHero = function(i) { hIdx = i; drawHero(); };
+    window.mvHero = function(n) { idx += n; showHero(); };
     setInterval(function() {
-        if (typeof allMedia !== "undefined" && allMedia.length && !hList.length) {
-            hList = allMedia.filter(function(m) { return (m.type || "").indexOf("music") !== 0 && m.image; }).slice(0, 5);
+        if (typeof allMedia !== "undefined" && allMedia.length && !list.length) {
+            list = allMedia.filter(function(x) { return (x.type || "").indexOf("music") !== 0 && x.image; }).slice(0, 5);
         }
-        drawHero();
+        showHero();
     }, 1000);
-    setInterval(function() { if (hList.length > 1) { hIdx++; drawHero(); } }, 6000);
+    setInterval(function() { if (list.length > 1) { idx++; showHero(); } }, 6000);
 })();
+
 
 const BASE_URL = "https://" + ["nolanhub", "default", "rtdb"].join("-") + "." + ["firebaseio", "com"].join(".");
 const ADMIN_PASS = "NolanAdmin@2026";
