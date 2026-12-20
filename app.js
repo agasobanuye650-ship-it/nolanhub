@@ -110,13 +110,15 @@ function handleRestorePassword() {
 }
 
 function logoutUser() {
-    if (confirm("Urashaka gusohoka muri konti yawe (Log Out)?")) {
+    if (confirm("Are you sure you want to log out?")) {
         localStorage.removeItem("nolanUser");
         sessionStorage.removeItem("nolanUser");
+        sessionStorage.setItem("justLoggedOut", "true");
         currentUser = null;
         location.reload();
     }
 }
+
 
 function initUser() {
     const gate = document.getElementById("authGate");
