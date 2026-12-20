@@ -383,24 +383,7 @@ function renderMedia() {
     }
 
 
-        names.forEach(function(name) {
-            const safeN = name.replace(/'/g, "\\'");
-            const initial = name.charAt(0).toUpperCase();
-            const photoUrl = interpPhotos[name.trim().toLowerCase()];
-            const avatarHtml = photoUrl
-                ? '<img src="' + photoUrl + '" alt="' + name + '" onerror="this.parentElement.innerHTML=\'' + initial + '\'">'
-                : initial;
-
-            html += '<div class="interp-card ' + (currentInterpreter === name ? "active" : "") + '" onclick="selectInterpreter(\'' + safeN + '\')">' +
-                '<div class="interp-avatar">' + avatarHtml + '</div>' +
-                '<div style="display:flex;flex-direction:column;">' +
-                    '<div class="interp-name" style="font-weight:800;font-size:13.5px;color:#fff;">' + name + '</div>' +
-                    '<div class="interp-count" style="font-size:11px;color:#9ca3af;">' + interpCounts[name] + ' Films</div>' +
-                '</div>' +
-            '</div>';
-        });
-        interpGrid.innerHTML = html;
-    }
+    
 
  
 
