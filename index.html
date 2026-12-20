@@ -1043,6 +1043,20 @@
       #movieCatBar .cat-btn, #musicCatBar .cat-btn { background: #12141c !important; color: #9ca3af !important; border: 1px solid #262936 !important; }
       #movieCatBar .cat-btn.active, #musicCatBar .cat-btn.active { background: #e50914 !important; color: #ffffff !important; border-color: #e50914 !important; }
     </style>
+<script>
+  setInterval(function() {
+    var btns = document.querySelectorAll("#musicCatBar .cat-btn");
+    for (var i = 0; i < btns.length; i++) {
+      if (!btns[i].classList.contains("active")) {
+        btns[i].style.setProperty("background", "#12141c", "important");
+        btns[i].style.setProperty("color", "#9ca3af", "important");
+      } else {
+        btns[i].style.setProperty("background", "#e50914", "important");
+        btns[i].style.setProperty("color", "#ffffff", "important");
+      }
+    }
+  }, 400);
+</script>
 
 </body>
 </html>
