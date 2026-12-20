@@ -143,7 +143,13 @@ function initUser() {
         }
         const cName = document.getElementById("commentName");
         if (cName && !cName.value) cName.value = currentUser.name;
-    } else {
+        } else {
+        if (sessionStorage.getItem("justLoggedOut") === "true") {
+            sessionStorage.removeItem("justLoggedOut");
+            if (gate) gate.style.display = "flex";
+            if (main) main.style.display = "none";
+            return;
+        }
         if (gate) gate.style.display = "none";
         if (main) main.style.display = "block";
         if (badge) {
@@ -153,6 +159,7 @@ function initUser() {
         }
     }
 }
+
 
 
 
