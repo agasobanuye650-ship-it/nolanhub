@@ -514,7 +514,7 @@ function renderMedia() {
         }
     }
 
-
+ }
 let activeSeriesTitle = "";
 let activeSeason = "";
 
