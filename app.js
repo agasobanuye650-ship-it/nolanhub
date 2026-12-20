@@ -343,13 +343,13 @@ function renderMedia() {
         interpCounts[cName] = (interpCounts[cName] || 0) + 1;
     });
 
-        const interpGrid = document.getElementById("interpretersGrid");
+           const interpGrid = document.getElementById("interpretersGrid");
     if (interpGrid) {
         const baseImg = "https://agasobanuye650-ship-it." + "github.io/nolanhub/";
         const interpPhotos = {
             "rocky kimomo": baseImg + "rocky.jpg",
-            "junior giti": baseImg + "junior.jpg",
-            "sankara da premier": baseImg + "sankara.jpg",
+            "junior giti": baseImg + "junior%20giti.jpg",
+            "sankara da premier": baseImg + "sankara%20da%20premier.jpg",
             "gaheza simba": baseImg + "gaheza.jpg",
             "pk": baseImg + "pk.jpg"
         };
@@ -362,6 +362,26 @@ function renderMedia() {
                 '<div class="interp-count" style="font-size:11px;color:#9ca3af;">' + allMoviesOnly.length + ' Films</div>' +
             '</div>' +
         '</div>';
+
+        names.forEach(function(name) {
+            const safeN = name.replace(/'/g, "\\'");
+            const initial = name.charAt(0).toUpperCase();
+            const photoUrl = interpPhotos[name.trim().toLowerCase()];
+            const avatarHtml = photoUrl
+                ? '<img src="' + photoUrl + '" alt="' + name + '" onerror="this.parentElement.innerHTML=\'' + initial + '\'">'
+                : initial;
+
+            html += '<div class="interp-card ' + (currentInterpreter === name ? "active" : "") + '" onclick="selectInterpreter(\'' + safeN + '\')">' +
+                '<div class="interp-avatar">' + avatarHtml + '</div>' +
+                '<div style="display:flex;flex-direction:column;">' +
+                    '<div class="interp-name" style="font-weight:800;font-size:13.5px;color:#fff;">' + name + '</div>' +
+                    '<div class="interp-count" style="font-size:11px;color:#9ca3af;">' + interpCounts[name] + ' Films</div>' +
+                '</div>' +
+            '</div>';
+        });
+        interpGrid.innerHTML = html;
+    }
+
 
         names.forEach(function(name) {
             const safeN = name.replace(/'/g, "\\'");
