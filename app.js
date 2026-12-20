@@ -134,14 +134,24 @@ function initUser() {
 
         const badge = document.getElementById("userBadge");
         if (badge) {
-            badge.style.display = "inline-block";
-           badge.innerText = "👤 " + currentUser.name + " (" + (currentUser.minutes || 0) + " min)";
+             badge.style.display = "inline-flex";
+            badge.style.alignItems = "center";
+            badge.style.gap = "6px";
+            badge.style.cursor = "pointer";
+            badge.innerText = "👤 " + currentUser.name;
+            badge.onclick = function() { if (typeof openProfileModal === "function") openProfileModal(); };
         }
         const cName = document.getElementById("commentName");
         if (cName && !cName.value) cName.value = currentUser.name;
     } else {
-        if (gate) gate.style.display = "flex";
-        if (main) main.style.display = "none";
+        if (gate) gate.style.display = "none";
+        if (main) main.style.display = "block";
+        const badge = document.getElementById("userBadge");
+        if (badge) {
+            badge.style.display = "inline-flex";
+            badge.innerText = "👤 Profile";
+            badge.onclick = function() { if (typeof openProfileModal === "function") openProfileModal(); };
+        }
     }
 }
 
