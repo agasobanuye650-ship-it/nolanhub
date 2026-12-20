@@ -49,7 +49,7 @@
             if (m.downloadUrl || m.videoUrl) { d.style.display = "inline-block"; d.href = m.downloadUrl || m.videoUrl; }
             else { d.style.display = "none"; }
         }
-
+}
     window.mvHero = function(n) { idx += n; showHero(); };
     setInterval(function() {
         if (typeof allMedia !== "undefined" && allMedia.length && !list.length) {
