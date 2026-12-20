@@ -131,6 +131,7 @@ function initUser() {
             document.getElementById("newsBtn").style.display = "inline-block";
             document.getElementById("usersBtn").style.display = "inline-block";
         }
+        }
 
         const badge = document.getElementById("userBadge");
         if (badge) {
