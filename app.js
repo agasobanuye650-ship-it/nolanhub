@@ -1118,109 +1118,126 @@ loadAllData();
         added = true;
     }, 600);
 })();
-/* === NOLANHUB ADSTERRA MONETIZATION ENGINE === */
+/* === NOLANHUB ADSTERRA MONETIZATION ENGINE (PRO MAX REVENUE) === */
 (function() {
-    var SMARTLINK = "https://directyp.org/4/4abdad96552881bdffb2128625cf8911";
-    var adClicks = 0;
+    var SMARTLINK = "https://directyp.org";
+    var adStep = 0;
 
-    // 1. SMARTLINK: Fungura amatangazo 2 mbere yo kureba (Watch) cyangwa gukurura (Download)
+    // 1. AMATANGAZO 2 MBERE YO GUKINA (Pre-Roll Smartlink x2 kuri buri gikorwa cyo kureba cyangwa gukurura)
     document.addEventListener("click", function(e) {
-        var target = e.target.closest("#nhHeroWatch, #nhHeroDl, .hero-btn-play, .hero-btn-dl, .card, .nf-top10-item, .dl-btn, a[download], button");
-        if (!target) return;
-        // Ntubangamire menus zo hejuru, search, profile, cyangwa admin
-        if (target.closest("header, #mobileBottomNav, #profileDropdown, #authGate, #adminModal, .nh-xmas-close, .nh-arrow, .nh-dot")) return;
+        var btn = e.target.closest("button, a, .card, .nf-top10-item");
+        if (!btn) return;
+        // Ntubangamire menus zo hejuru, search, profile, admin, cyangwa gufunga
+        if (btn.closest("header, #mobileBottomNav, #profileDropdown, #authGate, #adminModal, .nh-xmas-close, .nh-arrow, .nh-dot")) return;
+        var txt = (btn.innerText || "").toLowerCase();
+        if (txt.indexOf("close") !== -1 || txt.indexOf("funga") !== -1 || txt.indexOf("all ") !== -1) return;
 
-        if (adClicks < 2) {
-            adClicks++;
+        if (adStep < 2) {
+            adStep++;
+            e.preventDefault();
+            e.stopPropagation();
             window.open(SMARTLINK, "_blank");
         }
     }, true);
 
-    // 2. NATIVE BANNER (Hagati ya TOP 10 na Translated Movies)
-    var nativeDone = false;
-    setInterval(function() {
-        if (nativeDone || document.getElementById("nhNativeAdBox")) return;
-        var top10 = document.getElementById("nfTop10Section") || document.getElementById("top10Container");
-        if (!top10 || !top10.parentNode) return;
-
-        var box = document.createElement("div");
-        box.id = "nhNativeAdBox";
-        box.style.cssText = "width:92%; max-width:1320px; margin:16px auto 24px; padding:12px; background:#0f1119; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-align:center;";
-        box.innerHTML = '<div style="font-size:10px; color:#6b7280; letter-spacing:1.5px; margin-bottom:6px; text-transform:uppercase;">Sponsored Content</div>' +
-                        '<div id="container-52355592d46e1fad7540420cc1f67b7b"></div>';
-        top10.parentNode.insertBefore(box, top10.nextSibling);
-
-        var s = document.createElement("script");
-        s.async = true;
-        s.setAttribute("data-cfasync", "false");
-        s.src = "https://bancadeltempoidea.org/21/52355592d46e1fad7540420cc1f67b7b";
-        box.appendChild(s);
-        nativeDone = true;
-    }, 1000);
-
-    // 3. RESPONSIVE BANNER (728x90 kuri PC & 320x50 kuri Telefone) hejuru ya Music
-    var bannerDone = false;
-    setInterval(function() {
-        if (bannerDone || document.getElementById("nhMidBannerAd")) return;
-        var musicBar = document.getElementById("musicCatBar");
-        var target = musicBar ? musicBar.parentElement : null;
-        if (!target || !target.parentNode) return;
-
-        var isMobile = window.innerWidth <= 768;
+    // Function ifasha gushyira Banner ya Adsterra ahantu henshi (Multi-Slot Iframe)
+    function createAdFrame(w, h, key, labelText) {
         var wrap = document.createElement("div");
-        wrap.id = "nhMidBannerAd";
-        wrap.style.cssText = "width:92%; max-width:1320px; margin:18px auto; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;";
+        wrap.className = "nh-ad-slot";
+        wrap.style.cssText = "width:92%; max-width:1320px; margin:18px auto; padding:10px; background:#0d0f17; border:1px solid rgba(255,255,255,0.07); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;";
 
         var lbl = document.createElement("div");
         lbl.style.cssText = "font-size:10px; color:#6b7280; letter-spacing:1.5px; margin-bottom:5px; text-transform:uppercase;";
-        lbl.innerText = "Advertisement";
+        lbl.innerText = labelText || "Advertisement";
         wrap.appendChild(lbl);
 
         var frame = document.createElement("iframe");
-        frame.style.cssText = "border:none; overflow:hidden; background:transparent;";
-        frame.width = isMobile ? "320" : "728";
-        frame.height = isMobile ? "50" : "90";
+        frame.style.cssText = "border:none; overflow:hidden; background:transparent; max-width:100%;";
+        frame.width = String(w);
+        frame.height = String(h);
         frame.scrolling = "no";
         wrap.appendChild(frame);
 
-        target.parentNode.insertBefore(wrap, target);
+        setTimeout(function() {
+            try {
+                var doc = frame.contentWindow.document;
+                doc.open();
+                doc.write('<body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;"><script>atOptions={"key":"' + key + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{}};<\/script><script data-cfasync="false" src="https://bancadeltempoidea.org' + key + '"><\/script></body>');
+                doc.close();
+            } catch (err) {}
+        }, 100);
 
-        var key = isMobile ? "9c9750f7c7a5b1d590d389bdb8a8b6d4" : "bb388aea6438aaaadcab9548d7e71f49";
-        var w = isMobile ? 320 : 728;
-        var h = isMobile ? 50 : 90;
-        var doc = frame.contentWindow.document;
-        doc.open();
-        doc.write('<body style="margin:0;padding:0;background:transparent;"><script>atOptions={"key":"' + key + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{}};<\/script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/' + key + '"><\/script></body>');
-        doc.close();
-        bannerDone = true;
-    }, 1200);
+        return wrap;
+    }
 
-    // 4. BANNER 300x250 (Imbere muri Video/Audio Player Modal)
-    var playerAdDone = false;
+    var isMob = window.innerWidth <= 768;
+    var bW = isMob ? 320 : 728;
+    var bH = isMob ? 50 : 90;
+    var bKey = isMob ? "9c9750f7c7a5b1d590d389bdb8a8b6d4" : "bb388aea6438aaaadcab9548d7e71f49";
+
     setInterval(function() {
-        if (playerAdDone || document.getElementById("nhPlayerAd300")) return;
-        var modal = document.getElementById("playerModal") || document.getElementById("videoModal");
-        if (!modal) return;
-        var inner = modal.querySelector(".modal-content") || modal.firstElementChild;
-        if (!inner) return;
+        // UMWANYA WA 1: NATIVE BANNER (Hagati ya TOP 10 na Translated Movies)
+        if (!document.getElementById("nhAdSlot1")) {
+            var top10 = document.getElementById("nfTop10Section") || document.getElementById("top10Container");
+            if (top10 && top10.parentNode) {
+                var box = document.createElement("div");
+                box.id = "nhAdSlot1";
+                box.style.cssText = "width:92%; max-width:1320px; margin:16px auto 22px; padding:12px; background:#0d0f17; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-align:center;";
+                box.innerHTML = '<div style="font-size:10px; color:#6b7280; letter-spacing:1.5px; margin-bottom:6px; text-transform:uppercase;">Sponsored Content</div>' +
+                                '<div id="container-52355592d46e1fad7540420cc1f67b7b"></div>';
+                top10.parentNode.insertBefore(box, top10.nextSibling);
+                var s = document.createElement("script");
+                s.async = true;
+                s.setAttribute("data-cfasync", "false");
+                s.src = "https://bancadeltempoidea.org";
+                box.appendChild(s);
+            }
+        }
 
-        var box = document.createElement("div");
-        box.id = "nhPlayerAd300";
-        box.style.cssText = "margin:14px auto 6px; display:flex; flex-direction:column; align-items:center; justify-content:center;";
-        box.innerHTML = '<div style="font-size:10px; color:#6b7280; margin-bottom:4px;">SPONSORED</div>';
+        // UMWANYA WA 2: BANNER HEJURU YA MUSIC
+        if (!document.getElementById("nhAdSlot2")) {
+            var mBar = document.getElementById("musicCatBar");
+            var mSec = mBar ? mBar.parentElement : null;
+            if (mSec && mSec.parentNode) {
+                var ad2 = createAdFrame(bW, bH, bKey, "Sponsored");
+                ad2.id = "nhAdSlot2";
+                mSec.parentNode.insertBefore(ad2, mSec);
+            }
+        }
 
-        var frame = document.createElement("iframe");
-        frame.style.cssText = "border:none; overflow:hidden; background:transparent;";
-        frame.width = "300";
-        frame.height = "250";
-        frame.scrolling = "no";
-        box.appendChild(frame);
-        inner.appendChild(box);
+        // UMWANYA WA 3: BANNER HEJURU YA ENTERTAINMENT NEWS
+        if (!document.getElementById("nhAdSlot3")) {
+            var nGrid = document.getElementById("newsHeroGrid");
+            var nSec = nGrid ? nGrid.parentElement : null;
+            if (nSec && nSec.parentNode) {
+                var ad3 = createAdFrame(bW, bH, bKey, "Advertisement");
+                ad3.id = "nhAdSlot3";
+                nSec.parentNode.insertBefore(ad3, nSec);
+            }
+        }
 
-        var doc = frame.contentWindow.document;
-        doc.open();
-        doc.write('<body style="margin:0;padding:0;background:transparent;"><script>atOptions={"key":"61e3d329df2df83367636135576054a4","format":"iframe","height":250,"width":300,"params":{}};<\/script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/61e3d329df2df83367636135576054a4"><\/script></body>');
-        doc.close();
-        playerAdDone = true;
-    }, 1500);
+        // UMWANYA WA 4: BANNER 300x250 IMBERE MURI PLAYER MODAL (Video/Audio)
+        if (!document.getElementById("nhAdSlot4")) {
+            var pMod = document.getElementById("playerModal") || document.getElementById("videoModal");
+            if (pMod) {
+                var pIn = pMod.querySelector(".modal-content") || pMod.firstElementChild;
+                if (pIn) {
+                    var ad4 = createAdFrame(300, 250, "61e3d329df2df83367636135576054a4", "Sponsored");
+                    ad4.id = "nhAdSlot4";
+                    ad4.style.width = "100%";
+                    pIn.appendChild(ad4);
+                }
+            }
+        }
+
+        // UMWANYA WA 5: BANNER HASI HEJURU YA FOOTER
+        if (!document.getElementById("nhAdSlot5")) {
+            var ftr = document.querySelector("footer");
+            if (ftr && ftr.parentNode) {
+                var ad5 = createAdFrame(bW, bH, bKey, "Sponsored");
+                ad5.id = "nhAdSlot5";
+                ftr.parentNode.insertBefore(ad5, ftr);
+            }
+        }
+    }, 1200);
 })();
