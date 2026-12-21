@@ -600,41 +600,57 @@ function openSingleSong(id) {
         modal = document.createElement("div");
         modal.id = "singleSongModal";
         modal.className = "modal";
-        modal.innerHTML = '<div class="modal-content" style="text-align:center;max-width:400px;">' +
-            '<img id="ssCover" class="single-song-cover" src="" alt="" style="width:160px;height:160px;border-radius:12px;object-fit:cover;margin:0 auto 12px;display:block;border:2px solid #1db954;">' +
-            '<h2 id="ssTitle" style="margin-bottom:4px;"></h2>' +
-            '<p id="ssArtist" style="color:#9ca3af;font-size:13px;margin-bottom:6px;"></p>' +
-            '<span id="ssGenre" class="badge music"></span>' +
-            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">' +
-                '<button class="btn-action" style="background:#1db954;color:black;" id="ssPlayAudioBtn">▶ Play Audio</button>' +
-                '<a href="#" target="_blank" class="btn-action btn-download" id="ssDownloadMp3Btn">⬇ Download MP3</a>' +
-                '<button class="btn-action btn-play" id="ssWatchVideoBtn">🎬 Watch Video</button>' +
-                '<a href="#" target="_blank" class="btn-action" style="background:#2563eb;color:white;" id="ssDownloadMp4Btn">⬇ Download MP4</a>' +
-            '</div>' +
-            '<div class="modal-btns" style="justify-content:center;margin-top:16px;">' +
-                '<button class="btn-action btn-save" style="max-width:120px;" onclick="closeModal(\'singleSongModal\')">Funga</button>' +
-            '</div></div>';
         document.body.appendChild(modal);
     }
-    document.getElementById("ssCover").src = song.image || "https://placeholder.com";
-    document.getElementById("ssTitle").innerText = song.title;
-    document.getElementById("ssArtist").innerText = song.creator;
-    document.getElementById("ssGenre").innerText = getMusicLabel(song.type);
+    const vidUrl = song.videoLink || song.link || "";
+    const audUrl = song.link || "";
+    const hasSeparateVideo = Boolean(song.videoLink && song.videoLink !== song.link);
+
+    modal.innerHTML = [
+        '<div class="modal-content" style="text-align:center; max-width:420px; width:92%; background:#12141c; border:1px solid rgba(255,255,255,0.14); border-radius:18px; padding:22px;">',
+        '  <img id="ssCover" src="' + (song.image || 'https://placeholder.com') + '" alt="" style="width:170px; height:170px; border-radius:14px; object-fit:cover; margin:0 auto 12px; display:block; box-shadow:0 10px 28px rgba(0,0,0,0.75);">',
+        '  <h2 style="margin:0 0 4px; font-size:20px; font-weight:900; color:#fff;">' + (song.title || 'Song') + '</h2>',
+        '  <p style="color:#9ca3af; font-size:13.5px; margin:0 0 8px;">' + (song.creator || 'Artist') + '</p>',
+        '  <span class="badge music" style="display:inline-block; margin-bottom:14px;">' + getMusicLabel(song.type) + '</span>',
+        '  <div id="ssInlinePlayer" style="display:none; margin-bottom:14px; border-radius:12px; overflow:hidden; background:#08090c; border:1px solid rgba(255,255,255,0.1);"></div>',
+        '  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">',
+        '    <button id="ssPlayAudioBtn" style="background:#1db954; color:#000; border:none; border-radius:10px; padding:11px 10px; font-size:13px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; width:100%;">▶ Play Audio</button>',
+        '    <a id="ssDownloadMp3Btn" href="' + (audUrl || '#') + '" target="_blank" style="background:#1f2433; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:11px 10px; font-size:13px; font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px; width:100%; box-sizing:border-box;">⬇ Download MP3</a>',
+        '    <button id="ssWatchVideoBtn" style="background:#e50914; color:#fff; border:none; border-radius:10px; padding:11px 10px; font-size:13px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; width:100%;">🎬 Watch Video</button>',
+        '    <a id="ssDownloadMp4Btn" href="' + (vidUrl || '#') + '" target="_blank" style="background:#2563eb; color:#fff; border:none; border-radius:10px; padding:11px 10px; font-size:13px; font-weight:700; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px; width:100%; box-sizing:border-box;">⬇ Download MP4</a>',
+        '  </div>',
+        '  <div style="margin-top:16px;">',
+        '    <button onclick="document.getElementById(\'ssInlinePlayer\').innerHTML=\'\'; closeModal(\'singleSongModal\');" style="background:#dc2626; color:#fff; border:none; border-radius:10px; padding:10px 28px; font-size:13.5px; font-weight:800; cursor:pointer; width:100%;">Close</button>',
+        '  </div>',
+        '</div>'
+    ].join("");
+
+    // Play Audio imbere muri NolanHub (ntibifungukire hanze muri Drive)
     document.getElementById("ssPlayAudioBtn").onclick = function() {
-        closeModal("singleSongModal");
-        playBoomSong(song.id);
-    };
-    document.getElementById("ssDownloadMp3Btn").href = song.link || "#";
-    document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
-    const vidUrl = song.videoLink || song.link;
-    document.getElementById("ssWatchVideoBtn").onclick = function() {
         incrementView(song.id);
-        window.open(vidUrl, "_blank");
+        var pBox = document.getElementById("ssInlinePlayer");
+        pBox.style.display = "block";
+        var driveMatch = audUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || audUrl.match(/id=([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+            pBox.innerHTML = '<iframe src="https://google.com' + driveMatch[1] + '/preview" style="width:100%; height:82px; border:none;" allow="autoplay"></iframe>';
+        } else {
+            pBox.innerHTML = '<audio controls autoplay style="width:100%; height:44px; outline:none;"><source src="' + audUrl + '"></audio>';
+        }
     };
-    document.getElementById("ssDownloadMp4Btn").href = vidUrl || "#";
+
+    // Watch Video imbere muri NolanHub (ntibifungukire hanze muri Drive)
+    document.getElementById("ssWatchVideoBtn").onclick = function() {
+        document.getElementById("ssInlinePlayer").innerHTML = "";
+        closeModal("singleSongModal");
+        incrementView(song.id);
+        openCustomVideoPlayer(song.title + (hasSeparateVideo ? " (Official Video)" : ""), vidUrl);
+    };
+
+    document.getElementById("ssDownloadMp3Btn").onclick = function() { incrementView(song.id); };
     document.getElementById("ssDownloadMp4Btn").onclick = function() { incrementView(song.id); };
     modal.style.display = "flex";
 }
+
 let currentBoomSongId = null;
 function playBoomSong(id) {
     const song = allMedia.find(function(m) { return m.id === id; });
