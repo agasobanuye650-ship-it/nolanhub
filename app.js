@@ -1136,7 +1136,7 @@ loadAllData();
 })();
 /* === NOLANHUB ADSTERRA MONETIZATION ENGINE (FULL WORKING) === */
 (function() {
-    var SMARTLINK = "https://directyp.org";
+  var SMARTLINK = "https://directyp.org";
     var adStep = 0;
 
     // 1. AMATANGAZO 2 MBERE YO GUKINA (Pre-Roll Smartlink x2)
