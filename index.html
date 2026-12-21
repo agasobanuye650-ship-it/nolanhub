@@ -406,7 +406,9 @@ background-position: center 20% !important;
       var tit = document.getElementById("nhHeroTitle");
       if (tit) tit.innerText = item.title || "Featured Movie";
 
-      var inp = document.getElementById("nhHeroInterp");
+  var realInterp = item.interpreter || item.creator || "NolanHub";
+if (inp) inp.innerText = "🎙 " + realInterp;
+
       if (inp) inp.innerText = item.interpreter ? "🎙 " + item.interpreter : "🎙 NolanHub";
 
       var dsc = document.getElementById("nhHeroDesc");
