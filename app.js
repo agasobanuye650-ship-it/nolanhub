@@ -1178,7 +1178,7 @@ loadAllData();
             '<script type="text/javascript">',
             'atOptions = { "key" : "' + key + '", "format" : "iframe", "height" : ' + h + ', "width" : ' + w + ', "params" : {} };',
             '<\/script>',
-            '<script type="text/javascript" src="https://bancadeltempoidea.org' + key + '"><\/script>',
+           '<script type="text/javascript" src="https://bancadeltempoidea.org' + key + '"><\/script>',
             '</body></html>'
         ].join("");
 
