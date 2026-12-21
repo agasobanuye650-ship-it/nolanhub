@@ -481,55 +481,31 @@ function renderMedia() {
         }
     }
 
-    const allMusic = allMedia.filter(function(m) { return isMusicItem(m) && (m.title || "").toLowerCase().includes(search); });
-    let filteredMusic = [];
+       musicGrid.innerHTML = filteredMusic.map(function(m) {
+        const vidUrl = m.videoLink || m.link || "#";
+        const delBtn = isAdmin ? '<button class="btn-action" style="background:#7f1d1d;color:white;padding:6px 10px;border-radius:8px;border:none;cursor:pointer;" onclick="deleteMedia(\'' + m.id + '\')" title="Delete">🗑</button>' : '';
+        return '<div class="card" style="background:#12141c; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); display:flex; flex-direction:column;">' +
+            '<div style="position:relative; aspect-ratio:1/1; overflow:hidden; cursor:pointer;" onclick="playSongInNolanHub(\'' + m.id + '\')">' +
+                '<img src="' + (m.image || 'https://placeholder.com') + '" alt="' + (m.title || '') + '" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">' +
+                '<div style="position:absolute; inset:0; background:rgba(0,0,0,0.28); display:flex; align-items:center; justify-content:center;">' +
+                    '<div style="width:46px; height:46px; border-radius:50%; background:rgba(229,9,20,0.92); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:0 4px 16px rgba(0,0,0,0.6);">▶</div>' +
+                '</div>' +
+            '</div>' +
+            '<div style="padding:12px; display:flex; flex-direction:column; flex:1; justify-content:space-between;">' +
+                '<div>' +
+                    '<span class="badge music" style="font-size:10px; margin-bottom:6px; display:inline-block;">' + getMusicLabel(m.type) + '</span>' +
+                    '<h3 style="margin:0 0 4px; font-size:15px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + (m.title || 'Song') + '</h3>' +
+                    '<p style="margin:0 0 10px; font-size:12px; color:#9ca3af;">' + (m.creator || 'Artist') + ' • 🎧 ' + (m.views || 0) + '</p>' +
+                '</div>' +
+                '<div style="display:flex; gap:6px; align-items:center;">' +
+                    '<button class="btn-action btn-play" style="flex:1; padding:8px 10px; font-size:12.5px; font-weight:800; border-radius:8px; justify-content:center;" onclick="playSongInNolanHub(\'' + m.id + '\')">▶ Watch</button>' +
+                    '<a href="' + vidUrl + '" target="_blank" class="btn-action btn-download" style="flex:1; padding:8px 10px; font-size:12.5px; font-weight:700; border-radius:8px; text-align:center; text-decoration:none; justify-content:center;" onclick="incrementView(\'' + m.id + '\')">⬇ Download</a>' +
+                    delBtn +
+                '</div>' +
+            '</div>' +
+        '</div>';
+    }).join("");
 
-    if (currentMusicCategory === "all") {
-        filteredMusic = allMusic;
-    } else if (currentMusicCategory === "trending" || currentMusicCategory === "popular" || currentMusicCategory === "top10") {
-        const limit = currentMusicCategory === "top10" ? 10 : 15;
-        filteredMusic = allMusic.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, limit);
-    } else if (currentMusicCategory === "new") {
-        filteredMusic = allMusic.slice(0, 15);
-    } else if (currentMusicCategory === "audio_only") {
-        filteredMusic = allMusic.filter(function(m) { return m.link && !m.videoLink; });
-    } else if (currentMusicCategory === "video_only") {
-        filteredMusic = allMusic.filter(function(m) { return !!m.videoLink; });
-    } else {
-        filteredMusic = allMusic.filter(function(m) { return m.type === "music_" + currentMusicCategory; });
-    }
-    if (search) {
-        filteredMusic = filteredMusic.filter(function(m) {
-            return (m.title || "").toLowerCase().includes(search) || (m.creator || "").toLowerCase().includes(search);
-        });
-    }
-
-    window.currentMusicPlaylist = filteredMusic;
-
-    if (musicGrid) {
-        if (filteredMusic.length === 0) {
-            musicGrid.innerHTML = '<p style="color:#9ca3af; font-size:14px;">Nta ndirimbo zibonetse muri iyi njyana.</p>';
-        } else {
-            musicGrid.innerHTML = filteredMusic.map(function(m, idx) {
-                const poster = m.image ? '<img src="' + m.image + '" alt="">' : '🎵';
-                const delBtn = isAdmin ? `<button class="btn-action" style="background:#7f1d1d;color:white;max-width:36px;" onclick="deleteMedia('${m.id}')">🗑</button>` : '';
-                const rankTag = (currentMusicCategory === "top10" || currentMusicCategory === "trending") ? '#' + (idx + 1) + ' • ' : '';
-                return `<div class="card">
-                    <div class="card-poster" onclick="openSingleSong('${m.id}')" style="cursor:pointer;">${poster}</div>
-                    <div class="card-body">
-                        <span class="badge music">${rankTag}${getMusicLabel(m.type)}</span>
-                        <div class="card-title" onclick="openSingleSong('${m.id}')" style="cursor:pointer;">${m.title}</div>
-                        <div class="card-sub">${m.creator} • 🎧 ${m.views || 0}</div>
-                        <div class="card-actions">
-                            <button class="btn-action btn-play" onclick="playBoomSong('${m.id}')">▶ Umva</button>
-                            <button class="btn-action btn-download" onclick="openSingleSong('${m.id}')">📄 Options</button>
-                            ${delBtn}
-                        </div></div></div>`;
-            }).join("");
-        }
-    }
-
- }
 let activeSeriesTitle = "";
 let activeSeason = "";
 
