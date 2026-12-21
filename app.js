@@ -1063,3 +1063,58 @@ loadAllData();
         built = true;
     }, 800);
 })();
+/* === NOLANHUB CHRISTMAS & NEW YEAR 2027 GREETING BANNER === */
+(function() {
+    if (sessionStorage.getItem("hideXmasBanner") === "1") return;
+
+    var st = document.createElement("style");
+    st.textContent = [
+        "@keyframes nhSnowFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 0.9; } 100% { transform: translateY(65px) rotate(360deg); opacity: 0.1; } }",
+        "@keyframes nhGlowPulse { 0%, 100% { box-shadow: 0 6px 24px rgba(229, 9, 20, 0.35); } 50% { box-shadow: 0 6px 32px rgba(245, 158, 11, 0.55); } }",
+        ".nh-xmas-bar { position: relative; width: 92%; max-width: 1320px; margin: 14px auto 10px; padding: 14px 44px 14px 20px; border-radius: 14px; background: linear-gradient(135deg, #1b0b10 0%, #2c0d16 45%, #121722 100%); border: 1.5px solid rgba(245, 158, 11, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 14px; overflow: hidden; animation: nhGlowPulse 3.5s infinite ease-in-out; z-index: 10; }",
+        ".nh-xmas-left { display: flex; align-items: center; gap: 14px; z-index: 2; }",
+        ".nh-xmas-icons { font-size: 30px; line-height: 1; display: flex; align-items: center; gap: 4px; filter: drop-shadow(0 2px 8px rgba(245,158,11,0.5)); }",
+        ".nh-xmas-text { display: flex; flex-direction: column; gap: 3px; }",
+        ".nh-xmas-title { font-size: 15px; font-weight: 900; color: #ffffff; letter-spacing: 0.3px; }",
+        ".nh-xmas-title span { color: #fbbf24; }",
+        ".nh-xmas-sub { font-size: 12.5px; font-weight: 600; color: #e5e7eb; }",
+        ".nh-xmas-gifts { font-size: 26px; display: flex; align-items: center; gap: 6px; z-index: 2; }",
+        ".nh-xmas-close { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.12); border: none; color: #fff; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; }",
+        ".nh-xmas-close:hover { background: #e50914; }",
+        ".nh-flake { position: absolute; top: -10px; color: #fff; font-size: 12px; pointer-events: none; z-index: 1; animation: nhSnowFall 4s linear infinite; }",
+        "@media (max-width: 768px) { .nh-xmas-bar { padding: 12px 38px 12px 14px; margin: 10px auto 8px; } .nh-xmas-icons { font-size: 24px; } .nh-xmas-title { font-size: 13px; } .nh-xmas-sub { font-size: 11.5px; } .nh-xmas-gifts { display: none; } }"
+    ].join("");
+    document.head.appendChild(st);
+
+    var added = false;
+    setInterval(function() {
+        if (added || document.getElementById("nhXmasBanner")) return;
+        var hero = document.getElementById("nhHeroSection");
+        var mainApp = document.getElementById("mainApp");
+        if (!hero && !mainApp) return;
+
+        var bar = document.createElement("div");
+        bar.id = "nhXmasBanner";
+        bar.className = "nh-xmas-bar";
+        bar.innerHTML = [
+            '<span class="nh-flake" style="left:8%; animation-delay:0s;">❄</span>',
+            '<span class="nh-flake" style="left:28%; animation-delay:1.2s;">✨</span>',
+            '<span class="nh-flake" style="left:52%; animation-delay:0.6s;">❄</span>',
+            '<span class="nh-flake" style="left:75%; animation-delay:1.8s;">✨</span>',
+            '<span class="nh-flake" style="left:90%; animation-delay:0.9s;">❄</span>',
+            '<div class="nh-xmas-left">',
+            '  <div class="nh-xmas-icons">🎄🎅</div>',
+            '  <div class="nh-xmas-text">',
+            '    <div class="nh-xmas-title">🎄 NolanHub wishes you a <span>Merry Christmas &amp; a Happy New Year 2027!</span></div>',
+            '    <div class="nh-xmas-sub">✨ Enjoy unlimited movies &amp; music in Full HD!</div>',
+            '  </div>',
+            '</div>',
+            '<div class="nh-xmas-gifts">🎁✨🥂</div>',
+            '<button class="nh-xmas-close" title="Close" onclick="document.getElementById(\'nhXmasBanner\').remove(); sessionStorage.setItem(\'hideXmasBanner\', \'1\');">✕</button>'
+        ].join("");
+
+        if (hero && hero.parentNode) hero.parentNode.insertBefore(bar, hero);
+        else mainApp.prepend(bar);
+        added = true;
+    }, 600);
+})();
