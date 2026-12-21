@@ -242,142 +242,54 @@
        <!-- BIG HERO BANNER (PC & Mobile Auto-Slider) -->
 <style>
   .hero, #mbMobileHero { display: none !important; }
-  .nh-hero {
-    position: relative;
-    width: 100%;
-    height: 470px;
-    background: #0d0f17 url('https://unsplash.com') 
-     background-size: cover !important;
-background-position: center 20% !important;
-
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    margin-bottom: 22px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    transition: background-image 0.6s ease-in-out;
-  }
-  .nh-hero-grad {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(8,9,12,0.96) 0%, rgba(8,9,12,0.72) 45%, rgba(8,9,12,0.12) 100%),
-                linear-gradient(0deg, rgba(8,9,12,1) 0%, rgba(8,9,12,0.25) 55%, rgba(8,9,12,0.35) 100%);
-  }
-  .nh-hero-body {
-    position: relative;
-    z-index: 2;
-    width: 92%;
-    max-width: 1300px;
-    margin: 0 auto;
-    padding-bottom: 46px;
-  }
-  .nh-hero-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(20, 22, 30, 0.85);
-    border: 1px solid rgba(255,255,255,0.16);
-    color: #fff;
-    font-size: 11.5px;
-    font-weight: 800;
-    padding: 5px 12px;
-    border-radius: 20px;
-    margin-bottom: 12px;
-  }
-  .nh-hero-title {
-    font-size: 44px;
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.08;
-    text-transform: uppercase;
-    max-width: 580px;
-    margin-bottom: 10px;
-    text-shadow: 0 4px 18px rgba(0,0,0,0.9);
-  }
-  .nh-hero-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #d1d5db;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-  }
-  .nh-hero-desc {
-    font-size: 14px;
-    color: #b8bec9;
-    max-width: 520px;
-    line-height: 1.5;
-    margin-bottom: 20px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+  .nh-hero { position: relative; width: 100%; height: 460px; background: #0d0f17; display: flex; align-items: center; overflow: hidden; margin-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .nh-hero-bg { position: absolute; inset: -20px; background-size: cover; background-position: center 20%; filter: blur(18px) brightness(0.45); transform: scale(1.08); transition: background-image 0.6s ease-in-out; z-index: 0; }
+  .nh-hero-grad { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,12,0.95) 0%, rgba(8,9,12,0.72) 55%, rgba(8,9,12,0.45) 100%), linear-gradient(0deg, rgba(8,9,12,1) 0%, transparent 45%); z-index: 1; }
+  .nh-hero-inner { position: relative; z-index: 2; width: 92%; max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  .nh-hero-body { flex: 1; max-width: 620px; }
+  .nh-hero-poster-box { width: 245px; height: 360px; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 45px rgba(0,0,0,0.9); border: 1.5px solid rgba(255,255,255,0.18); flex-shrink: 0; background: #141722; }
+  .nh-hero-poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nh-hero-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(229, 9, 20, 0.2); border: 1px solid rgba(229, 9, 20, 0.5); color: #fff; font-size: 11.5px; font-weight: 800; padding: 5px 12px; border-radius: 20px; margin-bottom: 12px; }
+  .nh-hero-title { font-size: 42px; font-weight: 900; color: #fff; line-height: 1.08; text-transform: uppercase; margin-bottom: 10px; text-shadow: 0 4px 18px rgba(0,0,0,0.9); }
+  .nh-hero-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: #d1d5db; margin-bottom: 12px; flex-wrap: wrap; }
+  .nh-hero-desc { font-size: 14px; color: #b8bec9; line-height: 1.5; margin-bottom: 22px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .nh-hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .nh-btn-watch {
-    background: #e50914;
-    color: #fff;
-    border: none;
-    padding: 12px 26px;
-    border-radius: 8px;
-    font-size: 14.5px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(229,9,20,0.45);
-  }
-  .nh-btn-dl {
-    background: rgba(255,255,255,0.12);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.22);
-    padding: 11px 22px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    backdrop-filter: blur(8px);
-  }
-  .nh-hero-dots {
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 3;
-    display: flex;
-    gap: 7px;
-  }
-  .nh-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.35);
-    cursor: pointer;
-    transition: 0.25s;
-  }
+  .nh-btn-watch { background: #e50914; color: #fff; border: none; padding: 12px 26px; border-radius: 8px; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(229,9,20,0.45); }
+  .nh-btn-dl { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 11px 22px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .nh-hero-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 7px; }
+  .nh-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; transition: 0.25s; }
   .nh-dot.active { width: 24px; border-radius: 6px; background: #e50914; }
   @media (max-width: 768px) {
-    .nh-hero { height: 420px; }
-    .nh-hero-body { padding-bottom: 40px; }
-    .nh-hero-title { font-size: 28px; max-width: 90%; }
-    .nh-hero-desc { font-size: 12.5px; -webkit-line-clamp: 3; }
+    .nh-hero { height: 430px; align-items: flex-end; }
+    .nh-hero-bg { inset: 0; filter: none; transform: none; background-position: center top; }
+    .nh-hero-grad { background: linear-gradient(0deg, rgba(8,9,12,1) 0%, rgba(8,9,12,0.75) 45%, rgba(8,9,12,0.15) 100%); }
+    .nh-hero-poster-box { display: none; }
+    .nh-hero-inner { padding-bottom: 38px; }
+    .nh-hero-title { font-size: 27px; }
+    .nh-hero-desc { font-size: 12.5px; -webkit-line-clamp: 2; margin-bottom: 16px; }
     .nh-btn-watch { padding: 10px 20px; font-size: 13.5px; }
     .nh-btn-dl { padding: 9px 16px; font-size: 13px; }
   }
 </style>
 
 <section class="nh-hero" id="nhHeroSection">
+  <div class="nh-hero-bg" id="nhHeroBg"></div>
   <div class="nh-hero-grad"></div>
-  <div class="nh-hero-body">
-    <div class="nh-hero-pill" id="nhHeroPill">🔥 #1 TRENDING MOVIE</div>
-    <h1 class="nh-hero-title" id="nhHeroTitle">FEATURED MOVIE</h1>
-    <div class="nh-hero-meta" id="nhHeroMeta">
-      <span style="color:#f59e0b;">★ 9.4</span> • <span>HD</span> • <span id="nhHeroInterp" style="color:#34d399;">🎙 NolanHub</span>
+  <div class="nh-hero-inner">
+    <div class="nh-hero-body">
+      <div class="nh-hero-pill" id="nhHeroPill">🔥 #1 TRENDING MOVIE</div>
+      <h1 class="nh-hero-title" id="nhHeroTitle">FEATURED MOVIE</h1>
+      <div class="nh-hero-meta">
+        <span style="color:#f59e0b;">★ 9.4</span> • <span>HD</span> • <span id="nhHeroInterp" style="color:#34d399;">🎙 NolanHub</span>
+      </div>
+      <p class="nh-hero-desc" id="nhHeroDesc">Stream the latest Kinyarwanda translated movies, trending series, and hottest music in Full HD quality exclusively on NolanHub.</p>
+      <div class="nh-hero-actions">
+        <button class="nh-btn-watch" id="nhHeroWatch">▶ Watch Now</button>
+        <a class="nh-btn-dl" id="nhHeroDl" href="#" target="_blank">⬇ Download</a>
+      </div>
     </div>
-    <p class="nh-hero-desc" id="nhHeroDesc">Stream the latest Kinyarwanda translated movies, trending series, and hottest music in Full HD quality exclusively on NolanHub.</p>
-    <div class="nh-hero-actions">
-      <button class="nh-btn-watch" id="nhHeroWatch">▶ Watch Now</button>
-      <a class="nh-btn-dl" id="nhHeroDl" href="#" target="_blank">⬇ Download</a>
+    <div class="nh-hero-poster-box">
+      <img id="nhHeroPosterImg" src="" alt="Movie Poster">
     </div>
   </div>
   <div class="nh-hero-dots" id="nhHeroDots"></div>
@@ -385,9 +297,7 @@ background-position: center 20% !important;
 
 <script>
   (function() {
-    var nhIdx = 0;
-    var nhSlides = [];
-
+    var nhIdx = 0, nhSlides = [];
     function updateNhHero() {
       if (!nhSlides.length && typeof allMedia !== "undefined" && Array.isArray(allMedia)) {
         nhSlides = allMedia.filter(function(m) { return (m.type || "").indexOf("music") !== 0 && m.image; }).slice(0, 6);
@@ -395,53 +305,39 @@ background-position: center 20% !important;
       if (!nhSlides.length) return;
       if (nhIdx >= nhSlides.length) nhIdx = 0;
       if (nhIdx < 0) nhIdx = nhSlides.length - 1;
-
       var item = nhSlides[nhIdx];
-      var sec = document.getElementById("nhHeroSection");
-      if (sec && item.image) sec.style.backgroundImage = "url('" + item.image + "')";
-
+      var bg = document.getElementById("nhHeroBg");
+      if (bg && item.image) bg.style.backgroundImage = "url('" + item.image + "')";
+      var pImg = document.getElementById("nhHeroPosterImg");
+      if (pImg && item.image) pImg.src = item.image;
       var pill = document.getElementById("nhHeroPill");
       if (pill) pill.innerText = (item.type === "series" || item.isSeries) ? "🔥 #" + (nhIdx + 1) + " TRENDING SERIES" : "🔥 #" + (nhIdx + 1) + " TRENDING MOVIE";
-
       var tit = document.getElementById("nhHeroTitle");
       if (tit) tit.innerText = item.title || "Featured Movie";
-
-  var realInterp = item.interpreter || item.creator || "NolanHub";
-if (inp) inp.innerText = "🎙 " + realInterp;
-
-      if (inp) inp.innerText = item.interpreter ? "🎙 " + item.interpreter : "🎙 NolanHub";
-
+      var inp = document.getElementById("nhHeroInterp");
+      if (inp) inp.innerText = "🎙 " + (item.interpreter || item.creator || "NolanHub");
       var dsc = document.getElementById("nhHeroDesc");
       if (dsc) dsc.innerText = item.description || "Watch in Full HD translated in Kinyarwanda exclusively on NolanHub.";
-
       var wBtn = document.getElementById("nhHeroWatch");
       if (wBtn) wBtn.onclick = function() { if (typeof playItem === "function") playItem(item.id); };
-
       var dBtn = document.getElementById("nhHeroDl");
       if (dBtn) {
-        if (item.downloadUrl || item.videoUrl || item.link) {
-          dBtn.style.display = "inline-block";
-          dBtn.href = item.downloadUrl || item.videoUrl || item.link;
-        } else {
-          dBtn.style.display = "none";
-        }
+        if (item.downloadUrl || item.videoUrl || item.link) { dBtn.style.display = "inline-block"; dBtn.href = item.downloadUrl || item.videoUrl || item.link; }
+        else { dBtn.style.display = "none"; }
       }
-
       var dots = document.getElementById("nhHeroDots");
       if (dots) {
         var h = "";
-        for (var i = 0; i < nhSlides.length; i++) {
-          h += '<span class="nh-dot ' + (i === nhIdx ? 'active' : '') + '" onclick="window.setNhHero(' + i + ')"></span>';
-        }
+        for (var i = 0; i < nhSlides.length; i++) h += '<span class="nh-dot ' + (i === nhIdx ? 'active' : '') + '" onclick="window.setNhHero(' + i + ')"></span>';
         dots.innerHTML = h;
       }
     }
-
     window.setNhHero = function(i) { nhIdx = i; updateNhHero(); };
     setInterval(updateNhHero, 1000);
     setInterval(function() { if (nhSlides.length > 1) { nhIdx++; updateNhHero(); } }, 6000);
   })();
 </script>
+
 
         <div class="container" id="top10Container" style="display:none;">
             <h2 class="section-title">🔥 Top 10 Bikunzwe Cyane</h2>
