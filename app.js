@@ -1134,16 +1134,15 @@ loadAllData();
         added = true;
     }, 600);
 })();
-/* === NOLANHUB ADSTERRA MONETIZATION ENGINE (PRO MAX REVENUE) === */
+/* === NOLANHUB ADSTERRA MONETIZATION ENGINE (FULL WORKING) === */
 (function() {
     var SMARTLINK = "https://directyp.org";
     var adStep = 0;
 
-    // 1. AMATANGAZO 2 MBERE YO GUKINA (Pre-Roll Smartlink x2 kuri buri gikorwa cyo kureba cyangwa gukurura)
+    // 1. AMATANGAZO 2 MBERE YO GUKINA (Pre-Roll Smartlink x2)
     document.addEventListener("click", function(e) {
         var btn = e.target.closest("button, a, .card, .nf-top10-item");
         if (!btn) return;
-        // Ntubangamire menus zo hejuru, search, profile, admin, cyangwa gufunga
         if (btn.closest("header, #mobileBottomNav, #profileDropdown, #authGate, #adminModal, .nh-xmas-close, .nh-arrow, .nh-dot")) return;
         var txt = (btn.innerText || "").toLowerCase();
         if (txt.indexOf("close") !== -1 || txt.indexOf("funga") !== -1 || txt.indexOf("all ") !== -1) return;
@@ -1156,11 +1155,11 @@ loadAllData();
         }
     }, true);
 
-    // Function ifasha gushyira Banner ya Adsterra ahantu henshi (Multi-Slot Iframe)
+    // Function ikora udusanduku twa Banner tutazigera tuba ubusa
     function createAdFrame(w, h, key, labelText) {
         var wrap = document.createElement("div");
         wrap.className = "nh-ad-slot";
-        wrap.style.cssText = "width:92%; max-width:1320px; margin:18px auto; padding:10px; background:#0d0f17; border:1px solid rgba(255,255,255,0.07); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;";
+        wrap.style.cssText = "width:92%; max-width:1320px; margin:18px auto; padding:10px; background:#0d0f17; border:1px solid rgba(255,255,255,0.08); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;";
 
         var lbl = document.createElement("div");
         lbl.style.cssText = "font-size:10px; color:#6b7280; letter-spacing:1.5px; margin-bottom:5px; text-transform:uppercase;";
@@ -1174,15 +1173,16 @@ loadAllData();
         frame.scrolling = "no";
         wrap.appendChild(frame);
 
-        setTimeout(function() {
-            try {
-                var doc = frame.contentWindow.document;
-                doc.open();
-                doc.write('<body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;"><script>atOptions={"key":"' + key + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{}};<\/script><script data-cfasync="false" src="https://bancadeltempoidea.org' + key + '"><\/script></body>');
-                doc.close();
-            } catch (err) {}
-        }, 100);
+        var htmlCode = [
+            '<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;">',
+            '<script type="text/javascript">',
+            'atOptions = { "key" : "' + key + '", "format" : "iframe", "height" : ' + h + ', "width" : ' + w + ', "params" : {} };',
+            '<\/script>',
+            '<script type="text/javascript" src="https://bancadeltempoidea.org' + key + '"><\/script>',
+            '</body></html>'
+        ].join("");
 
+        frame.srcdoc = htmlCode;
         return wrap;
     }
 
@@ -1199,8 +1199,7 @@ loadAllData();
                 var box = document.createElement("div");
                 box.id = "nhAdSlot1";
                 box.style.cssText = "width:92%; max-width:1320px; margin:16px auto 22px; padding:12px; background:#0d0f17; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-align:center;";
-                box.innerHTML = '<div style="font-size:10px; color:#6b7280; letter-spacing:1.5px; margin-bottom:6px; text-transform:uppercase;">Sponsored Content</div>' +
-                                '<div id="container-52355592d46e1fad7540420cc1f67b7b"></div>';
+                box.innerHTML = '<div style="font-size:10px; color:#6b7280; letter-spacing:1.5px; margin-bottom:6px; text-transform:uppercase;">Sponsored Content</div><div id="container-52355592d46e1fad7540420cc1f67b7b"></div>';
                 top10.parentNode.insertBefore(box, top10.nextSibling);
                 var s = document.createElement("script");
                 s.async = true;
@@ -1232,7 +1231,7 @@ loadAllData();
             }
         }
 
-        // UMWANYA WA 4: BANNER 300x250 IMBERE MURI PLAYER MODAL (Video/Audio)
+        // UMWANYA WA 4: BANNER 300x250 IMBERE MURI PLAYER MODAL
         if (!document.getElementById("nhAdSlot4")) {
             var pMod = document.getElementById("playerModal") || document.getElementById("videoModal");
             if (pMod) {
@@ -1257,3 +1256,4 @@ loadAllData();
         }
     }, 1200);
 })();
+
