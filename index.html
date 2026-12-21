@@ -178,25 +178,10 @@
     <div id="mainApp">
              <header style="display:flex; justify-content:space-between; align-items:center; padding:12px 4%; background:rgba(8,9,12,0.96); border-bottom:1px solid #1f222e; position:sticky; top:0; z-index:900; gap:12px; flex-wrap:wrap;">
             <!-- NolanHub Clapperboard Logo -->
-            <div class="logo" style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-          <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
-                    <path d="M6 15L40 8L42 15L8 22L6 15Z" fill="#e50914"/>
-                    <path d="M12 13.8L17 12.8L15 19.5L10 20.5L12 13.8Z" fill="#ffffff"/>
-                    <path d="M23 11.5L28 10.5L26 17.2L21 18.2L23 11.5Z" fill="#ffffff"/>
-                    <path d="M34 9.2L39 8.2L37 14.9L32 15.9L34 9.2Z" fill="#ffffff"/>
-                    <rect x="7" y="21" width="35" height="21" rx="4" fill="#e50914"/>
-                    <circle cx="24.5" cy="31.5" r="7.5" fill="#0b0c10"/>
-                    <polygon points="22.5,28 28.5,31.5 22.5,35" fill="#ffffff"/>
-                </svg>
-                <div style="display:flex; flex-direction:column; line-height:1.05;">
-                    <div style="font-size:22px; font-weight:900; letter-spacing:-0.5px;">
-                        <span style="color:#ffffff;">Nolan</span><span style="color:#e50914;">Hub</span>
-                    </div>
-                    <div style="font-size:9px; color:#d1d5db; font-weight:700; letter-spacing:1.8px; margin-top:3px;">
-                        ENTERTAINMENT HUB
-                    </div>
-                </div>
-            </div>
+           <a href="javascript:void(0)" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="display:flex; align-items:center; text-decoration:none;">
+    <img src="logo.png" alt="NolanHub" style="height:44px; width:auto; object-fit:contain;">
+</a>
+
         <!-- PC Top Navigation Links (Visible on PC, Hidden on Phone) -->
         <nav id="pcTopNav" style="display:flex; align-items:center; gap:18px; margin-left:20px;">
             <a href="javascript:void(0)" class="pc-nav-link active" onclick="mbNavAction('home', this)">Home</a>
