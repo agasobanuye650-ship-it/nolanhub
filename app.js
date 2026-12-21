@@ -1027,3 +1027,39 @@ function toggleVpFullscreen() {
 }
 initUser();
 loadAllData();
+/* === NETFLIX STYLE TOP 10 CONTENTS TODAY === */
+(function() {
+    var s = document.createElement("style");
+    s.textContent = "#top10Container{display:none!important}.nf-top10-sec{width:92%;max-width:1320px;margin:10px auto 30px;padding:14px 0 6px}.nf-top10-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}.nf-top10-big{font-size:46px;font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:2px #e50914;letter-spacing:1px;font-family:'Arial Black',Impact,sans-serif}.nf-top10-sub{display:flex;flex-direction:column;justify-content:center;font-size:13px;font-weight:800;color:#e5e7eb;letter-spacing:3px;line-height:1.35;text-transform:uppercase}.nf-top10-row{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 16px;scroll-behavior:smooth}.nf-top10-row::-webkit-scrollbar{height:5px}.nf-top10-row::-webkit-scrollbar-thumb{background:#262936;border-radius:10px}.nf-top10-item{position:relative;display:flex;align-items:flex-end;flex-shrink:0;cursor:pointer;padding-left:46px;transition:transform .25s ease}.nf-top10-item:hover{transform:scale(1.04)}.nf-top10-item.rank10{padding-left:72px}.nf-top10-num{position:absolute;left:0;bottom:-10px;font-size:135px;font-weight:900;line-height:.82;color:#08090c;-webkit-text-stroke:2.5px #e50914;font-family:'Arial Black',Impact,sans-serif;z-index:1;user-select:none;pointer-events:none}.nf-top10-item.rank10 .nf-top10-num{font-size:115px;letter-spacing:-8px;left:-4px}.nf-top10-poster{position:relative;z-index:2;width:148px;height:215px;border-radius:8px;overflow:hidden;background:#141722;box-shadow:-6px 8px 20px rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.12)}.nf-top10-poster img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:768px){.nf-top10-big{font-size:36px;-webkit-text-stroke:1.6px #e50914}.nf-top10-sub{font-size:11px;letter-spacing:2px}.nf-top10-item{padding-left:36px}.nf-top10-item.rank10{padding-left:56px}.nf-top10-num{font-size:105px;-webkit-text-stroke:2px #e50914;bottom:-6px}.nf-top10-item.rank10 .nf-top10-num{font-size:88px}.nf-top10-poster{width:118px;height:172px}}";
+    document.head.appendChild(s);
+
+    var built = false;
+    setInterval(function() {
+        if (built) return;
+        if (typeof allMedia === "undefined" || !Array.isArray(allMedia) || !allMedia.length) return;
+        var items = allMedia.filter(function(m) { return (m.type || "").indexOf("music") !== 0 && m.image; }).slice(0, 10);
+        if (!items.length) return;
+
+        var oldTop = document.getElementById("top10Container");
+        var hero = document.getElementById("nhHeroSection");
+        var target = oldTop || (hero ? hero.nextElementSibling : null);
+        if (!target || !target.parentNode) return;
+
+        var wrap = document.createElement("section");
+        wrap.id = "nfTop10Section";
+        wrap.className = "nf-top10-sec";
+
+        var html = "";
+        for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            var r = i + 1;
+            html += '<div class="nf-top10-item ' + (r === 10 ? 'rank10' : '') + '" onclick="if(typeof playItem===\'function\') playItem(\'' + it.id + '\')">' +
+                '<span class="nf-top10-num">' + r + '</span>' +
+                '<div class="nf-top10-poster"><img src="' + it.image + '" alt="' + (it.title || 'Movie') + '" loading="lazy"></div>' +
+            '</div>';
+        }
+        wrap.innerHTML = '<div class="nf-top10-head"><div class="nf-top10-big">TOP 10</div><div class="nf-top10-sub"><span>CONTENTS</span><span>TODAY</span></div></div><div class="nf-top10-row">' + html + '</div>';
+        target.parentNode.insertBefore(wrap, target);
+        built = true;
+    }, 800);
+})();
