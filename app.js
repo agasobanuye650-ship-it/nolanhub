@@ -1134,6 +1134,7 @@ loadAllData();
         added = true;
     }, 600);
 })();
+}
 /* === NOLANHUB ADSTERRA MONETIZATION ENGINE (FULL WORKING) === */
 (function() {
     var SMARTLINK = "https://directyp.org";
