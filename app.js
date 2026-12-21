@@ -1178,7 +1178,7 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
             '<script type="text/javascript">',
             'atOptions = { "key" : "' + key + '", "format" : "iframe", "height" : ' + h + ', "width" : ' + w + ', "params" : {} };',
             '<\/script>',
-           '<script type="text/javascript" src="https://bancadeltempoidea.org' + key + '"><\/script>',
+        '<script type="text/javascript" src="https://' + 'bancadeltempoidea.org/22/' + key + '"><\/script>',
             '</body></html>'
         ].join("");
 
