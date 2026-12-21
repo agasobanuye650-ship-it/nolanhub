@@ -1118,3 +1118,109 @@ loadAllData();
         added = true;
     }, 600);
 })();
+/* === NOLANHUB ADSTERRA MONETIZATION ENGINE === */
+(function() {
+    var SMARTLINK = "https://directyp.org/4/4abdad96552881bdffb2128625cf8911";
+    var adClicks = 0;
+
+    // 1. SMARTLINK: Fungura amatangazo 2 mbere yo kureba (Watch) cyangwa gukurura (Download)
+    document.addEventListener("click", function(e) {
+        var target = e.target.closest("#nhHeroWatch, #nhHeroDl, .hero-btn-play, .hero-btn-dl, .card, .nf-top10-item, .dl-btn, a[download], button");
+        if (!target) return;
+        // Ntubangamire menus zo hejuru, search, profile, cyangwa admin
+        if (target.closest("header, #mobileBottomNav, #profileDropdown, #authGate, #adminModal, .nh-xmas-close, .nh-arrow, .nh-dot")) return;
+
+        if (adClicks < 2) {
+            adClicks++;
+            window.open(SMARTLINK, "_blank");
+        }
+    }, true);
+
+    // 2. NATIVE BANNER (Hagati ya TOP 10 na Translated Movies)
+    var nativeDone = false;
+    setInterval(function() {
+        if (nativeDone || document.getElementById("nhNativeAdBox")) return;
+        var top10 = document.getElementById("nfTop10Section") || document.getElementById("top10Container");
+        if (!top10 || !top10.parentNode) return;
+
+        var box = document.createElement("div");
+        box.id = "nhNativeAdBox";
+        box.style.cssText = "width:92%; max-width:1320px; margin:16px auto 24px; padding:12px; background:#0f1119; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-align:center;";
+        box.innerHTML = '<div style="font-size:10px; color:#6b7280; letter-spacing:1.5px; margin-bottom:6px; text-transform:uppercase;">Sponsored Content</div>' +
+                        '<div id="container-52355592d46e1fad7540420cc1f67b7b"></div>';
+        top10.parentNode.insertBefore(box, top10.nextSibling);
+
+        var s = document.createElement("script");
+        s.async = true;
+        s.setAttribute("data-cfasync", "false");
+        s.src = "https://bancadeltempoidea.org/21/52355592d46e1fad7540420cc1f67b7b";
+        box.appendChild(s);
+        nativeDone = true;
+    }, 1000);
+
+    // 3. RESPONSIVE BANNER (728x90 kuri PC & 320x50 kuri Telefone) hejuru ya Music
+    var bannerDone = false;
+    setInterval(function() {
+        if (bannerDone || document.getElementById("nhMidBannerAd")) return;
+        var musicBar = document.getElementById("musicCatBar");
+        var target = musicBar ? musicBar.parentElement : null;
+        if (!target || !target.parentNode) return;
+
+        var isMobile = window.innerWidth <= 768;
+        var wrap = document.createElement("div");
+        wrap.id = "nhMidBannerAd";
+        wrap.style.cssText = "width:92%; max-width:1320px; margin:18px auto; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden;";
+
+        var lbl = document.createElement("div");
+        lbl.style.cssText = "font-size:10px; color:#6b7280; letter-spacing:1.5px; margin-bottom:5px; text-transform:uppercase;";
+        lbl.innerText = "Advertisement";
+        wrap.appendChild(lbl);
+
+        var frame = document.createElement("iframe");
+        frame.style.cssText = "border:none; overflow:hidden; background:transparent;";
+        frame.width = isMobile ? "320" : "728";
+        frame.height = isMobile ? "50" : "90";
+        frame.scrolling = "no";
+        wrap.appendChild(frame);
+
+        target.parentNode.insertBefore(wrap, target);
+
+        var key = isMobile ? "9c9750f7c7a5b1d590d389bdb8a8b6d4" : "bb388aea6438aaaadcab9548d7e71f49";
+        var w = isMobile ? 320 : 728;
+        var h = isMobile ? 50 : 90;
+        var doc = frame.contentWindow.document;
+        doc.open();
+        doc.write('<body style="margin:0;padding:0;background:transparent;"><script>atOptions={"key":"' + key + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{}};<\/script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/' + key + '"><\/script></body>');
+        doc.close();
+        bannerDone = true;
+    }, 1200);
+
+    // 4. BANNER 300x250 (Imbere muri Video/Audio Player Modal)
+    var playerAdDone = false;
+    setInterval(function() {
+        if (playerAdDone || document.getElementById("nhPlayerAd300")) return;
+        var modal = document.getElementById("playerModal") || document.getElementById("videoModal");
+        if (!modal) return;
+        var inner = modal.querySelector(".modal-content") || modal.firstElementChild;
+        if (!inner) return;
+
+        var box = document.createElement("div");
+        box.id = "nhPlayerAd300";
+        box.style.cssText = "margin:14px auto 6px; display:flex; flex-direction:column; align-items:center; justify-content:center;";
+        box.innerHTML = '<div style="font-size:10px; color:#6b7280; margin-bottom:4px;">SPONSORED</div>';
+
+        var frame = document.createElement("iframe");
+        frame.style.cssText = "border:none; overflow:hidden; background:transparent;";
+        frame.width = "300";
+        frame.height = "250";
+        frame.scrolling = "no";
+        box.appendChild(frame);
+        inner.appendChild(box);
+
+        var doc = frame.contentWindow.document;
+        doc.open();
+        doc.write('<body style="margin:0;padding:0;background:transparent;"><script>atOptions={"key":"61e3d329df2df83367636135576054a4","format":"iframe","height":250,"width":300,"params":{}};<\/script><script data-cfasync="false" src="https://bancadeltempoidea.org/22/61e3d329df2df83367636135576054a4"><\/script></body>');
+        doc.close();
+        playerAdDone = true;
+    }, 1500);
+})();
