@@ -1421,14 +1421,11 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
         if (sig === lastNewsSig && document.getElementById("nhNewsMasterBox")) return;
         lastNewsSig = sig;
 
-                // Hisha igice cya kera cyose (Latest News & Most Popular bya kera)
+        // Hisha igice cya kera cyavangaga amakuru
         oldGrid.style.display = "none";
         var oldLatest = document.getElementById("newsLatestList");
-        if (oldLatest) {
-            var oldWrap = oldLatest.closest("div[style*='grid']") || oldLatest.parentElement.parentElement;
-            if (oldWrap) oldWrap.style.display = "none";
-        }
-
+        if (oldLatest && oldLatest.parentElement && oldLatest.parentElement.parentElement) {
+            oldLatest.parentElement.parentElement.style.display = "none";
         }
 
         var master = document.getElementById("nhNewsMasterBox");
@@ -1501,4 +1498,3 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
         }
     }, 6000);
 })();
-
