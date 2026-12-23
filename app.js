@@ -1277,22 +1277,67 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
         for (var j = 2; j < flakes.length; j++) flakes[j].remove();
     }
 })();
-/* === NOLANHUB ENTERTAINMENT NEWS PRO UPGRADE & IN-ARTICLE ADS === */
+/* === NOLANHUB ENTERTAINMENT NEWS (#1 MODERN HERO + #10 SHOWBIZ TOP 10) === */
 (function() {
-    var newsSt = document.createElement("style");
-    newsSt.textContent = [
-        "#newsHeroGrid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important; gap: 18px !important; }",
-        ".nh-news-card { background: #12141c; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; display: flex; flex-direction: column; }",
-        ".nh-news-card:hover { transform: translateY(-4px); border-color: #e50914; }",
-        ".nh-news-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #1a1d29; display: block; }",
-        ".nh-news-body { padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }",
-        ".nh-news-badge { display: inline-block; background: rgba(229,9,20,0.18); color: #ff4d56; border: 1px solid rgba(229,9,20,0.4); font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; width: fit-content; }",
-        ".nh-news-title { font-size: 16px; font-weight: 800; color: #ffffff; line-height: 1.35; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
-        ".nh-news-excerpt { font-size: 12.5px; color: #9ca3af; line-height: 1.45; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
-        ".nh-news-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #6b7280; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 9px; }",
-        "@media (max-width: 768px) { #newsHeroGrid { grid-template-columns: 1fr !important; gap: 14px !important; } }"
+    var st = document.createElement("style");
+    st.textContent = [
+        ".nh-news-master { width: 92%; max-width: 1320px; margin: 18px auto 34px; display: grid; grid-template-columns: 1.65fr 1fr; gap: 22px; align-items: start; }",
+        ".nh-news-left { display: flex; flex-direction: column; gap: 18px; }",
+        ".nh-news-hero { position: relative; height: 390px; border-radius: 16px; overflow: hidden; background: #12141c center/cover no-repeat; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: flex-end; box-shadow: 0 14px 36px rgba(0,0,0,0.8); cursor: pointer; }",
+        ".nh-news-hero-ov { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,9,12,0.98) 0%, rgba(8,9,12,0.65) 48%, rgba(8,9,12,0.15) 100%); }",
+        ".nh-news-hero-in { position: relative; z-index: 2; padding: 26px; width: 100%; }",
+        ".nh-news-pill { display: inline-block; background: #e50914; color: #fff; font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 6px; margin-bottom: 10px; }",
+        ".nh-news-htitle { font-size: 26px; font-weight: 900; color: #fff; line-height: 1.22; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+        ".nh-news-hdesc { font-size: 13px; color: #d1d5db; line-height: 1.45; margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+        ".nh-news-hbtn { background: #e50914; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }",
+        ".nh-news-hdots { position: absolute; bottom: 16px; right: 20px; z-index: 3; display: flex; gap: 6px; }",
+        ".nh-news-hdot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; }",
+        ".nh-news-hdot.active { width: 20px; border-radius: 6px; background: #e50914; }",
+        ".nh-news-subhead { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 10px; }",
+        ".nh-news-3grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }",
+        ".nh-news-mini { background: #12141c; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.2s; }",
+        ".nh-news-mini:hover { border-color: #e50914; transform: translateY(-2px); }",
+        ".nh-news-mini img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; background: #1a1d29; }",
+        ".nh-news-mini-body { padding: 10px; }",
+        ".nh-news-mini-tit { font-size: 12.5px; font-weight: 800; color: #fff; line-height: 1.3; margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+        ".nh-news-mini-dt { font-size: 10.5px; color: #6b7280; display: flex; justify-content: space-between; align-items: center; }",
+        /* #10 SHOWBIZ TOP 10 PANEL */
+        ".nh-top10-news { background: linear-gradient(160deg, #1b0b10 0%, #11131b 55%, #0c0e14 100%); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 16px; padding: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.75); }",
+        ".nh-t10-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }",
+        ".nh-t10-badge { font-size: 24px; font-weight: 900; color: #fff; line-height: 1.1; }",
+        ".nh-t10-badge span { color: #fbbf24; display: block; font-size: 28px; }",
+        ".nh-t10-sub { font-size: 12px; color: #9ca3af; margin-top: 4px; }",
+        ".nh-t10-trophy { font-size: 48px; filter: drop-shadow(0 4px 12px rgba(245,158,11,0.5)); }",
+        ".nh-t10-list { display: flex; flex-direction: column; gap: 10px; }",
+        ".nh-t10-row { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: 0.2s; }",
+        ".nh-t10-row:hover { background: rgba(229,9,20,0.14); border-color: rgba(229,9,20,0.45); }",
+        ".nh-t10-rank { width: 24px; height: 24px; border-radius: 50%; background: #e50914; color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }",
+        ".nh-t10-rtit { font-size: 13px; font-weight: 700; color: #f3f4f6; line-height: 1.3; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+        "@media (max-width: 900px) { .nh-news-master { grid-template-columns: 1fr; } .nh-news-hero { height: 330px; } .nh-news-htitle { font-size: 21px; } .nh-news-3grid { grid-template-columns: 1fr; } }"
     ].join("");
-    document.head.appendChild(newsSt);
+    document.head.appendChild(st);
+
+    function canManageNews() {
+        if (typeof isAdmin !== "undefined" && isAdmin) return true;
+        try {
+            var u = JSON.parse(localStorage.getItem("nolanUser") || "{}");
+            var c = (u.contact || "").trim();
+            var n = (u.name || "").toLowerCase();
+            return c.indexOf("0780325631") !== -1 || n.indexOf("mana ange gabriel") !== -1;
+        } catch (e) { return false; }
+    }
+
+    window.deleteNolanNewsNow = function(id) {
+        if (!confirm("Uremeza gusiba iyi nkuru burundu?")) return;
+        if (typeof deleteNews === "function") {
+            deleteNews(id);
+        } else if (typeof BASE_URL !== "undefined") {
+            fetch(BASE_URL + "/news/" + id + ".json", { method: "DELETE" }).then(function() {
+                if (typeof allNews !== "undefined") allNews = allNews.filter(function(x) { return x.id !== id; });
+                lastNewsSig = "";
+            });
+        }
+    };
 
     window.openNolanNewsReader = function(id) {
         if (typeof allNews === "undefined" || !Array.isArray(allNews)) return;
@@ -1308,12 +1353,12 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
         }
 
         var articleText = item.body || item.content || item.description || "";
-        var shareText = encodeURIComponent("📰 " + (item.title || "Entertainment News") + "\n\nRead full story on NolanHub:\nhttps://github.io");
+        var shareText = encodeURIComponent("📰 " + (item.title || "Entertainment News") + "\n\nSoma inkuru yose kuri NolanHub:\nhttps://github.io");
 
         modal.innerHTML = [
             '<div style="background:#12141c; border:1px solid rgba(255,255,255,0.14); border-radius:16px; max-width:680px; width:100%; max-height:90vh; overflow-y:auto; padding:20px; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.9);">',
             '  <button onclick="document.getElementById(\'nhNewsReaderModal\').style.display=\'none\'" style="position:sticky; top:0; float:right; background:#e50914; color:#fff; border:none; border-radius:8px; padding:7px 14px; font-size:13px; font-weight:800; cursor:pointer; z-index:5;">✕ Close</button>',
-            '  <span class="nh-news-badge">' + (typeof getNewsCatLabel === "function" ? getNewsCatLabel(item.category) : "📰 ENTERTAINMENT NEWS") + '</span>',
+            '  <span class="nh-news-pill">' + (typeof getNewsCatLabel === "function" ? getNewsCatLabel(item.category) : "📰 IMYIDAGADURO") + '</span>',
             '  <h2 style="font-size:22px; font-weight:900; color:#fff; line-height:1.3; margin:6px 0 10px;">' + (item.title || "") + '</h2>',
             '  <div style="font-size:12px; color:#9ca3af; margin-bottom:14px;">By <strong style="color:#fff;">NolanHub Editorial</strong> • ' + (item.date || "Trending") + '</div>',
             (item.image ? '  <img src="' + item.image + '" style="width:100%; max-height:360px; object-fit:cover; border-radius:12px; margin-bottom:16px;">' : ''),
@@ -1332,34 +1377,125 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
         modal.style.display = "flex";
     };
 
-    var newsCount = -1;
+    var heroIdx = 0;
+    var lastNewsSig = "";
+
+    function renderNewsHeroSlide() {
+        if (typeof allNews === "undefined" || !Array.isArray(allNews) || !allNews.length) return;
+        var slides = allNews.slice(0, 4);
+        if (heroIdx >= slides.length) heroIdx = 0;
+        var item = slides[heroIdx];
+
+        var box = document.getElementById("nhNewsHeroCard");
+        if (!box) return;
+        if (item.image) box.style.backgroundImage = "url('" + item.image + "')";
+        box.onclick = function() { window.openNolanNewsReader(item.id); };
+
+        var pill = document.getElementById("nhNewsHeroPill");
+        if (pill) pill.innerText = typeof getNewsCatLabel === "function" ? getNewsCatLabel(item.category) : "📰 IMYIDAGADURO";
+
+        var tit = document.getElementById("nhNewsHeroTitle");
+        if (tit) tit.innerText = item.title || "";
+
+        var desc = document.getElementById("nhNewsHeroDesc");
+        if (desc) desc.innerText = item.body || item.content || item.description || "";
+
+        var dots = document.getElementById("nhNewsHeroDots");
+        if (dots) {
+            var h = "";
+            for (var i = 0; i < slides.length; i++) {
+                h += '<span class="nh-news-hdot ' + (i === heroIdx ? 'active' : '') + '" onclick="event.stopPropagation(); window.setNewsHero(' + i + ')"></span>';
+            }
+            dots.innerHTML = h;
+        }
+    }
+
+    window.setNewsHero = function(i) { heroIdx = i; renderNewsHeroSlide(); };
+
     setInterval(function() {
-        var grid = document.getElementById("newsHeroGrid");
-        if (!grid || typeof allNews === "undefined" || !Array.isArray(allNews)) return;
-        if (allNews.length === newsCount && grid.querySelector(".nh-news-card")) return;
+        var oldGrid = document.getElementById("newsHeroGrid");
+        if (!oldGrid || typeof allNews === "undefined" || !Array.isArray(allNews) || !allNews.length) return;
 
-        newsCount = allNews.length;
-        if (!allNews.length) return;
+        var adminOk = canManageNews();
+        var sig = allNews.length + "_" + (adminOk ? "1" : "0");
+        if (sig === lastNewsSig && document.getElementById("nhNewsMasterBox")) return;
+        lastNewsSig = sig;
 
-        grid.innerHTML = allNews.map(function(n) {
-            var del = (typeof isAdmin !== "undefined" && isAdmin) ? '<button onclick="event.stopPropagation(); if(typeof deleteNews===\'function\') deleteNews(\'' + n.id + '\')" style="background:#7f1d1d;color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">🗑</button>' : '';
-            var badge = typeof getNewsCatLabel === "function" ? getNewsCatLabel(n.category) : "📰 ENT. NEWS";
-            return '<div class="nh-news-card" onclick="window.openNolanNewsReader(\'' + n.id + '\')">' +
-                '<img class="nh-news-img" src="' + (n.image || 'https://unsplash.com') + '" alt="" loading="lazy">' +
-                '<div class="nh-news-body">' +
-                    '<div>' +
-                        '<span class="nh-news-badge">' + badge + '</span>' +
-                        '<div class="nh-news-title">' + (n.title || 'Entertainment Update') + '</div>' +
-                        '<div class="nh-news-excerpt">' + (n.body || n.content || n.description || '') + '</div>' +
-                    '</div>' +
-                    '<div class="nh-news-foot">' +
-                        '<span>' + (n.date || 'Just now') + '</span>' +
-                        '<span style="color:#e50914; font-weight:700;">Read More →</span>' +
-                        del +
-                    '</div>' +
+        // Hisha igice cya kera cyavangaga amakuru
+        oldGrid.style.display = "none";
+        var oldLatest = document.getElementById("newsLatestList");
+        if (oldLatest && oldLatest.parentElement && oldLatest.parentElement.parentElement) {
+            oldLatest.parentElement.parentElement.style.display = "none";
+        }
+
+        var master = document.getElementById("nhNewsMasterBox");
+        if (!master) {
+            master = document.createElement("div");
+            master.id = "nhNewsMasterBox";
+            master.className = "nh-news-master";
+            oldGrid.parentNode.insertBefore(master, oldGrid);
+        }
+
+        // Inkuru 3 ziza munsi ya Hero (#1 Latest Showbiz News)
+        var latestThree = allNews.slice(0, 3).map(function(n) {
+            var del = adminOk ? '<button onclick="event.stopPropagation(); window.deleteNolanNewsNow(\'' + n.id + '\')" style="background:#dc2626;color:#fff;border:none;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer;">🗑 Siba</button>' : '';
+            return '<div class="nh-news-mini" onclick="window.openNolanNewsReader(\'' + n.id + '\')">' +
+                '<img src="' + (n.image || 'https://unsplash.com') + '" alt="" loading="lazy">' +
+                '<div class="nh-news-mini-body">' +
+                    '<div class="nh-news-mini-tit">' + (n.title || '') + '</div>' +
+                    '<div class="nh-news-mini-dt"><span>' + (n.date || 'Vuba') + '</span>' + del + '</div>' +
                 '</div>' +
             '</div>';
         }).join("");
+
+        // Urutonde rw'inkuru 10 zikunzwe (#10 Showbiz Top 10)
+        var sortedTop = allNews.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 10);
+        var top10Rows = sortedTop.map(function(n, idx) {
+            var del = adminOk ? '<button onclick="event.stopPropagation(); window.deleteNolanNewsNow(\'' + n.id + '\')" style="background:#dc2626;color:#fff;border:none;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer;">🗑</button>' : '';
+            return '<div class="nh-t10-row" onclick="window.openNolanNewsReader(\'' + n.id + '\')">' +
+                '<span class="nh-t10-rank">' + (idx + 1) + '</span>' +
+                '<div class="nh-t10-rtit">' + (n.title || '') + '</div>' +
+                del +
+            '</div>';
+        }).join("");
+
+        master.innerHTML = [
+            '<div class="nh-news-left">',
+            '  <div class="nh-news-hero" id="nhNewsHeroCard">',
+            '    <div class="nh-news-hero-ov"></div>',
+            '    <div class="nh-news-hero-in">',
+            '      <span class="nh-news-pill" id="nhNewsHeroPill">📰 IMYIDAGADURO</span>',
+            '      <h2 class="nh-news-htitle" id="nhNewsHeroTitle"></h2>',
+            '      <p class="nh-news-hdesc" id="nhNewsHeroDesc"></p>',
+            '      <button class="nh-news-hbtn">Read More →</button>',
+            '    </div>',
+            '    <div class="nh-news-hdots" id="nhNewsHeroDots"></div>',
+            '  </div>',
+            '  <div>',
+            '    <div class="nh-news-subhead"><span>Latest Showbiz News</span></div>',
+            '    <div class="nh-news-3grid">' + latestThree + '</div>',
+            '  </div>',
+            '</div>',
+            '<div class="nh-top10-news">',
+            '  <div class="nh-t10-top">',
+            '    <div>',
+            '      <div class="nh-t10-badge">Showbiz <span>Top 10</span></div>',
+            '      <div class="nh-t10-sub">Inkuru zikunzwe cyane mu cyumweru</div>',
+            '    </div>',
+            '    <div class="nh-t10-trophy">🏆</div>',
+            '  </div>',
+            '  <div class="nh-t10-list">' + top10Rows + '</div>',
+            '</div>'
+        ].join("");
+
+        renderNewsHeroSlide();
     }, 1200);
+
+    setInterval(function() {
+        if (typeof allNews !== "undefined" && allNews.length > 1) {
+            heroIdx++;
+            renderNewsHeroSlide();
+        }
+    }, 6000);
 })();
 
