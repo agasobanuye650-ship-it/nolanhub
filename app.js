@@ -1498,3 +1498,188 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
         }
     }, 6000);
 })();
+/* === NOLANHUB MUSIC PRO UPGRADE (#2 TABS + #4/#6 DUAL PLAYER + #10 TOP 10 SONGS) === */
+(function() {
+    var st = document.createElement("style");
+    st.textContent = [
+        ".nh-music-master { width: 92%; max-width: 1320px; margin: 16px auto 34px; display: grid; grid-template-columns: 1.75fr 1fr; gap: 22px; align-items: start; }",
+        ".nh-music-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }",
+        ".nh-mcard { background: #12141c; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; }",
+        ".nh-mcard:hover { transform: translateY(-3px); border-color: #e50914; }",
+        ".nh-mcard-img { position: relative; width: 100%; aspect-ratio: 1/1; overflow: hidden; cursor: pointer; background: #1a1d29; }",
+        ".nh-mcard-img img { width: 100%; height: 100%; object-fit: cover; display: block; }",
+        ".nh-mcard-playov { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; }",
+        ".nh-mcard-circle { width: 44px; height: 44px; border-radius: 50%; background: rgba(229,9,20,0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; box-shadow: 0 4px 14px rgba(0,0,0,0.7); }",
+        ".nh-mcard-body { padding: 11px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }",
+        ".nh-mcard-tit { font-size: 14px; font-weight: 800; color: #fff; margin: 0 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+        ".nh-mcard-art { font-size: 11.5px; color: #9ca3af; margin: 0 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+        ".nh-mcard-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }",
+        ".nh-mbtn-play { background: #e50914; color: #fff; border: none; border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center; }",
+        ".nh-mbtn-dl { background: #1f2433; color: #fff; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700; text-decoration: none; text-align: center; }",
+        /* #10 TOP 10 SONGS PANEL */
+        ".nh-top10-songs { background: linear-gradient(160deg, #1b0b10 0%, #11131b 55%, #0c0e14 100%); border: 1px solid rgba(245, 158, 11, 0.32); border-radius: 16px; padding: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.75); }",
+        ".nh-s10-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }",
+        ".nh-s10-title { font-size: 23px; font-weight: 900; color: #fff; line-height: 1.15; }",
+        ".nh-s10-title span { color: #fbbf24; display: block; font-size: 27px; }",
+        ".nh-s10-sub { font-size: 11.5px; color: #9ca3af; margin-top: 4px; }",
+        ".nh-s10-icon { font-size: 46px; filter: drop-shadow(0 4px 12px rgba(245,158,11,0.5)); }",
+        ".nh-s10-list { display: flex; flex-direction: column; gap: 9px; }",
+        ".nh-s10-row { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: 0.2s; }",
+        ".nh-s10-row:hover { background: rgba(229,9,20,0.16); border-color: rgba(229,9,20,0.45); }",
+        ".nh-s10-rank { width: 24px; height: 24px; border-radius: 50%; background: #e50914; color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }",
+        ".nh-s10-info { flex: 1; min-width: 0; }",
+        ".nh-s10-rtit { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+        ".nh-s10-rart { font-size: 11px; color: #9ca3af; }",
+        "@media (max-width: 900px) { .nh-music-master { grid-template-columns: 1fr; } .nh-music-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; } }"
+    ].join("");
+    document.head.appendChild(st);
+
+    function toEmbedDrive(url) {
+        if (!url) return "";
+        var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+        if (m && m[1]) return "https://google.com" + m[1] + "/preview";
+        return url;
+    }
+
+    // NOLANHUB DUAL PLAYER (VIDEO + AUDIO IMBERE MURI NOLANHUB)
+    window.openNolanMusicPlayer = function(id, defaultMode) {
+        if (typeof allMedia === "undefined" || !Array.isArray(allMedia)) return;
+        var song = allMedia.find(function(x) { return x.id === id; });
+        if (!song) return;
+
+        if (typeof incrementView === "function") incrementView(song.id);
+
+        var modal = document.getElementById("nhMusicPlayerModal");
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "nhMusicPlayerModal";
+            modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:99999; display:flex; align-items:center; justify-content:center; padding:14px; backdrop-filter:blur(8px);";
+            document.body.appendChild(modal);
+        }
+
+        var vidRaw = song.videoLink || song.link || "";
+        var audRaw = song.link || song.videoLink || "";
+        var mode = defaultMode || "video";
+
+        function renderPlayerBox(curMode) {
+            var targetUrl = curMode === "audio" ? audRaw : vidRaw;
+            var embedUrl = toEmbedDrive(targetUrl);
+            var isDrive = embedUrl.indexOf("google.com") !== -1 || embedUrl.indexOf("youtube.com") !== -1 || embedUrl.indexOf("youtu.be") !== -1;
+
+            var playerHtml = "";
+            if (curMode === "audio") {
+                playerHtml = '<div style="background:#0a0c12; border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:16px; text-align:center;">' +
+                    '<img src="' + (song.image || '') + '" style="width:140px; height:140px; border-radius:14px; object-fit:cover; margin:0 auto 12px; display:block; box-shadow:0 8px 24px rgba(0,0,0,0.8);">' +
+                    (isDrive
+                        ? '<iframe src="' + embedUrl + '" style="width:100%; height:85px; border:none; border-radius:10px;" allow="autoplay"></iframe>'
+                        : '<audio controls autoplay style="width:100%; height:44px;"><source src="' + targetUrl + '"></audio>') +
+                '</div>';
+            } else {
+                playerHtml = '<div style="background:#000; border-radius:14px; overflow:hidden; aspect-ratio:16/9; border:1px solid rgba(255,255,255,0.12);">' +
+                    (isDrive
+                        ? '<iframe src="' + embedUrl + '" style="width:100%; height:100%; border:none;" allow="autoplay; fullscreen" allowfullscreen></iframe>'
+                        : '<video controls autoplay playsinline style="width:100%; height:100%; background:#000;"><source src="' + targetUrl + '"></video>') +
+                '</div>';
+            }
+
+            modal.innerHTML = [
+                '<div style="background:#12141c; border:1px solid rgba(255,255,255,0.15); border-radius:18px; max-width:640px; width:100%; max-height:92vh; overflow-y:auto; padding:18px; box-shadow:0 22px 55px rgba(0,0,0,0.95);">',
+                '  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">',
+                '    <div>',
+                '      <div style="font-size:17px; font-weight:900; color:#fff;">' + (song.title || 'Music') + '</div>',
+                '      <div style="font-size:12px; color:#9ca3af;">' + (song.creator || 'Artist') + ' • NolanHub Player</div>',
+                '    </div>',
+                '    <button onclick="document.getElementById(\'nhMusicPlayerModal\').innerHTML=\'\'; document.getElementById(\'nhMusicPlayerModal\').style.display=\'none\';" style="background:#e50914; color:#fff; border:none; border-radius:8px; padding:7px 14px; font-size:13px; font-weight:800; cursor:pointer;">✕ Close</button>',
+                '  </div>',
+                '  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">',
+                '    <button id="nhModeVideoBtn" style="padding:9px; border-radius:10px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:' + (curMode === 'video' ? '#e50914' : '#1e2230') + '; color:#fff;">🎬 Video Player</button>',
+                '    <button id="nhModeAudioBtn" style="padding:9px; border-radius:10px; border:none; font-size:13px; font-weight:800; cursor:pointer; background:' + (curMode === 'audio' ? '#1db954' : '#1e2230') + '; color:' + (curMode === 'audio' ? '#000' : '#fff') + ';">🎵 Audio Player</button>',
+                '  </div>',
+                playerHtml,
+                '  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">',
+                '    <a href="' + (vidRaw || '#') + '" target="_blank" style="background:#2563eb; color:#fff; text-align:center; padding:10px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none;">⬇ Download MP4</a>',
+                '    <a href="' + (audRaw || '#') + '" target="_blank" style="background:#1f2433; color:#fff; border:1px solid rgba(255,255,255,0.16); text-align:center; padding:10px; border-radius:10px; font-size:13px; font-weight:700; text-decoration:none;">⬇ Download MP3</a>',
+                '  </div>',
+                '</div>'
+            ].join("");
+
+            document.getElementById("nhModeVideoBtn").onclick = function() { renderPlayerBox("video"); };
+            document.getElementById("nhModeAudioBtn").onclick = function() { renderPlayerBox("audio"); };
+        }
+
+        renderPlayerBox(mode);
+        modal.style.display = "flex";
+    };
+
+    var lastMusicSig = "";
+    setInterval(function() {
+        var oldGrid = document.getElementById("musicGrid");
+        if (!oldGrid || typeof allMedia === "undefined" || !Array.isArray(allMedia)) return;
+
+        var songs = allMedia.filter(function(m) { return (m.type || "").indexOf("music") === 0; });
+        var adminOk = typeof isAdmin !== "undefined" && isAdmin === true;
+        var sig = songs.length + "_" + (adminOk ? "1" : "0");
+        if (sig === lastMusicSig && document.getElementById("nhMusicMasterBox")) return;
+        lastMusicSig = sig;
+
+        if (!songs.length) return;
+
+        oldGrid.style.display = "none";
+
+        var master = document.getElementById("nhMusicMasterBox");
+        if (!master) {
+            master = document.createElement("div");
+            master.id = "nhMusicMasterBox";
+            master.className = "nh-music-master";
+            oldGrid.parentNode.insertBefore(master, oldGrid);
+        }
+
+        var cardsHtml = songs.map(function(s) {
+            var dl = s.videoLink || s.link || "#";
+            var del = adminOk ? '<button onclick="event.stopPropagation(); if(typeof deleteMedia===\'function\') deleteMedia(\'' + s.id + '\')" style="background:#7f1d1d;color:#fff;border:none;border-radius:6px;padding:4px 7px;font-size:11px;cursor:pointer;margin-top:6px;">🗑 Delete</button>' : '';
+            return '<div class="nh-mcard">' +
+                '<div class="nh-mcard-img" onclick="window.openNolanMusicPlayer(\'' + s.id + '\', \'video\')">' +
+                    '<img src="' + (s.image || 'https://placeholder.com') + '" alt="" loading="lazy">' +
+                    '<div class="nh-mcard-playov"><div class="nh-mcard-circle">▶</div></div>' +
+                '</div>' +
+                '<div class="nh-mcard-body">' +
+                    '<div>' +
+                        '<div class="nh-mcard-tit">' + (s.title || 'Song') + '</div>' +
+                        '<div class="nh-mcard-art">' + (s.creator || 'Artist') + ' • 🎧 ' + (s.views || 0) + '</div>' +
+                    '</div>' +
+                    '<div class="nh-mcard-btns">' +
+                        '<button class="nh-mbtn-play" onclick="window.openNolanMusicPlayer(\'' + s.id + '\', \'video\')">▶ Play</button>' +
+                        '<a class="nh-mbtn-dl" href="' + dl + '" target="_blank">⬇ Download</a>' +
+                    '</div>' +
+                    del +
+                '</div>' +
+            '</div>';
+        }).join("");
+
+        var topSongs = songs.slice().sort(function(a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 10);
+        var top10Html = topSongs.map(function(s, idx) {
+            return '<div class="nh-s10-row" onclick="window.openNolanMusicPlayer(\'' + s.id + '\', \'audio\')">' +
+                '<span class="nh-s10-rank">' + (idx + 1) + '</span>' +
+                '<div class="nh-s10-info">' +
+                    '<div class="nh-s10-rtit">' + (s.title || 'Song') + '</div>' +
+                    '<div class="nh-s10-rart">' + (s.creator || 'Artist') + '</div>' +
+                '</div>' +
+                '<span style="color:#fbbf24; font-size:13px;">▶</span>' +
+            '</div>';
+        }).join("");
+
+        master.innerHTML = [
+            '<div class="nh-music-grid">' + cardsHtml + '</div>',
+            '<div class="nh-top10-songs">',
+            '  <div class="nh-s10-top">',
+            '    <div>',
+            '      <div class="nh-s10-title">👑 Top 10 <span>Songs</span></div>',
+            '      <div class="nh-s10-sub">Indirimbo zikunzwe cyane mu cyumweru</div>',
+            '    </div>',
+            '    <div class="nh-s10-icon">🎧</div>',
+            '  </div>',
+            '  <div class="nh-s10-list">' + top10Html + '</div>',
+            '</div>'
+        ].join("");
+    }, 1200);
+})();
