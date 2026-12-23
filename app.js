@@ -1256,4 +1256,25 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
         }
     }, 1200);
 })();
+/* === NOLANHUB MOBILE & PAGE SPEED OPTIMIZER === */
+(function() {
+    // 1. Tuma amafoto yose akuruka buhoro buhoro atabanje gutindana ipaji (Lazy + Async)
+    function optimizeImages() {
+        var imgs = document.querySelectorAll("img:not([data-opt])");
+        for (var i = 0; i < imgs.length; i++) {
+            imgs[i].setAttribute("data-opt", "1");
+            imgs[i].loading = "lazy";
+            imgs[i].decoding = "async";
+        }
+    }
+    optimizeImages();
+    var optTimer = setInterval(optimizeImages, 2000);
+    setTimeout(function() { clearInterval(optTimer); }, 15000);
+
+    // 2. Kuraho animations ziremereye kuri telefone niba ifite umuvuduko muke
+    if (window.innerWidth <= 768) {
+        var flakes = document.querySelectorAll(".nh-flake");
+        for (var j = 2; j < flakes.length; j++) flakes[j].remove();
+    }
+})();
 
