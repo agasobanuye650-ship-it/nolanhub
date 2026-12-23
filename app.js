@@ -1438,8 +1438,8 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
 
         // Inkuru 3 ziza munsi ya Hero (#1 Latest Showbiz News)
         var latestThree = allNews.slice(0, 3).map(function(n) {
-            var del = adminOk ? '<button onclick="event.stopPropagation(); window.deleteNolanNewsNow(\'' + n.id + '\')" style="background:#dc2626;color:#fff;border:none;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer;">🗑 Siba</button>' : '';
-            return '<div class="nh-news-mini" onclick="window.openNolanNewsReader(\'' + n.id + '\')">' +
+                      var del = adminOk ? '<button onclick="event.stopPropagation(); window.deleteNolanNewsNow(\'' + n.id + '\')" style="background:#dc2626;color:#fff;border:none;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer;">🗑 Siba</button>' : '';
+
                 '<img src="' + (n.image || 'https://unsplash.com') + '" alt="" loading="lazy">' +
                 '<div class="nh-news-mini-body">' +
                     '<div class="nh-news-mini-tit">' + (n.title || '') + '</div>' +
