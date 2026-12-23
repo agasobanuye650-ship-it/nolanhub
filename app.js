@@ -733,11 +733,11 @@ function filterNews(cat, btn) {
 }
 function getNewsCatLabel(cat) {
     const map = {
-        showbiz_rw: "🇷🇼 SHOWBIZ NYARWANDA",
-        foreign_ent: "🌍 IMYIDAGADURO YO HANZE",
+        showbiz_rw: "🇷🇼 RWANDA SHOWBIZ",
+        foreign_ent: "🌍 GLOBAL ENTERTAINMENT",
         events: "🎤 EVENTS & CONCERTS"
     };
-    return map[cat] || "📰 IMYIDAGADURO";
+    return map[cat] || "📰 ENTERTAINMENT NEWS";
 }
 function addNews() {
     const category = document.getElementById("newsCategory") ? document.getElementById("newsCategory").value : "showbiz_rw";
@@ -1276,5 +1276,90 @@ var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
         var flakes = document.querySelectorAll(".nh-flake");
         for (var j = 2; j < flakes.length; j++) flakes[j].remove();
     }
+})();
+/* === NOLANHUB ENTERTAINMENT NEWS PRO UPGRADE & IN-ARTICLE ADS === */
+(function() {
+    var newsSt = document.createElement("style");
+    newsSt.textContent = [
+        "#newsHeroGrid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important; gap: 18px !important; }",
+        ".nh-news-card { background: #12141c; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; display: flex; flex-direction: column; }",
+        ".nh-news-card:hover { transform: translateY(-4px); border-color: #e50914; }",
+        ".nh-news-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #1a1d29; display: block; }",
+        ".nh-news-body { padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }",
+        ".nh-news-badge { display: inline-block; background: rgba(229,9,20,0.18); color: #ff4d56; border: 1px solid rgba(229,9,20,0.4); font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; width: fit-content; }",
+        ".nh-news-title { font-size: 16px; font-weight: 800; color: #ffffff; line-height: 1.35; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+        ".nh-news-excerpt { font-size: 12.5px; color: #9ca3af; line-height: 1.45; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
+        ".nh-news-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #6b7280; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 9px; }",
+        "@media (max-width: 768px) { #newsHeroGrid { grid-template-columns: 1fr !important; gap: 14px !important; } }"
+    ].join("");
+    document.head.appendChild(newsSt);
+
+    window.openNolanNewsReader = function(id) {
+        if (typeof allNews === "undefined" || !Array.isArray(allNews)) return;
+        var item = allNews.find(function(n) { return n.id === id; });
+        if (!item) return;
+
+        var modal = document.getElementById("nhNewsReaderModal");
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "nhNewsReaderModal";
+            modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:99999; display:flex; align-items:center; justify-content:center; padding:14px; backdrop-filter:blur(6px);";
+            document.body.appendChild(modal);
+        }
+
+        var articleText = item.body || item.content || item.description || "";
+        var shareText = encodeURIComponent("📰 " + (item.title || "Entertainment News") + "\n\nRead full story on NolanHub:\nhttps://github.io");
+
+        modal.innerHTML = [
+            '<div style="background:#12141c; border:1px solid rgba(255,255,255,0.14); border-radius:16px; max-width:680px; width:100%; max-height:90vh; overflow-y:auto; padding:20px; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.9);">',
+            '  <button onclick="document.getElementById(\'nhNewsReaderModal\').style.display=\'none\'" style="position:sticky; top:0; float:right; background:#e50914; color:#fff; border:none; border-radius:8px; padding:7px 14px; font-size:13px; font-weight:800; cursor:pointer; z-index:5;">✕ Close</button>',
+            '  <span class="nh-news-badge">' + (typeof getNewsCatLabel === "function" ? getNewsCatLabel(item.category) : "📰 ENTERTAINMENT NEWS") + '</span>',
+            '  <h2 style="font-size:22px; font-weight:900; color:#fff; line-height:1.3; margin:6px 0 10px;">' + (item.title || "") + '</h2>',
+            '  <div style="font-size:12px; color:#9ca3af; margin-bottom:14px;">By <strong style="color:#fff;">NolanHub Editorial</strong> • ' + (item.date || "Trending") + '</div>',
+            (item.image ? '  <img src="' + item.image + '" style="width:100%; max-height:360px; object-fit:cover; border-radius:12px; margin-bottom:16px;">' : ''),
+            '  <div style="font-size:15px; color:#e5e7eb; line-height:1.75; white-space:pre-line; margin-bottom:18px;">' + articleText + '</div>',
+            '  <div style="margin:16px 0; padding:10px; background:#0b0d13; border-radius:12px; text-align:center;">',
+            '    <div style="font-size:10px; color:#6b7280; margin-bottom:5px;">SPONSORED</div>',
+            '    <iframe width="300" height="250" scrolling="no" style="border:none; overflow:hidden;" srcdoc=\'<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;"><script>atOptions={"key":"61e3d329df2df83367636135576054a4","format":"iframe","height":250,"width":300,"params":{}};<\/script><script src="https://' + 'bancadeltempoidea.org/22/61e3d329df2df83367636135576054a4"><\/script></body></html>\'></iframe>',
+            '  </div>',
+            '  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">',
+            '    <a href="https://wa.me' + shareText + '" target="_blank" style="flex:1; background:#25D366; color:#000; text-align:center; padding:11px; border-radius:10px; font-size:13.5px; font-weight:800; text-decoration:none;">📲 Share on WhatsApp</a>',
+            '    <button onclick="document.getElementById(\'nhNewsReaderModal\').style.display=\'none\'" style="flex:1; background:#262936; color:#fff; border:none; padding:11px; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer;">Close Article</button>',
+            '  </div>',
+            '</div>'
+        ].join("");
+
+        modal.style.display = "flex";
+    };
+
+    var newsCount = -1;
+    setInterval(function() {
+        var grid = document.getElementById("newsHeroGrid");
+        if (!grid || typeof allNews === "undefined" || !Array.isArray(allNews)) return;
+        if (allNews.length === newsCount && grid.querySelector(".nh-news-card")) return;
+
+        newsCount = allNews.length;
+        if (!allNews.length) return;
+
+        grid.innerHTML = allNews.map(function(n) {
+            var del = (typeof isAdmin !== "undefined" && isAdmin) ? '<button onclick="event.stopPropagation(); if(typeof deleteNews===\'function\') deleteNews(\'' + n.id + '\')" style="background:#7f1d1d;color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">🗑</button>' : '';
+            var badge = typeof getNewsCatLabel === "function" ? getNewsCatLabel(n.category) : "📰 ENT. NEWS";
+            return '<div class="nh-news-card" onclick="window.openNolanNewsReader(\'' + n.id + '\')">' +
+                '<img class="nh-news-img" src="' + (n.image || 'https://unsplash.com') + '" alt="" loading="lazy">' +
+                '<div class="nh-news-body">' +
+                    '<div>' +
+                        '<span class="nh-news-badge">' + badge + '</span>' +
+                        '<div class="nh-news-title">' + (n.title || 'Entertainment Update') + '</div>' +
+                        '<div class="nh-news-excerpt">' + (n.body || n.content || n.description || '') + '</div>' +
+                    '</div>' +
+                    '<div class="nh-news-foot">' +
+                        '<span>' + (n.date || 'Just now') + '</span>' +
+                        '<span style="color:#e50914; font-weight:700;">Read More →</span>' +
+                        del +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        }).join("");
+    }, 1200);
 })();
 
