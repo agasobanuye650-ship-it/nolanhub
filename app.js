@@ -1716,3 +1716,37 @@ loadAllData();
         ftr.parentNode.insertBefore(box, ftr);
     }, 1500);
 })();
+/* === NOLANHUB WHATSAPP CHANNEL COMMUNITY BANNER === */
+(function() {
+    var WA_CHANNEL_LINK = "https://whatsapp.com/channel/0029VbEB0a7GzzKYDwQLk60Y/100";
+
+    var st = document.createElement("style");
+    st.textContent = [
+        ".nh-wa-box { width: 92%; max-width: 1320px; margin: 24px auto; padding: 20px 24px; border-radius: 16px; background: linear-gradient(135deg, #0d1f17 0%, #121622 100%); border: 1px solid rgba(37, 211, 102, 0.35); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.65); }",
+        ".nh-wa-info h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; color: #fff; }",
+        ".nh-wa-info p { margin: 0; font-size: 13px; color: #cbd5e1; }",
+        ".nh-wa-join { display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #000; padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 900; text-decoration: none; box-shadow: 0 6px 18px rgba(37,211,102,0.35); transition: transform 0.2s; }",
+        ".nh-wa-join:hover { transform: translateY(-2px); }",
+        "@media (max-width: 768px) { .nh-wa-box { flex-direction: column; text-align: center; } .nh-wa-join { width: 100%; justify-content: center; } }"
+    ].join("");
+    document.head.appendChild(st);
+
+    setInterval(function() {
+        if (document.getElementById("nhWaChannelBox")) return;
+        var ftr = document.querySelector("footer");
+        if (!ftr || !ftr.parentNode) return;
+
+        var box = document.createElement("div");
+        box.id = "nhWaChannelBox";
+        box.className = "nh-wa-box";
+        box.innerHTML = [
+            '<div class="nh-wa-info">',
+            '  <h3>💬 Join NolanHub Official WhatsApp Channel</h3>',
+            '  <p>Injira muri WhatsApp Channel yacu umenye filime nshya zisobanuwe n\'indirimbo zigezweho mbere y\'abandi!</p>',
+            '</div>',
+            '<a href="' + WA_CHANNEL_LINK + '" target="_blank" class="nh-wa-join">📲 Follow WhatsApp Channel</a>'
+        ].join("");
+
+        ftr.parentNode.insertBefore(box, ftr);
+    }, 1500);
+})();
