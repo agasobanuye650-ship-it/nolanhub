@@ -1666,3 +1666,53 @@ loadAllData();
         ].join("");
     }, 1200);
 })();
+/* === NOLANHUB SOCIAL MEDIA PRO HUB & VIRAL SHARE === */
+(function() {
+    // 1. HINDURA IZI LINK USHYIREHO IZAWE NYAZO (WhatsApp, TikTok, Instagram, YouTube)
+    var SOCIAL_LINKS = {
+        whatsapp: "https://whatsapp.com...", // Shyiramo link ya WhatsApp Channel cyangwa Group yawe
+        tiktok: "https://tiktok.com",         // Shyiramo TikTok yawe
+        instagram: "https://instagram.com",    // Shyiramo Instagram yawe
+        youtube: "https://youtube.com"        // Shyiramo YouTube yawe
+    };
+
+    var st = document.createElement("style");
+    st.textContent = [
+        ".nh-social-banner { width: 92%; max-width: 1320px; margin: 24px auto; padding: 20px; border-radius: 16px; background: linear-gradient(135deg, #161924 0%, #1e1218 100%); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.6); }",
+        ".nh-soc-text h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; color: #fff; }",
+        ".nh-soc-text p { margin: 0; font-size: 13px; color: #9ca3af; }",
+        ".nh-soc-btns { display: flex; gap: 10px; flex-wrap: wrap; }",
+        ".nh-soc-btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; text-decoration: none; color: #fff; transition: transform 0.2s; }",
+        ".nh-soc-btn:hover { transform: translateY(-2px); }",
+        ".nh-wa { background: #25D366; color: #000; }",
+        ".nh-tt { background: #000000; border: 1px solid rgba(255,255,255,0.25); }",
+        ".nh-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }",
+        ".nh-yt { background: #FF0000; }",
+        "@media (max-width: 768px) { .nh-social-banner { flex-direction: column; text-align: center; } .nh-soc-btns { justify-content: center; width: 100%; } .nh-soc-btn { flex: 1; justify-content: center; min-width: 130px; } }"
+    ].join("");
+    document.head.appendChild(st);
+
+    setInterval(function() {
+        if (document.getElementById("nhSocialHubBox")) return;
+        var ftr = document.querySelector("footer");
+        if (!ftr || !ftr.parentNode) return;
+
+        var box = document.createElement("div");
+        box.id = "nhSocialHubBox";
+        box.className = "nh-social-banner";
+        box.innerHTML = [
+            '<div class="nh-soc-text">',
+            '  <h3>🚀 Join NolanHub Official Community</h3>',
+            '  <p>Kurikira imbuga zacu umenye filime nshya zisobanuwe n\'indirimbo zigezweho mbere y\'abandi!</p>',
+            '</div>',
+            '<div class="nh-soc-btns">',
+            '  <a href="' + SOCIAL_LINKS.whatsapp + '" target="_blank" class="nh-soc-btn nh-wa">💬 WhatsApp</a>',
+            '  <a href="' + SOCIAL_LINKS.tiktok + '" target="_blank" class="nh-soc-btn nh-tt">🎵 TikTok</a>',
+            '  <a href="' + SOCIAL_LINKS.instagram + '" target="_blank" class="nh-soc-btn nh-ig">📸 Instagram</a>',
+            '  <a href="' + SOCIAL_LINKS.youtube + '" target="_blank" class="nh-soc-btn nh-yt">▶ YouTube</a>',
+            '</div>'
+        ].join("");
+
+        ftr.parentNode.insertBefore(box, ftr);
+    }, 1500);
+})();
