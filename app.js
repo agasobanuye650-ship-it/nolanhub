@@ -1136,24 +1136,7 @@ loadAllData();
 })();
 /* === NOLANHUB ADSTERRA MONETIZATION ENGINE (FULL WORKING) === */
 (function() {
-var SMARTLINK = "https://" + "directyp.org/4/4abdad96552881bdffb2128625cf8911";
-    var adStep = 0;
 
-    // 1. AMATANGAZO 2 MBERE YO GUKINA (Pre-Roll Smartlink x2)
-    document.addEventListener("click", function(e) {
-        var btn = e.target.closest("button, a, .card, .nf-top10-item");
-        if (!btn) return;
-        if (btn.closest("header, #mobileBottomNav, #profileDropdown, #authGate, #adminModal, .nh-xmas-close, .nh-arrow, .nh-dot")) return;
-        var txt = (btn.innerText || "").toLowerCase();
-        if (txt.indexOf("close") !== -1 || txt.indexOf("funga") !== -1 || txt.indexOf("all ") !== -1) return;
-
-        if (adStep < 2) {
-            adStep++;
-            e.preventDefault();
-            e.stopPropagation();
-            window.open(SMARTLINK, "_blank");
-        }
-    }, true);
 
     // Function ikora udusanduku twa Banner tutazigera tuba ubusa
     function createAdFrame(w, h, key, labelText) {
